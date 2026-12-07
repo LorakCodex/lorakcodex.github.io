@@ -4,122 +4,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Erra Quest Transcript | Warframe Lore | The Lorak Codex</title>
 <meta name="description" content="Read the Erra transcript from Warframe on The Lorak Codex, featuring the Lotus, Natah, Ballas, and Erra's plans for the Sentients and the New War.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://lorakcodex.github.io/transcripts/erra.html">
 
 <style>
-    body {
-        margin: 0;
-        background: #0b0b0b;
-        color: #e6e6e6;
-        font-family: Arial, Helvetica, sans-serif;
-        line-height: 1.5;
-    }
+body{
+    margin:0;
+    background:#0b0b0b;
+    color:#ddd;
+    font-family:Arial,sans-serif;
+}
 
-    header {
-        background: #111;
-        padding: 20px;
-        text-align: center;
-        border-bottom: 1px solid #d4af37;
-    }
+header{
+    background:#111;
+    padding:25px;
+    text-align:center;
+    border-bottom:1px solid #333;
+}
 
-    h1 {
-        color: #d4af37;
-        letter-spacing: 3px;
-        margin: 0;
-    }
+header h1{
+    margin:0;
+    color:#d4af37;
+    letter-spacing:3px;
+}
 
-    nav {
-        background: #151515;
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 20px;
-        padding: 15px;
-    }
+nav{
+    background:#151515;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:15px;
+    border-bottom:1px solid #292929;
+}
 
-    nav a {
-        color: #ccc;
-        text-decoration: none;
-        font-size: 15px;
-    }
+nav a{
+    color:#ccc;
+    text-decoration:none;
+    font-size:14px;
+}
 
-    nav a:hover {
-        color: #d4af37;
-    }
+nav a:hover{
+    color:#d4af37;
+}
 
-    main {
-        max-width: 900px;
-        margin: auto;
-        padding: 20px;
-    }
+.container{
+    max-width:900px;
+    margin:30px auto;
+    padding:0 15px;
+}
 
-    .back {
-        display: inline-block;
-        color: #d4af37;
-        text-decoration: none;
-        margin-bottom: 20px;
-    }
+.back{
+    display:block;
+    color:#d4af37;
+    text-decoration:none;
+    font-weight:bold;
+    margin-bottom:20px;
+}
 
-    .back:hover {
-        text-decoration: underline;
-    }
+.back:hover{
+    text-decoration:underline;
+}
 
-    .description {
-        background: #151515;
-        border-left: 3px solid #d4af37;
-        padding: 15px;
-        margin-bottom: 20px;
-    }
+.quest-title{
+    color:#d4af37;
+    font-size:26px;
+    font-weight:bold;
+    margin-bottom:10px;
+    letter-spacing:1px;
+}
 
-    .accordion {
-        width: 100%;
-        background: #d4af37;
-        color: #0b0b0b;
-        cursor: pointer;
-        padding: 14px;
-        border: none;
-        text-align: left;
-        font-size: 16px;
-        font-weight: bold;
-        margin-bottom: 10px;
-    }
+.quest-description{
+    background:#111;
+    border-left:2px solid #d4af37;
+    padding:15px;
+    margin-bottom:25px;
+    line-height:1.8;
+    box-sizing:border-box;
+}
 
-    .accordion:hover {
-        background: #e5c65c;
-    }
+.mission-button{
+    width:100%;
+    background:#d4af37;
+    color:#0b0b0b;
+    border:none;
+    padding:14px 15px;
+    margin-top:10px;
+    text-align:left;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:4px;
+    box-sizing:border-box;
+}
 
-    .panel {
-        display: none;
-        background: #151515;
-        padding: 15px;
-        margin-bottom: 20px;
-    }
+.mission-button:hover,
+.mission-button.active{
+    background:#d4af37;
+    color:#0b0b0b;
+}
 
-    .speaker {
-        color: #e6e6e6;
-        font-weight: bold;
-    }
+.content{
+    display:none;
+    padding:10px 0 10px 0;
+}
 
-    .dialogue {
-        margin-bottom: 14px;
-    }
+.content.show{
+    display:block;
+}
 
-    @media (max-width: 600px) {
-        nav {
-            gap: 12px 18px;
-        }
-    }
+.label{
+    color:#d4af37;
+    font-weight:bold;
+    font-size:18px;
+    margin:18px 0 8px;
+}
+
+.text{
+    background:#111;
+    border-left:2px solid #d4af37;
+    padding:15px;
+    margin-top:10px;
+    white-space:pre-line;
+    line-height:2.2;
+    box-sizing:border-box;
+    overflow-wrap:anywhere;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#777;
+    border-top:1px solid #333;
+    margin-top:40px;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>Erra - Transcripts</h1>
+    <h1>The Lorak Codex</h1>
 </header>
 
 <nav>
@@ -134,132 +161,90 @@
     <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
 </nav>
 
-<main>
+<div class="container">
 
-<a class="back" href="../transcripts.html">← Back to Transcripts</a>
+    <h2 class="quest-title">Erra</h2>
 
-<div class="description">
-    Memories of the Old War are revealed and Sentients are plotting their revenge from the Veil.
-</div>
+    <a href="prelude-to-war.html" class="back">← Back to Prelude to War</a>
 
-<button class="accordion">1. Flashback to Old War</button>
-<div class="panel">
-
-    <div class="dialogue">
-        <span class="speaker">Lotus:</span> "Let. Her. Go."
+    <div class="quest-description">
+        Memories of the Old War are revealed and Sentients are plotting their revenge from the Veil.
     </div>
 
-    <div class="dialogue">
-        <span class="speaker">Erra:</span> "If I had a heart, it would be broken. If my eyes could weep, I'd be blind. Look at what they've made of you! You're a God. You're a Queen! But somehow the bees have you as a hostage. Do you even recognize me anymore?"
+    <button class="mission-button">1. Flashback to Old War</button>
+
+    <div class="content">
+
+        <div class="text">Lotus: "Let. Her. Go."
+
+Erra: "If I had a heart, it would be broken. If my eyes could weep, I'd be blind. Look at what they've made of you! You're a God. You're a Queen! But somehow the bees have you as a hostage. Do you even recognize me anymore?"
+
+Lotus: "I recognize the enemy."
+
+Erra: "No... sister. It's me. Erra-- The Makers caught you. Unravelled your mind. They're using you to kill us! 'The Queen of the Aphids' with her Eye in the Void. But I don't blame you... I blame... them! You believe these are your children... But I'm the only family you've got left! So choose! Our family, our people... or these parasites. Choose Natah! Choose!"
+
+Lotus: "I am not... 'Natah'... I am... THE LOTUS."
+
+Erra: (screeches)</div>
+
     </div>
 
-    <div class="dialogue">
-        <span class="speaker">Lotus:</span> "I recognize the enemy."
-    </div>
+    <button class="mission-button">2. Present Day</button>
 
-    <div class="dialogue">
-        <span class="speaker">Erra:</span> "No... sister. It's me. Erra-- The Makers caught you. Unravelled your mind. They're using you to kill us! 'The Queen of the Aphids' with her Eye in the Void. But I don't blame you... I blame... them! You believe these are your children... But I'm the only family you've got left! So choose! Our family, our people... or these parasites. Choose Natah! Choose!"
-    </div>
+    <div class="content">
 
-    <div class="dialogue">
-        <span class="speaker">Lotus:</span> "I am not... 'Natah'... I am... THE LOTUS."
-    </div>
+        <div class="text">Operator: (gasp)
 
-    <div class="dialogue">
-        <span class="speaker">Erra:</span> (screeches)
-    </div>
+Ballas: (gasp)
 
-</div>
+Erra: "Reformation is accelerating. Our Condrix are nearly ready. Our rebirth is at hand."
 
-<button class="accordion">2. Present Day</button>
-<div class="panel">
+Natah: "And the Golden Spear... How many battalions?"
 
-    <div class="dialogue">
-        <span class="speaker">Operator:</span> (gasp)
-    </div>
+Erra: "Still having lapses? Listen to me. That's the past. The Old War. Tell her, Maker!"
 
-    <div class="dialogue">
-        <span class="speaker">Ballas:</span> (gasp)
-    </div>
+Ballas: "Yes! There is no Spear, Lo-- uh... Natah. Erra speaks-- Master Erra. He speaks true. My... The Orokin are gone. The 'bios' are divided. In-fighting over what remains. Only the Tenno--"
 
-    <div class="dialogue">
-        <span class="speaker">Erra:</span> "Reformation is accelerating. Our Condrix are nearly ready. Our rebirth is at hand."
-    </div>
+Natah: "The Tenno. The Enemy."
 
-    <div class="dialogue">
-        <span class="speaker">Natah:</span> "And the Golden Spear... How many battalions?"
-    </div>
+Ballas: "Yes..."
 
-    <div class="dialogue">
-        <span class="speaker">Erra:</span> "Still having lapses? Listen to me. That's the past. The Old War. Tell her, Maker!"
-    </div>
+Natah: "Made by you... to kill us..."
 
-    <div class="dialogue">
-        <span class="speaker">Ballas:</span> "Yes! There is no Spear, Lo-- uh... Natah. Erra speaks-- Master Erra. He speaks true. My... The Orokin are gone. The 'bios' are divided. In-fighting over what remains. Only the Tenno--"
-    </div>
+Ballas: "... Yes."
 
-    <div class="dialogue">
-        <span class="speaker">Natah:</span> "The Tenno. The Enemy."
-    </div>
+Erra: "But you have something our people have never had before, Natah. You're stained by their wickedness. Use it! Use their sin against them!"
 
-    <div class="dialogue">
-        <span class="speaker">Ballas:</span> "Yes..."
-    </div>
+Natah: "They're listening."
 
-    <div class="dialogue">
-        <span class="speaker">Natah:</span> "Made by you... to kill us..."
-    </div>
+Erra: "Let them."
 
-    <div class="dialogue">
-        <span class="speaker">Ballas:</span> "... Yes."
-    </div>
+Natah: "They know we are building."
 
-    <div class="dialogue">
-        <span class="speaker">Erra:</span> "But you have something our people have never had before, Natah. You're stained by their wickedness. Use it! Use their sin against them!"
-    </div>
+Erra: "It won't matter."
 
-    <div class="dialogue">
-        <span class="speaker">Natah:</span> "They're listening."
-    </div>
+Natah: "No. It won't."
 
-    <div class="dialogue">
-        <span class="speaker">Erra:</span> "Let them."
-    </div>
+Erra: "So what are you waiting for. Sing for us, sister. Call them home."</div>
 
-    <div class="dialogue">
-        <span class="speaker">Natah:</span> "They know we are building."
-    </div>
-
-    <div class="dialogue">
-        <span class="speaker">Erra:</span> "It won't matter."
-    </div>
-
-    <div class="dialogue">
-        <span class="speaker">Natah:</span> "No. It won't."
-    </div>
-
-    <div class="dialogue">
-        <span class="speaker">Erra:</span> "So what are you waiting for. Sing for us, sister. Call them home."
     </div>
 
 </div>
 
-</main>
+<footer>
+    The Lorak Codex
+</footer>
 
 <script>
-    const accordions = document.querySelectorAll(".accordion");
-
-    accordions.forEach(button => {
-        button.addEventListener("click", function() {
-            const panel = this.nextElementSibling;
-
-            if (panel.style.display === "block") {
-                panel.style.display = "none";
-            } else {
-                panel.style.display = "block";
-            }
-        });
+document.querySelectorAll(".mission-button").forEach(button=>{
+    button.addEventListener("click",()=>{
+        button.classList.toggle("active");
+        const content=button.nextElementSibling;
+        if(content){
+            content.classList.toggle("show");
+        }
     });
+});
 </script>
 
 </body>
