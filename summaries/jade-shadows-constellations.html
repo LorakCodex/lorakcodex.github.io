@@ -13,16 +13,16 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background-color: #0b0b0b;
+            background: #0b0b0b;
             color: #ddd;
             line-height: 1.6;
         }
 
         header {
-            background-color: #111;
+            background: #111;
             padding: 20px;
             text-align: center;
-            border-bottom: 2px solid #d4af37;
+            border-bottom: 1px solid #333;
         }
 
         header h1 {
@@ -32,33 +32,34 @@
         }
 
         nav {
+            background: #151515;
             display: flex;
-            flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            flex-wrap: wrap;
+            gap: 20px;
             padding: 15px;
-            background-color: #111;
+            border-bottom: 1px solid #292929;
         }
 
         nav a {
-            color: #d4af37;
+            color: #ccc;
             text-decoration: none;
-            font-weight: bold;
+            font-size: 14px;
         }
 
         nav a:hover {
-            color: #fff;
+            color: #d4af37;
         }
 
         main {
             max-width: 900px;
-            margin: auto;
-            padding: 20px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
 
         h2 {
             color: #d4af37;
-            border-bottom: 1px solid #d4af37;
+            border-bottom: 1px solid #333;
             padding-bottom: 8px;
         }
 
@@ -70,30 +71,32 @@
             text-decoration: none;
         }
 
-        .summary {
-            background: #111;
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .summary-box {
+            background: #101010;
             border: 1px solid #333;
             border-radius: 6px;
-            padding: 20px;
-            margin-bottom: 20px;
+            padding: 15px 20px;
         }
 
-        .summary ul {
+        .summary-box ul {
+            padding-left: 20px;
             margin: 0;
-            padding-left: 25px;
-            color: #ddd;
         }
 
-        .summary li {
-            color: #ddd;
-            margin-bottom: 20px;
+        .summary-box li {
+            margin-bottom: 15px;
+            padding-left: 5px;
         }
 
-        .summary li:last-child {
+        .summary-box li:last-child {
             margin-bottom: 0;
         }
 
-        .summary li::marker {
+        .summary-box li::marker {
             color: #d4af37;
         }
 
@@ -104,15 +107,19 @@
 
         .section-text {
             display: block;
-            color: #ddd;
             margin-top: 5px;
+            color: #ddd;
         }
 
-        .links a {
+        .transcript-link {
             display: inline-block;
             color: #d4af37;
-            margin: 5px 8px 5px 0;
+            margin-top: 20px;
             text-decoration: underline;
+        }
+
+        .transcript-link:hover {
+            color: #fff;
         }
 
         footer {
@@ -120,12 +127,13 @@
             padding: 20px;
             color: #888;
             border-top: 1px solid #333;
-            margin-top: 30px;
+            margin-top: 40px;
         }
     </style>
 </head>
 
 <body>
+
     <header>
         <h1>The Lorak Codex</h1>
     </header>
@@ -139,7 +147,7 @@
         <a href="../timeline.html">Timeline</a>
         <a href="../operations.html">Operations</a>
         <a href="../args.html">ARGs</a>
-        <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
+        <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
     </nav>
 
     <main>
@@ -147,63 +155,42 @@
 
         <h2>Jade Shadows: Constellations</h2>
 
-        <div class="summary">
+        <div class="summary-box">
             <ul>
                 <li>
                     <span class="section-title">1. The Paradox of Two Sons</span>
-                    <span class="section-text">
-                        Following the events of Jade Shadows, Stalker is sent to face his sons from other timelines. Each son is fighting for who gets Stalker for themselves, with the Man in the Wall making them battle eternally.
-                    </span>
+                    <span class="section-text">Following the events of Jade Shadows, Stalker is sent to face his sons from other timelines. Each son is fighting for who gets Stalker for themselves, with the Man in the Wall making them battle eternally.</span>
                 </li>
 
                 <li>
                     <span class="section-title">2. The Battle for the Future</span>
-                    <span class="section-text">
-                        In their battle, they aren't alone; they are joined by Mentors.
-                    </span>
-                    <span class="section-text">
-                        Sirius has Ryoku, a Protoframe of Ash.
-                    </span>
-                    <span class="section-text">
-                        Orion has Vena, a Protoframe of Garuda.
-                    </span>
-                    <span class="section-text">
-                        Each Protoframe commands a different Corpus ship.
-                    </span>
-                    <span class="section-text">
-                        Stalker isn't alone with his dueling sons; he goes to the Operator's Orbiter and finds Excalibur Umbra, who understands the situation and jumps at the opportunity to help.
-                    </span>
+                    <span class="section-text">In their battle, they aren't alone; they are joined by Mentors.</span>
+                    <span class="section-text">Sirius has Ryoku, a Protoframe of Ash.</span>
+                    <span class="section-text">Orion has Vena, a Protoframe of Garuda.</span>
+                    <span class="section-text">Each Protoframe commands a different Corpus ship.</span>
+                    <span class="section-text">Stalker isn't alone with his dueling sons; he goes to the Operator's Orbiter and finds Excalibur Umbra, who understands the situation and jumps at the opportunity to help.</span>
                 </li>
 
                 <li>
                     <span class="section-title">3. The Void's Manipulation</span>
-                    <span class="section-text">
-                        Stalker is sent to gain data with Umbra, and with this newfound data, Stalker is sent to face the Mentors one at a time.
-                    </span>
-                    <span class="section-text">
-                        Following this, Stalker is sent to grab a Void Spark. This leads to Stalker facing a Mockery that copied the appearance of Jade, which Stalker has to face to gain the Void Spark.
-                    </span>
+                    <span class="section-text">Stalker is sent to gain data with Umbra, and with this newfound data, Stalker is sent to face the Mentors one at a time.</span>
+                    <span class="section-text">Following this, Stalker is sent to grab a Void Spark. This leads to Stalker facing a Mockery that copied the appearance of Jade, which Stalker has to face to gain the Void Spark.</span>
                 </li>
 
                 <li>
                     <span class="section-title">4. Conclusion</span>
-                    <span class="section-text">
-                        To save the family and create peace, Hunhow sacrifices some of his memories in exchange for the Man in the Wall to end the battle he began.
-                    </span>
-                    <span class="section-text">
-                        This leads to Stalker waking up in Pontis Tower and cooking for the Twins with Jade's voice in his head.
-                    </span>
+                    <span class="section-text">To save the family and create peace, Hunhow sacrifices some of his memories in exchange for the Man in the Wall to end the battle he began.</span>
+                    <span class="section-text">This leads to Stalker waking up in Pontis Tower and cooking for the Twins with Jade's voice in his head.</span>
                 </li>
             </ul>
         </div>
 
-        <div class="links">
-            <a href="../transcripts/jade-shadows-constellations.html">View Transcript</a>
-        </div>
+        <a class="transcript-link" href="../transcripts/jade-shadows-constellations.html">View Transcript</a>
     </main>
 
     <footer>
-        The Lorak Codex
+        The Lorak Codex — Warframe Lore Archive
     </footer>
+
 </body>
 </html>
