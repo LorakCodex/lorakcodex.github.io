@@ -12,14 +12,15 @@
 
         body {
             margin: 0;
-            background: #0b0b0b;
-            color: #e0e0e0;
             font-family: Arial, sans-serif;
+            background: #0b0b0b;
+            color: #ddd;
+            line-height: 1.6;
         }
 
         header {
             background: #111;
-            padding: 25px 15px;
+            padding: 20px;
             text-align: center;
             border-bottom: 1px solid #333;
         }
@@ -28,7 +29,6 @@
             color: #d4af37;
             letter-spacing: 3px;
             margin: 0;
-            font-size: 28px;
         }
 
         nav {
@@ -53,53 +53,81 @@
 
         main {
             max-width: 900px;
-            margin: auto;
-            padding: 25px 15px 40px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
 
         h2 {
             color: #d4af37;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
         }
 
         .back {
-            display: inline-block;
+            display: block;
             color: #d4af37;
-            text-decoration: none;
             font-weight: bold;
             margin-bottom: 20px;
+            text-decoration: none;
         }
 
         .back:hover {
             text-decoration: underline;
         }
 
-        .summary {
-            background: #111;
+        .summary-box {
+            background: #101010;
             border: 1px solid #333;
-            padding: 15px;
-            line-height: 1.6;
+            border-radius: 6px;
+            padding: 15px 20px;
         }
 
-        .transcript {
-            display: inline-block;
-            margin-top: 20px;
-            background: #d4af37;
-            color: #0b0b0b;
-            padding: 10px 15px;
+        .summary-box ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .summary-box li {
+            margin-bottom: 15px;
+            padding-left: 5px;
+        }
+
+        .summary-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-box li::marker {
+            color: #d4af37;
+        }
+
+        .section-title {
+            color: #d4af37;
             font-weight: bold;
-            text-decoration: none;
         }
 
-        .transcript:hover {
-            background: #f0d060;
+        .section-text {
+            display: block;
+            margin-top: 5px;
+            color: #ddd;
+        }
+
+        .transcript-link {
+            display: inline-block;
+            color: #d4af37;
+            margin-top: 20px;
+            text-decoration: underline;
+        }
+
+        .transcript-link:hover {
+            color: #fff;
         }
 
         footer {
             text-align: center;
             padding: 20px;
-            border-top: 1px solid #66551d;
-            color: #777;
-            font-size: 13px;
+            color: #888;
+            border-top: 1px solid #333;
+            margin-top: 40px;
         }
     </style>
 </head>
@@ -119,7 +147,7 @@
         <a href="../timeline.html">Timeline</a>
         <a href="../operations.html">Operations</a>
         <a href="../args.html">ARGs</a>
-        <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
+        <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
     </nav>
 
     <main>
@@ -127,21 +155,35 @@
 
         <h2>A Man of Few Words</h2>
 
-        <div class="summary">
-            <p><strong>The Distress Call:</strong> The Tenno receives a message from Darvo, who asks for help rescuing his father, Frohd Bek, from a dangerous situation.</p>
+        <div class="summary-box">
+            <ul>
+                <li>
+                    <span class="section-title">The Distress Call:</span>
+                    <span class="section-text">The Tenno receives a message from Darvo, who asks for help rescuing his father, Frohd Bek, from a dangerous situation.</span>
+                </li>
 
-            <p><strong>The Rescue:</strong> The Tenno follows Darvo's instructions and fights through Grineer forces to reach the location where Frohd Bek is being held.</p>
+                <li>
+                    <span class="section-title">The Rescue:</span>
+                    <span class="section-text">The Tenno follows Darvo's instructions and fights through Grineer forces to reach the location where Frohd Bek is being held.</span>
+                </li>
 
-            <p><strong>The Reunion:</strong> The Tenno helps reunite Darvo with his father, although their strained relationship and disagreements remain clear.</p>
+                <li>
+                    <span class="section-title">The Reunion:</span>
+                    <span class="section-text">The Tenno helps reunite Darvo with his father, although their strained relationship and disagreements remain clear.</span>
+                </li>
 
-            <p><strong>The Conclusion:</strong> The rescue succeeds, and Darvo is grateful for the Tenno's assistance, adding another chapter to the complicated relationship between the Corpus merchant and his family.</p>
+                <li>
+                    <span class="section-title">The Conclusion:</span>
+                    <span class="section-text">The rescue succeeds, and Darvo is grateful for the Tenno's assistance, adding another chapter to the complicated relationship between the Corpus merchant and his family.</span>
+                </li>
+            </ul>
         </div>
 
-        <a class="transcript" href="../transcripts/a-man-of-few-words.html">View Transcript</a>
+        <a class="transcript-link" href="../transcripts/a-man-of-few-words.html">View Transcript</a>
     </main>
 
     <footer>
-        The Lorak Codex
+        The Lorak Codex — Warframe Lore Archive
     </footer>
 
 </body>
