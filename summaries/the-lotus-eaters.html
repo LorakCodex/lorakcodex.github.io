@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,32 +14,32 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background-color: #0b0b0b;
+            background: #0b0b0b;
             color: #ddd;
             line-height: 1.6;
         }
 
         header {
-            background-color: #111;
-            padding: 25px 15px;
+            background: #111;
+            padding: 20px;
             text-align: center;
-            border-bottom: 2px solid #d4af37;
+            border-bottom: 1px solid #333;
         }
 
         header h1 {
-            margin: 0;
             color: #d4af37;
             letter-spacing: 3px;
+            margin: 0;
         }
 
         nav {
+            background: #151515;
             display: flex;
-            flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            flex-wrap: wrap;
+            gap: 20px;
             padding: 15px;
-            background-color: #111;
-            border-bottom: 1px solid #333;
+            border-bottom: 1px solid #292929;
         }
 
         nav a {
@@ -55,49 +54,78 @@
 
         main {
             max-width: 900px;
-            margin: 30px auto;
-            padding: 0 15px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: #d4af37;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
         }
 
         .back {
             display: block;
             color: #d4af37;
             font-weight: bold;
-            text-decoration: none;
             margin-bottom: 20px;
+            text-decoration: none;
         }
 
         .back:hover {
             text-decoration: underline;
         }
 
-        h2 {
-            color: #d4af37;
+        .summary-box {
+            background: #101010;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 15px 20px;
+        }
+
+        .summary-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .summary-box li {
             margin-bottom: 15px;
         }
 
-        .summary {
-            background-color: #111;
-            border: 1px solid #66551d;
-            padding: 15px;
-            border-radius: 5px;
+        .summary-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-box li::marker {
+            color: #d4af37;
+        }
+
+        .section-title {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .section-text {
+            display: block;
+            margin-top: 5px;
             color: #ddd;
         }
 
-        .summary p {
-            margin: 0 0 15px;
+        .links {
+            margin-top: 20px;
         }
 
-        .summary p:last-child {
-            margin-bottom: 0;
+        .links a {
+            color: #d4af37;
+            text-decoration: underline;
         }
 
         footer {
             text-align: center;
             padding: 20px;
-            margin-top: 40px;
             color: #888;
             border-top: 1px solid #333;
+            margin-top: 30px;
         }
     </style>
 </head>
@@ -105,7 +133,7 @@
 <body>
 
     <header>
-        <h1>THE LORAK CODEX</h1>
+        <h1>The Lorak Codex</h1>
     </header>
 
     <nav>
@@ -117,33 +145,67 @@
         <a href="../timeline.html">Timeline</a>
         <a href="../operations.html">Operations</a>
         <a href="../args.html">ARGs</a>
-        <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener">Discord</a>
+        <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
     </nav>
 
     <main>
-        <a class="back" href="../quests.html">← Back to Quests</a>
+        <a class="back" href="../quests.html">← Back to Quest Index</a>
 
         <h2>The Lotus Eaters</h2>
 
-        <div class="summary">
+        <div class="summary-box">
+            <ul>
+                <li>
+                    <span class="section-title">Summons to Deimos</span>
+                    <span class="section-text">
+                        The Tenno investigates a mysterious disturbance at the edge of the Void expanse inside the Sanctum Anatomica.
+                    </span>
+                </li>
 
-            <p>• <strong>Summons to Deimos:</strong> The Tenno investigates a mysterious disturbance at the edge of the Void expanse inside the Sanctum Anatomica.</p>
+                <li>
+                    <span class="section-title">The Lotus's Struggle</span>
+                    <span class="section-text">
+                        The Lotus waits by the abyss holding a ringing 1999-era pager (KinePage) while singing to drown out the seductive, overwhelming pull of the Great Indifference.
+                    </span>
+                </li>
 
-            <p>• <strong>The Lotus's Struggle:</strong> The Lotus waits by the abyss holding a ringing 1999-era pager (KinePage) while singing to drown out the seductive, overwhelming pull of the Great Indifference.</p>
+                <li>
+                    <span class="section-title">A Dual Appearance</span>
+                    <span class="section-text">
+                        Both the Operator and the Drifter appear simultaneously in the scene. due to the Void being able to handle both. Because Lotus knows the Operator is vulnerable to the Man in the Wall's influence, the Lotus instructs only the Drifter to answer the call.
+                    </span>
+                </li>
 
-            <p>• <strong>A Dual Appearance:</strong> Both the Operator and the Drifter appear simultaneously in the scene. due to the Void being able to handle both. Because Lotus knows the Operator is vulnerable to the Man in the Wall's influence, the Lotus instructs only the Drifter to answer the call.</p>
+                <li>
+                    <span class="section-title">Warped to Höllvania</span>
+                    <span class="section-text">
+                        Interacting with the pager transports the Drifter's consciousness into the abandoned shopping mall in the year 1999.
+                    </span>
+                </li>
 
-            <p>• <strong>Warped to Höllvania:</strong> Interacting with the pager transports the Drifter's consciousness into the abandoned shopping mall in the year 1999.</p>
+                <li>
+                    <span class="section-title">Following Kalymos</span>
+                    <span class="section-text">
+                        Inside the quiet mall, the Drifter encounters Albrecht Entrati’s pet Kavat, Kalymos, who guides them through the corridors to another ringing KinePage.
+                    </span>
+                </li>
 
-            <p>• <strong>Following Kalymos:</strong> Inside the quiet mall, the Drifter encounters Albrecht Entrati’s pet Kavat, Kalymos, who guides them through the corridors to another ringing KinePage.</p>
+                <li>
+                    <span class="section-title">A Temporal Connection</span>
+                    <span class="section-text">
+                        Answering this second device pulls the Drifter back to the present, establishing a temporal connection to the past.
+                    </span>
+                </li>
+            </ul>
+        </div>
 
-            <p>• <strong>A Temporal Connection:</strong> Answering this second device pulls the Drifter back to the present, establishing a temporal connection to the past.</p>
-
+        <div class="links">
+            <a href="../transcripts/the-lotus-eaters.html">View Transcript</a>
         </div>
     </main>
 
     <footer>
-        The Lorak Codex
+        The Lorak Codex — Warframe Lore Archive
     </footer>
 
 </body>
