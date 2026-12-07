@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,48 +13,56 @@
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #0b0b0b;
-            color: #ddd;
+            background: #0b0b0b;
+            color: #e6e6e6;
+            font-family: Arial, Helvetica, sans-serif;
             line-height: 1.6;
         }
 
         header {
-            background-color: #111;
-            padding: 20px;
+            background: #111;
+            border-bottom: 1px solid #333;
+            padding: 30px 20px;
             text-align: center;
-            border-bottom: 2px solid #d4af37;
         }
 
         header h1 {
-            color: #d4af37;
-            letter-spacing: 3px;
             margin: 0;
+            color: #d4af37;
+            font-size: 32px;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            margin-top: 10px;
+            color: #999;
+            font-size: 14px;
         }
 
         nav {
+            background: #151515;
             display: flex;
-            flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            flex-wrap: wrap;
+            gap: 20px;
             padding: 15px;
-            background-color: #111;
+            border-bottom: 1px solid #292929;
         }
 
         nav a {
-            color: #d4af37;
+            color: #ccc;
             text-decoration: none;
-            font-weight: bold;
+            font-size: 14px;
         }
 
         nav a:hover {
-            color: #fff;
+            color: #d4af37;
         }
 
         main {
-            max-width: 900px;
+            max-width: 1000px;
             margin: auto;
-            padding: 20px;
+            padding: 30px 20px;
         }
 
         h2 {
@@ -71,15 +80,17 @@
         }
 
         .summary {
-            background: #111;
-            border: 1px solid #333;
-            border-radius: 6px;
-            padding: 15px;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 8px;
+            padding: 20px;
             margin-bottom: 20px;
         }
 
         .summary p {
             margin: 0 0 15px;
+            color: #ddd;
+            line-height: 1.7;
         }
 
         .summary p:last-child {
@@ -99,47 +110,71 @@
 
         footer {
             text-align: center;
-            padding: 20px;
-            color: #888;
-            border-top: 1px solid #333;
-            margin-top: 30px;
+            padding: 30px 20px;
+            border-top: 1px solid #292929;
+            color: #a0a0a0;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 26px;
+            }
+
+            main {
+                padding: 20px 16px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <header>
-        <h1>The Lorak Codex</h1>
-    </header>
 
-    <nav>
-        <a href="../index.html">Home</a>
-        <a href="../quests.html">Quests</a>
-        <a href="../transcripts.html">Transcripts</a>
-        <a href="../extra-lore.html">Extra Lore</a>
-        <a href="../factions.html">Factions</a>
-        <a href="../timeline.html">Timeline</a>
-        <a href="../operations.html">Operations</a>
-        <a href="../args.html">ARGs</a>
-        <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
-    </nav>
+<header>
+    <h1>THE LORAK CODEX</h1>
+    <p>Archives of history, transcripts and forgotten truths.</p>
+</header>
 
-    <main>
-        <a class="back" href="../quests.html">← Back to Quest Index</a>
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../quests.html">Quests</a>
+    <a href="../transcripts.html">Transcripts</a>
+    <a href="../extra-lore.html">Extra Lore</a>
+    <a href="../factions.html">Factions</a>
+    <a href="../timeline.html">Timeline</a>
+    <a href="../operations.html">Operations</a>
+    <a href="../args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+</nav>
 
-        <h2>Natah</h2>
+<main>
 
-        <div class="summary">
-            <p>Summary coming soon.</p>
-        </div>
+    <a class="back" href="../quests.html">← Back to Quest Index</a>
 
-        <div class="links">
-            <a href="../transcripts/natah.html">View Transcript</a>
-        </div>
-    </main>
+    <h2>Natah</h2>
 
-    <footer>
-        The Lorak Codex
-    </footer>
+    <div class="summary">
+
+        <p><strong>Strange Drone:</strong> Lotus sends the Tenno to scan strange drones spotted in Earth; these drones are Sentient Oculysts— foes from a long forgotten era. The Lotus abandons the Tenno and Teshin tasks the Tenno to investigate further.</p>
+
+        <p><strong>The Tomb:</strong> Tyl Regor— a leading Grineer researcher— finds the tomb of a Sentient; the creature calls Lotus his last daughter by the name “Natah”. The Lotus sends the Tenno to seal the tomb to prevent Tyl Regor’s schemes.</p>
+
+        <p><strong>Gaps in the Sequence:</strong> In the aftermath of arming the tomb-sealing bomb, Teshin questions the Lotus’ relationship to the Sentient of the tomb. She explains that “Natah” is an old name and that she was sent to the Origin System to finish a sequence which was meant to end the Orokin Empire in its entirety. However, she hesitated in the sequence’s last step: to destroy the Tenno.</p>
+
+        <p><strong>Conclusion:</strong> Hunhow is resealed in the depths of Uranus in an attempt to protect the Tenno from Hunhow.</p>
+
+    </div>
+
+    <div class="links">
+        <a href="../transcripts/natah.html">View Transcript</a>
+    </div>
+
+</main>
+
+<footer>
+    The Lorak Codex · A fan-made Warframe lore archive
+</footer>
+
 </body>
 </html>
