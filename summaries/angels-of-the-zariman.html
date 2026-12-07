@@ -12,14 +12,15 @@
 
         body {
             margin: 0;
-            background: #0b0b0b;
-            color: #e0e0e0;
             font-family: Arial, sans-serif;
+            background: #0b0b0b;
+            color: #ddd;
+            line-height: 1.6;
         }
 
         header {
             background: #111;
-            padding: 25px 15px;
+            padding: 20px;
             text-align: center;
             border-bottom: 1px solid #333;
         }
@@ -28,7 +29,6 @@
             color: #d4af37;
             letter-spacing: 3px;
             margin: 0;
-            font-size: 28px;
         }
 
         nav {
@@ -53,61 +53,78 @@
 
         main {
             max-width: 900px;
-            margin: auto;
-            padding: 25px 15px 40px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
 
         h2 {
             color: #d4af37;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
         }
 
         .back {
-            display: inline-block;
+            display: block;
             color: #d4af37;
-            text-decoration: none;
             font-weight: bold;
             margin-bottom: 20px;
+            text-decoration: none;
         }
 
         .back:hover {
             text-decoration: underline;
         }
 
-        .summary {
-            background: #111;
+        .summary-box {
+            background: #101010;
             border: 1px solid #333;
-            padding: 15px;
-            line-height: 1.6;
+            border-radius: 6px;
+            padding: 15px 20px;
         }
 
-        .summary p {
-            margin: 0 0 15px;
+        .summary-box ul {
+            margin: 0;
+            padding-left: 20px;
         }
 
-        .summary p:last-child {
+        .summary-box li {
+            margin-bottom: 15px;
+        }
+
+        .summary-box li:last-child {
             margin-bottom: 0;
         }
 
-        .transcript {
-            display: inline-block;
-            margin-top: 20px;
-            background: #d4af37;
-            color: #0b0b0b;
-            padding: 10px 15px;
-            font-weight: bold;
-            text-decoration: none;
+        .summary-box li::marker {
+            color: #d4af37;
         }
 
-        .transcript:hover {
-            background: #f0d060;
+        .section-title {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .section-text {
+            display: block;
+            margin-top: 5px;
+            color: #ddd;
+        }
+
+        .links {
+            margin-top: 20px;
+        }
+
+        .links a {
+            color: #d4af37;
+            text-decoration: underline;
         }
 
         footer {
             text-align: center;
             padding: 20px;
-            border-top: 1px solid #66551d;
-            color: #777;
-            font-size: 13px;
+            color: #888;
+            border-top: 1px solid #333;
+            margin-top: 30px;
         }
     </style>
 </head>
@@ -135,21 +152,45 @@
 
         <h2>Angels of the Zariman</h2>
 
-        <div class="summary">
-            <p>• <strong>The Return:</strong> The Orokin colony ship, the Zariman Ten Zero, re-emerges from the Void and begins singing across the Origin System, attracting the Tenno, Grineer, and Corpus.</p>
+        <div class="summary-box">
+            <ul>
+                <li>
+                    <span class="section-title">The Return</span>
+                    <span class="section-text">
+                        The Orokin colony ship, the Zariman Ten Zero, re-emerges from the Void and begins singing across the Origin System, attracting the Tenno, Grineer, and Corpus.
+                    </span>
+                </li>
 
-            <p>• <strong>The Holdfasts:</strong> Players meet The Holdfasts, the ethereal, ghost-like adult crew, the last adults of the original disaster not to go insane when the Man in the Wall interrupted the trip who exist as Conceptual Embodiments—manifestations of memories shaped by the Void.</p>
+                <li>
+                    <span class="section-title">The Holdfasts</span>
+                    <span class="section-text">
+                        Players meet The Holdfasts, the ethereal, ghost-like adult crew, the last adults of the original disaster not to go insane when the Man in the Wall interrupted the trip who exist as Conceptual Embodiments—manifestations of memories shaped by the Void.
+                    </span>
+                </li>
 
-            <p>• <strong>The Threat:</strong> Led by Quinn, the Holdfasts explain that a member named Kira has succumbed to the Void's song, mutating into a monstrous Void Angel and threatening a total breakdown of reality via a Void Cascade.</p>
+                <li>
+                    <span class="section-title">The Threat</span>
+                    <span class="section-text">
+                        Led by Quinn, the Holdfasts explain that a member named Kira has succumbed to the Void's song, mutating into a monstrous Void Angel and threatening a total breakdown of reality via a Void Cascade.
+                    </span>
+                </li>
 
-            <p>• <strong>The Conclusion:</strong> The Chosen Operator works to purge contamination, defend the ship, and defeat Kira in the Void realm to reclaim their lost home from the Void Angel.</p>
+                <li>
+                    <span class="section-title">The Conclusion</span>
+                    <span class="section-text">
+                        The Chosen Operator works to purge contamination, defend the ship, and defeat Kira in the Void realm to reclaim their lost home from the Void Angel.
+                    </span>
+                </li>
+            </ul>
         </div>
 
-        <a class="transcript" href="../transcripts/angels-of-the-zariman.html">View Transcript</a>
+        <div class="links">
+            <a href="../transcripts/angels-of-the-zariman.html">View Transcript</a>
+        </div>
     </main>
 
     <footer>
-        The Lorak Codex
+        The Lorak Codex — Warframe Lore Archive
     </footer>
 
 </body>
