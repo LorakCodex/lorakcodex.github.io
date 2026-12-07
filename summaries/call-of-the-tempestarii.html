@@ -1,81 +1,130 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Call of the Tempestarii - Quest Summaries - The Lorak Codex</title>
+
     <style>
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
             background: #0b0b0b;
             color: #ddd;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
         }
+
         header {
             background: #111;
             padding: 20px;
             text-align: center;
-            border-bottom: 2px solid #d4af37;
+            border-bottom: 1px solid #333;
         }
-        header h1 {
+
+        h1 {
             color: #d4af37;
             letter-spacing: 3px;
             margin: 0;
         }
+
         nav {
+            background: #151515;
             display: flex;
-            flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            flex-wrap: wrap;
+            gap: 20px;
             padding: 15px;
-            background: #111;
+            border-bottom: 1px solid #292929;
         }
+
         nav a {
-            color: #d4af37;
+            color: #ccc;
             text-decoration: none;
+            font-size: 14px;
         }
+
         nav a:hover {
-            text-decoration: underline;
+            color: #d4af37;
         }
+
         main {
             max-width: 900px;
-            margin: auto;
-            padding: 20px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
+
         h2 {
             color: #d4af37;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
         }
-        .back {
+
+        .back-link {
             display: block;
             color: #d4af37;
             text-decoration: none;
             font-weight: bold;
             margin-bottom: 20px;
         }
-        .summary {
-            background: #111;
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .summary-box {
+            background: #101010;
             border: 1px solid #333;
-            padding: 15px;
-            line-height: 1.6;
+            border-radius: 6px;
+            padding: 15px 20px;
         }
-        .transcript {
-            display: inline-block;
-            margin-top: 20px;
-            background: #d4af37;
-            color: #0b0b0b;
-            padding: 10px 15px;
+
+        .summary-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .summary-box li {
+            margin-bottom: 15px;
+        }
+
+        .summary-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-box li::marker {
+            color: #d4af37;
+        }
+
+        .section-title {
+            color: #d4af37;
             font-weight: bold;
-            text-decoration: none;
+            display: block;
         }
+
+        .section-text {
+            color: #fff;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .transcript-link {
+            display: inline-block;
+            color: #d4af37;
+            margin-top: 20px;
+            text-decoration: underline;
+        }
+
         footer {
             text-align: center;
+            color: #888;
+            margin-top: 40px;
             padding: 20px;
-            color: #777;
-            border-top: 1px solid #222;
-            margin-top: 30px;
+            border-top: 1px solid #333;
         }
     </style>
 </head>
+
 <body>
 
 <header>
@@ -95,27 +144,44 @@
 </nav>
 
 <main>
-    <a class="back" href="../quests.html">← Back to Quest Index</a>
+    <a class="back-link" href="../quests.html">← Back to Quests</a>
 
     <h2>Call of the Tempestarii</h2>
 
-    <div class="summary">
-        <p><strong>• The Distress Signal:</strong> The Tenno receives a mysterious distress call connected to a lost Railjack known as the Tempestarii. Its unusual signal appears to be linked to a presence within the Void.</p>
+    <div class="summary-box">
+        <ul>
+            <li>
+                <span class="section-title">The Distress Signal:</span>
+                <span class="section-text">The Tenno receives a mysterious distress call connected to a lost Railjack known as the Tempestarii. Its unusual signal appears to be linked to a presence within the Void.</span>
+            </li>
 
-        <p><strong>• The Haunted Railjack:</strong> While investigating the Tempestarii, the Tenno encounters visions and echoes of its past. These reveal the ship's connection to a tragic battle involving Corpus forces.</p>
+            <li>
+                <span class="section-title">The Haunted Railjack:</span>
+                <span class="section-text">While investigating the Tempestarii, the Tenno encounters visions and echoes of its past. These reveal the ship's connection to a tragic battle involving Corpus forces.</span>
+            </li>
 
-        <p><strong>• Vala Glarios:</strong> The investigation brings the Tenno into conflict with Vala Glarios, a Corpus captain whose hatred and desire for revenge are tied to the Tempestarii's history.</p>
+            <li>
+                <span class="section-title">Vala Glarios:</span>
+                <span class="section-text">The investigation brings the Tenno into conflict with Vala Glarios, a Corpus captain whose hatred and desire for revenge are tied to the Tempestarii's history.</span>
+            </li>
 
-        <p><strong>• Sevagoth's Return:</strong> The Tenno discovers that the mysterious presence aboard the Tempestarii is connected to Sevagoth, a lost Warframe whose Shadow has continued to exist beyond death.</p>
+            <li>
+                <span class="section-title">Sevagoth's Return:</span>
+                <span class="section-text">The Tenno discovers that the mysterious presence aboard the Tempestarii is connected to Sevagoth, a lost Warframe whose Shadow has continued to exist beyond death.</span>
+            </li>
 
-        <p><strong>• Conclusion:</strong> The Tenno confronts Vala's forces and uncovers the fate of the Tempestarii. Sevagoth's blueprints are recovered, allowing the Tenno to rebuild the lost Warframe.</p>
+            <li>
+                <span class="section-title">Conclusion:</span>
+                <span class="section-text">The Tenno confronts Vala's forces and uncovers the fate of the Tempestarii. Sevagoth's blueprints are recovered, allowing the Tenno to rebuild the lost Warframe.</span>
+            </li>
+        </ul>
     </div>
 
-    <a class="transcript" href="../transcripts/call-of-the-tempestarii.html">View Transcript</a>
+    <a class="transcript-link" href="../transcripts/call-of-the-tempestarii.html">View Transcript</a>
 </main>
 
 <footer>
-    The Lorak Codex
+    The Lorak Codex — Warframe Lore Archive
 </footer>
 
 </body>
