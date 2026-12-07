@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,22 +13,22 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background-color: #0b0b0b;
+            background: #0b0b0b;
             color: #ddd;
             line-height: 1.6;
         }
 
         header {
-            background-color: #111;
-            padding: 25px 15px;
+            background: #111;
+            padding: 20px;
             text-align: center;
-            border-bottom: 2px solid #d4af37;
+            border-bottom: 1px solid #333;
         }
 
         header h1 {
-            margin: 0;
             color: #d4af37;
             letter-spacing: 3px;
+            margin: 0;
         }
 
         nav {
@@ -39,12 +38,13 @@
             flex-wrap: wrap;
             gap: 20px;
             padding: 15px;
+            border-bottom: 1px solid #292929;
         }
 
         nav a {
             color: #ccc;
             text-decoration: none;
-            font-size: 15px;
+            font-size: 14px;
         }
 
         nav a:hover {
@@ -53,71 +53,89 @@
 
         main {
             max-width: 900px;
-            margin: 30px auto;
-            padding: 0 15px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: #d4af37;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
         }
 
         .back {
             display: block;
             color: #d4af37;
             font-weight: bold;
-            text-decoration: none;
             margin-bottom: 20px;
+            text-decoration: none;
         }
 
         .back:hover {
             text-decoration: underline;
         }
 
-        h2 {
-            color: #d4af37;
+        .summary-box {
+            background: #101010;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 15px 20px;
+        }
+
+        .summary-box ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .summary-box li {
             margin-bottom: 15px;
+            padding-left: 5px;
         }
 
-        .summary {
-            background-color: #111;
-            border: 1px solid #66551d;
-            padding: 15px;
-            border-radius: 5px;
-            color: #ddd;
-        }
-
-        .summary p {
-            margin: 0 0 15px;
-        }
-
-        .summary p:last-child {
+        .summary-box li:last-child {
             margin-bottom: 0;
         }
 
-        .links a {
+        .summary-box li::marker {
+            color: #d4af37;
+        }
+
+        .section-title {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .section-text {
+            display: block;
+            margin-top: 5px;
+            color: #ddd;
+        }
+
+        .transcript-link {
             display: inline-block;
             color: #d4af37;
-            padding: 0;
-            margin: 5px 8px 5px 0;
+            margin-top: 20px;
             text-decoration: underline;
-            font-weight: normal;
+        }
+
+        .transcript-link:hover {
+            color: #fff;
         }
 
         footer {
             text-align: center;
             padding: 20px;
-            margin-top: 40px;
             color: #888;
             border-top: 1px solid #333;
-        }
-
-        @media (max-width: 600px) {
-            nav {
-                gap: 12px 18px;
-            }
+            margin-top: 40px;
         }
     </style>
 </head>
 
 <body>
+
     <header>
-        <h1>THE LORAK CODEX</h1>
+        <h1>The Lorak Codex</h1>
     </header>
 
     <nav>
@@ -137,25 +155,41 @@
 
         <h2>Old Peace</h2>
 
-        <div class="summary">
-            <p>• <strong>The Ceasefire:</strong> Through the Dark Refractory pool in Albrecht's laboratory, the Tenno explore memories of a time when the Orokin and Sentients attempted peace rather than total destruction.</p>
+        <div class="summary-box">
+            <ul>
+                <li>
+                    <span class="section-title">The Ceasefire:</span>
+                    <span class="section-text">Through the Dark Refractory pool in Albrecht's laboratory, the Tenno explore memories of a time when the Orokin and Sentients attempted peace rather than total destruction.</span>
+                </li>
 
-            <p>• <strong>Xenoflora:</strong> The Tau System had plants called Xenoflora that granted Sentients individuality and free will from the Sentient Hivemind.</p>
+                <li>
+                    <span class="section-title">Xenoflora:</span>
+                    <span class="section-text">The Tau System had plants called Xenoflora that granted Sentients individuality and free will from the Sentient Hivemind.</span>
+                </li>
 
-            <p>• <strong>The Betrayal:</strong> The peace was a strategic setup. Orokin Executor Nitokh funded the Anarchs and Ballas to sabotage the peace between the Orokin and Sentients.</p>
+                <li>
+                    <span class="section-title">The Betrayal:</span>
+                    <span class="section-text">The peace was a strategic setup. Orokin Executor Nitokh funded the Anarchs and Ballas to sabotage the peace between the Orokin and Sentients.</span>
+                </li>
 
-            <p>• <strong>Adis:</strong> Adis and the other Anarchs played a role in the events that destroyed the possibility of lasting peace.</p>
+                <li>
+                    <span class="section-title">Adis:</span>
+                    <span class="section-text">Adis and the other Anarchs played a role in the events that destroyed the possibility of lasting peace.</span>
+                </li>
 
-            <p>• <strong>Margulis:</strong> Margulis's story connects to the wider history of the Orokin and the events that shaped the Old War.</p>
+                <li>
+                    <span class="section-title">Margulis:</span>
+                    <span class="section-text">Margulis's story connects to the wider history of the Orokin and the events that shaped the Old War.</span>
+                </li>
+            </ul>
         </div>
 
-        <div class="links">
-            <a href="../transcripts/old-peace.html">View Transcript</a>
-        </div>
+        <a class="transcript-link" href="../transcripts/old-peace.html">View Transcript</a>
     </main>
 
     <footer>
-        The Lorak Codex
+        The Lorak Codex — Warframe Lore Archive
     </footer>
+
 </body>
 </html>
