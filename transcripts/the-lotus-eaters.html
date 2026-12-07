@@ -11,131 +11,137 @@
 <link rel="canonical" href="https://lorakcodex.github.io/transcripts/the-lotus-eaters.html">
 
 <style>
-body{
-    margin:0;
-    background:#0b0b0b;
-    color:#ddd;
-    font-family:Arial,sans-serif;
+body {
+    margin: 0;
+    background: #0b0b0b;
+    color: #ddd;
+    font-family: Arial, sans-serif;
 }
 
-header{
-    background:#111;
-    padding:25px;
-    text-align:center;
-    border-bottom:1px solid #333;
+header {
+    background: #111;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 1px solid #333;
 }
 
-.site-title{
-    margin:0;
-    color:#d4af37;
-    letter-spacing:3px;
-    font-size:2em;
-    font-weight:bold;
+.site-title {
+    margin: 0;
+    color: #d4af37;
+    letter-spacing: 3px;
+    font-size: 2em;
+    font-weight: bold;
 }
 
-nav{
-    margin-top:15px;
+nav {
+    background: #151515;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px;
+    border-bottom: 1px solid #292929;
 }
 
-nav a{
-    color:#d4af37;
-    text-decoration:none;
-    margin:0 10px;
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
 }
 
-nav a:hover{
-    text-decoration:underline;
+nav a:hover {
+    color: #d4af37;
 }
 
-.container{
-    max-width:900px;
-    margin:30px auto;
-    padding:0 15px;
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px;
 }
 
-.back{
-    display:block;
-    color:#d4af37;
-    text-decoration:none;
-    font-weight:bold;
-    margin-bottom:20px;
+.back {
+    display: block;
+    color: #d4af37;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 20px;
 }
 
-.back:hover{
-    text-decoration:underline;
+.back:hover {
+    text-decoration: underline;
 }
 
-.quest-title{
-    color:#d4af37;
-    font-size:26px;
-    font-weight:bold;
-    margin-bottom:10px;
-    letter-spacing:1px;
+.quest-title {
+    color: #d4af37;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
 }
 
-.quest-description{
-    background:#111;
-    border-left:2px solid #d4af37;
-    padding:15px;
-    margin-bottom:25px;
-    line-height:1.8;
-    box-sizing:border-box;
+.quest-description {
+    background: #111;
+    border-left: 2px solid #d4af37;
+    padding: 15px;
+    margin-bottom: 25px;
+    line-height: 1.8;
+    box-sizing: border-box;
 }
 
-.mission-button{
-    width:100%;
-    background:#d4af37;
-    color:#0b0b0b;
-    border:none;
-    padding:14px 15px;
-    margin-top:10px;
-    text-align:left;
-    font-size:17px;
-    font-weight:bold;
-    cursor:pointer;
-    border-radius:4px;
-    box-sizing:border-box;
+.mission-button {
+    width: 100%;
+    background: #d4af37;
+    color: #0b0b0b;
+    border: none;
+    padding: 14px 15px;
+    margin-top: 10px;
+    text-align: left;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    box-sizing: border-box;
 }
 
 .mission-button:hover,
-.mission-button.active{
-    background:#d4af37;
-    color:#0b0b0b;
+.mission-button.active {
+    background: #d4af37;
+    color: #0b0b0b;
 }
 
-.content{
-    display:none;
-    padding:10px 0 10px 0;
+.content {
+    display: none;
+    padding: 10px 0;
 }
 
-.content.show{
-    display:block;
+.content.show {
+    display: block;
 }
 
-.label{
-    color:#d4af37;
-    font-weight:bold;
-    font-size:18px;
-    margin:18px 0 8px;
+.label {
+    color: #d4af37;
+    font-weight: bold;
+    font-size: 18px;
+    margin: 18px 0 8px;
 }
 
-.text{
-    background:#111;
-    border-left:2px solid #d4af37;
-    padding:15px;
-    margin-top:10px;
-    white-space:pre-line;
-    line-height:2.2;
-    box-sizing:border-box;
-    overflow-wrap:anywhere;
+.text {
+    background: #111;
+    border-left: 2px solid #d4af37;
+    padding: 15px;
+    margin-top: 10px;
+    white-space: pre-line;
+    line-height: 2.2;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
 }
 
-footer{
-    text-align:center;
-    padding:30px;
-    color:#777;
-    border-top:1px solid #333;
-    margin-top:40px;
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+    border-top: 1px solid #333;
+    margin-top: 40px;
 }
 </style>
 </head>
@@ -144,19 +150,19 @@ footer{
 
 <header>
     <div class="site-title">The Lorak Codex</div>
-
-    <nav>
-        <a href="../index.html">Home</a>
-        <a href="../quests.html">Quests</a>
-        <a href="../transcripts.html">Transcripts</a>
-        <a href="../extra-lore.html">Extra Lore</a>
-        <a href="../factions.html">Factions</a>
-        <a href="../timeline.html">Timeline</a>
-        <a href="../operations.html">Operations</a>
-        <a href="../args.html">ARGs</a>
-        <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
-    </nav>
 </header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../quests.html">Quests</a>
+    <a href="../transcripts.html">Transcripts</a>
+    <a href="../extra-lore.html">Extra Lore</a>
+    <a href="../factions.html">Factions</a>
+    <a href="../timeline.html">Timeline</a>
+    <a href="../operations.html">Operations</a>
+    <a href="../args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
+</nav>
 
 <div class="container">
 
@@ -171,7 +177,6 @@ footer{
     <button class="mission-button">1. Investigate The Sound</button>
 
     <div class="content">
-
         <div class="text">Natah/Lotus/Margulis: "Hm? Oh. It's you."
 
 Operator:
@@ -207,15 +212,12 @@ Natah/Lotus/Margulis: "You, my child. The Great Indifference wants to take. I wa
 Natah/Lotus/Margulis: "You, my champion. Please. Drown out that noise that beckons. If any other answers the call... no. It has to be you. Our paradox."
 
 Natah/Lotus/Margulis: "Do you hear it? The calls of angels, devils, life itself? It's grown so loud. It tries to follow in his footsteps through time. You must find him first."</div>
-
     </div>
 
     <button class="mission-button">2. Conclusion</button>
 
     <div class="content">
-
         <div class="text">“The link to the past is forged, but time is running out. While Loid works tirelessly and the Lotus keeps her lonely vigil, step by step the Indifference draws closer to its coveted prey.”</div>
-
     </div>
 
 </div>
@@ -225,11 +227,12 @@ Natah/Lotus/Margulis: "Do you hear it? The calls of angels, devils, life itself?
 </footer>
 
 <script>
-document.querySelectorAll(".mission-button").forEach(button=>{
-    button.addEventListener("click",()=>{
+document.querySelectorAll(".mission-button").forEach(button => {
+    button.addEventListener("click", () => {
         button.classList.toggle("active");
-        const content=button.nextElementSibling;
-        if(content){
+        const content = button.nextElementSibling;
+
+        if (content) {
             content.classList.toggle("show");
         }
     });
