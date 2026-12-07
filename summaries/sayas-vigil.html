@@ -5,78 +5,126 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Saya's Vigil - Quest Summaries - The Lorak Codex</title>
+
     <style>
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
             background: #0b0b0b;
             color: #ddd;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
         }
+
         header {
             background: #111;
             padding: 20px;
             text-align: center;
-            border-bottom: 2px solid #d4af37;
+            border-bottom: 1px solid #333;
         }
-        header h1 {
+
+        h1 {
             color: #d4af37;
             letter-spacing: 3px;
             margin: 0;
         }
+
         nav {
+            background: #151515;
             display: flex;
-            flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            flex-wrap: wrap;
+            gap: 20px;
             padding: 15px;
-            background: #111;
+            border-bottom: 1px solid #292929;
         }
+
         nav a {
-            color: #d4af37;
+            color: #ccc;
             text-decoration: none;
+            font-size: 14px;
         }
+
         nav a:hover {
-            text-decoration: underline;
+            color: #d4af37;
         }
+
         main {
             max-width: 900px;
-            margin: auto;
-            padding: 20px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
+
         h2 {
             color: #d4af37;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
         }
-        .back {
+
+        .back-link {
             display: block;
             color: #d4af37;
             text-decoration: none;
             font-weight: bold;
             margin-bottom: 20px;
         }
-        .summary {
-            background: #111;
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .summary-box {
+            background: #101010;
             border: 1px solid #333;
-            padding: 15px;
-            line-height: 1.6;
+            border-radius: 6px;
+            padding: 15px 20px;
         }
-        .transcript {
-            display: inline-block;
-            margin-top: 20px;
-            background: #d4af37;
-            color: #0b0b0b;
-            padding: 10px 15px;
+
+        .summary-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .summary-box li {
+            margin-bottom: 15px;
+        }
+
+        .summary-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-box li::marker {
+            color: #d4af37;
+        }
+
+        .section-title {
+            color: #d4af37;
             font-weight: bold;
-            text-decoration: none;
+            display: block;
         }
+
+        .section-text {
+            color: #fff;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .transcript-link {
+            display: inline-block;
+            color: #d4af37;
+            margin-top: 20px;
+            text-decoration: underline;
+        }
+
         footer {
             text-align: center;
+            color: #888;
+            margin-top: 40px;
             padding: 20px;
-            color: #777;
-            border-top: 1px solid #222;
-            margin-top: 30px;
+            border-top: 1px solid #333;
         }
     </style>
 </head>
+
 <body>
 
 <header>
@@ -92,31 +140,48 @@
     <a href="../timeline.html">Timeline</a>
     <a href="../operations.html">Operations</a>
     <a href="../args.html">ARGs</a>
-    <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
 </nav>
 
 <main>
-    <a class="back" href="../quests.html">← Back to Quest Index</a>
+    <a class="back-link" href="../quests.html">← Back to Quests</a>
 
     <h2>Saya's Vigil</h2>
 
-    <div class="summary">
-        <p><strong>• The Investigation:</strong> The Tenno arrives in Cetus, where Konzu asks for help investigating the disappearance of his old friend Onkko, Saya's husband.</p>
+    <div class="summary-box">
+        <ul>
+            <li>
+                <span class="section-title">The Investigation:</span>
+                <span class="section-text">The Tenno arrives in Cetus, where Konzu asks for help investigating the disappearance of his old friend Onkko, Saya's husband.</span>
+            </li>
 
-        <p><strong>• Saya's Memories:</strong> The Tenno works with Saya to uncover clues about Onkko's disappearance. Their investigation reveals that Saya's memories and her relationship with Onkko are tied to a mystery surrounding the Plains of Eidolon.</p>
+            <li>
+                <span class="section-title">Saya's Memories:</span>
+                <span class="section-text">The Tenno works with Saya to uncover clues about Onkko's disappearance. Their investigation reveals that Saya's memories and her relationship with Onkko are tied to a mystery surrounding the Plains of Eidolon.</span>
+            </li>
 
-        <p><strong>• The Grineer Operation:</strong> The search leads to a hidden Grineer operation involving a mysterious object connected to the Unum, the enormous Tower that protects Cetus.</p>
+            <li>
+                <span class="section-title">The Grineer Operation:</span>
+                <span class="section-text">The search leads to a hidden Grineer operation involving a mysterious object connected to the Unum, the enormous Tower that protects Cetus.</span>
+            </li>
 
-        <p><strong>• The Discovery:</strong> The Tenno uncovers the connection between the Grineer activity, the mysterious object, and the Eidolon phenomenon. The investigation also reveals more about Saya's past and Onkko's fate.</p>
+            <li>
+                <span class="section-title">The Discovery:</span>
+                <span class="section-text">The Tenno uncovers the connection between the Grineer activity, the mysterious object, and the Eidolon phenomenon. The investigation also reveals more about Saya's past and Onkko's fate.</span>
+            </li>
 
-        <p><strong>• Conclusion:</strong> The immediate investigation comes to an end, while the mysteries of the Unum and the Plains of Eidolon remain part of the wider story.</p>
+            <li>
+                <span class="section-title">Conclusion:</span>
+                <span class="section-text">The immediate investigation comes to an end, while the mysteries of the Unum and the Plains of Eidolon remain part of the wider story.</span>
+            </li>
+        </ul>
     </div>
 
-    <a class="transcript" href="../transcripts/saya-vigil.html">View Transcript</a>
+    <a class="transcript-link" href="../transcripts/saya-vigil.html">View Transcript</a>
 </main>
 
 <footer>
-    The Lorak Codex
+    The Lorak Codex — Warframe Lore Archive
 </footer>
 
 </body>
