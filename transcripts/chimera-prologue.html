@@ -4,129 +4,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Chimera Prologue Transcript | Warframe Lore | The Lorak Codex</title>
 <meta name="description" content="Read the full Chimera Prologue transcript from Warframe, featuring Ballas, Natah, the Lotus, the Man in the Wall, and the creation of the Paracesis.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://lorakcodex.github.io/transcripts/chimera-prologue.html">
 
 <style>
-* {
-    box-sizing: border-box;
+body{
+    margin:0;
+    background:#0b0b0b;
+    color:#ddd;
+    font-family:Arial,sans-serif;
 }
 
-body {
-    margin: 0;
-    background: #0b0b0b;
-    color: #ddd;
-    font-family: Arial, sans-serif;
+header{
+    background:#111;
+    padding:25px;
+    text-align:center;
+    border-bottom:1px solid #333;
 }
 
-header {
-    background: #111;
-    padding: 25px;
-    text-align: center;
-    border-bottom: 1px solid #333;
+header h1{
+    margin:0;
+    color:#d4af37;
+    letter-spacing:3px;
 }
 
-header h1 {
-    margin: 0;
-    color: #d4af37;
-    letter-spacing: 3px;
+nav{
+    background:#151515;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:15px;
+    border-bottom:1px solid #292929;
 }
 
-nav {
-    margin-top: 15px;
+nav a{
+    color:#ccc;
+    text-decoration:none;
+    font-size:14px;
 }
 
-nav a {
-    color: #d4af37;
-    text-decoration: none;
-    margin: 0 10px;
+nav a:hover{
+    color:#d4af37;
 }
 
-nav a:hover {
-    text-decoration: underline;
+.container{
+    max-width:900px;
+    margin:30px auto;
+    padding:0 15px;
 }
 
-.container {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 0 15px;
+.back{
+    display:block;
+    color:#d4af37;
+    text-decoration:none;
+    font-weight:bold;
+    margin-bottom:20px;
 }
 
-.back {
-    display: block;
-    color: #d4af37;
-    text-decoration: none;
-    font-weight: bold;
-    margin-bottom: 20px;
+.back:hover{
+    text-decoration:underline;
 }
 
-.back:hover {
-    text-decoration: underline;
+.quest-title{
+    color:#d4af37;
+    font-size:26px;
+    font-weight:bold;
+    margin-bottom:10px;
+    letter-spacing:1px;
 }
 
-.quest-title {
-    color: #d4af37;
-    font-size: 26px;
-    font-weight: bold;
-    margin-bottom: 10px;
-    letter-spacing: 1px;
-}
-
-.mission-button {
-    width: 100%;
-    background: #d4af37;
-    color: #0b0b0b;
-    border: none;
-    padding: 14px 15px;
-    margin-top: 10px;
-    text-align: left;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 4px;
+.mission-button{
+    width:100%;
+    background:#d4af37;
+    color:#0b0b0b;
+    border:none;
+    padding:14px 15px;
+    margin-top:10px;
+    text-align:left;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:4px;
+    box-sizing:border-box;
 }
 
 .mission-button:hover,
-.mission-button.active {
-    background: #d4af37;
-    color: #0b0b0b;
+.mission-button.active{
+    background:#d4af37;
+    color:#0b0b0b;
 }
 
-.content {
-    display: none;
-    padding: 10px 0;
+.content{
+    display:none;
+    padding:10px 0 10px 0;
 }
 
-.content.show {
-    display: block;
+.content.show{
+    display:block;
 }
 
-.label {
-    color: #d4af37;
-    font-weight: bold;
-    font-size: 18px;
-    margin: 18px 0 8px;
+.label{
+    color:#d4af37;
+    font-weight:bold;
+    font-size:18px;
+    margin:18px 0 8px;
 }
 
-.text {
-    background: #111;
-    border-left: 2px solid #d4af37;
-    padding: 15px;
-    margin-top: 10px;
-    white-space: pre-line;
-    line-height: 2.2;
-    overflow-wrap: anywhere;
+.text{
+    background:#111;
+    border-left:2px solid #d4af37;
+    padding:15px;
+    margin-top:10px;
+    white-space:pre-line;
+    line-height:2.2;
+    box-sizing:border-box;
+    overflow-wrap:anywhere;
 }
 
-footer {
-    text-align: center;
-    padding: 30px;
-    color: #777;
-    border-top: 1px solid #333;
-    margin-top: 40px;
+footer{
+    text-align:center;
+    padding:30px;
+    color:#777;
+    border-top:1px solid #333;
+    margin-top:40px;
 }
 </style>
 </head>
@@ -135,19 +138,19 @@ footer {
 
 <header>
     <h1>The Lorak Codex</h1>
-
-    <nav>
-        <a href="../index.html">Home</a>
-        <a href="../quests.html">Quests</a>
-        <a href="../transcripts.html">Transcripts</a>
-        <a href="../extra-lore.html">Extra Lore</a>
-        <a href="../factions.html">Factions</a>
-        <a href="../timeline.html">Timeline</a>
-        <a href="../operations.html">Operations</a>
-        <a href="../args.html">ARGs</a>
-        <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
-    </nav>
 </header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../quests.html">Quests</a>
+    <a href="../transcripts.html">Transcripts</a>
+    <a href="../extra-lore.html">Extra Lore</a>
+    <a href="../factions.html">Factions</a>
+    <a href="../timeline.html">Timeline</a>
+    <a href="../operations.html">Operations</a>
+    <a href="../args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+</nav>
 
 <div class="container">
 
@@ -258,13 +261,11 @@ Natah: "Tenno... Tenno..."</div>
 </footer>
 
 <script>
-document.querySelectorAll(".mission-button").forEach(button => {
-    button.addEventListener("click", () => {
+document.querySelectorAll(".mission-button").forEach(button=>{
+    button.addEventListener("click",()=>{
         button.classList.toggle("active");
-
-        const content = button.nextElementSibling;
-
-        if (content) {
+        const content=button.nextElementSibling;
+        if(content){
             content.classList.toggle("show");
         }
     });
