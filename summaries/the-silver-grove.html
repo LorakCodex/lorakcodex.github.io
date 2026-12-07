@@ -6,18 +6,23 @@
     <title>The Silver Grove - Quest Summaries - The Lorak Codex</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             font-family: Arial, sans-serif;
             background: #0b0b0b;
             color: #ddd;
+            line-height: 1.6;
         }
 
         header {
             background: #111;
             padding: 20px;
             text-align: center;
-            border-bottom: 2px solid #d4af37;
+            border-bottom: 1px solid #333;
         }
 
         header h1 {
@@ -27,69 +32,101 @@
         }
 
         nav {
+            background: #151515;
             display: flex;
-            flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            flex-wrap: wrap;
+            gap: 20px;
             padding: 15px;
-            background: #111;
+            border-bottom: 1px solid #292929;
         }
 
         nav a {
-            color: #d4af37;
+            color: #ccc;
             text-decoration: none;
+            font-size: 14px;
         }
 
         nav a:hover {
-            text-decoration: underline;
+            color: #d4af37;
         }
 
         main {
             max-width: 900px;
-            margin: auto;
-            padding: 20px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
 
         h2 {
             color: #d4af37;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
         }
 
         .back {
             display: block;
             color: #d4af37;
-            text-decoration: none;
             font-weight: bold;
             margin-bottom: 20px;
+            text-decoration: none;
         }
 
-        .summary {
-            background: #111;
+        .summary-box {
+            background: #101010;
             border: 1px solid #333;
-            padding: 15px;
-            line-height: 1.6;
+            border-radius: 6px;
+            padding: 15px 20px;
+        }
+
+        .summary-box ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .summary-box li {
+            margin-bottom: 15px;
+        }
+
+        .summary-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-box li::marker {
+            color: #d4af37;
+        }
+
+        .section-title {
+            color: #d4af37;
+            font-weight: bold;
+            display: block;
+        }
+
+        .section-text {
+            color: #ddd;
+            display: block;
+            margin-top: 5px;
         }
 
         .transcript {
             display: inline-block;
+            color: #d4af37;
             margin-top: 20px;
-            background: #d4af37;
-            color: #0b0b0b;
-            padding: 10px 15px;
+            text-decoration: underline;
             font-weight: bold;
-            text-decoration: none;
         }
 
         footer {
             text-align: center;
             padding: 20px;
-            color: #777;
-            border-top: 1px solid #222;
+            color: #888;
+            border-top: 1px solid #333;
             margin-top: 30px;
         }
     </style>
 </head>
 
 <body>
+
     <header>
         <h1>The Lorak Codex</h1>
     </header>
@@ -103,7 +140,7 @@
         <a href="../timeline.html">Timeline</a>
         <a href="../operations.html">Operations</a>
         <a href="../args.html">ARGs</a>
-        <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
+        <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
     </nav>
 
     <main>
@@ -111,21 +148,36 @@
 
         <h2>The Silver Grove</h2>
 
-        <div class="summary">
-            <p><strong>The Discovery:</strong> The Tenno receives a message from New Loka about a hidden sanctuary on Earth known as the Silver Grove.</p>
+        <div class="summary-box">
+            <ul>
+                <li>
+                    <span class="section-title">The Discovery:</span>
+                    <span class="section-text">The Tenno receives a message from New Loka about a hidden sanctuary on Earth known as the Silver Grove.</span>
+                </li>
 
-            <p><strong>The Search:</strong> Guided by Amaryn, the Tenno searches for the sacred grove and learns that it is protected by ancient plant life and powerful natural forces.</p>
+                <li>
+                    <span class="section-title">The Search:</span>
+                    <span class="section-text">Guided by Amaryn, the Tenno searches for the sacred grove and learns that it is protected by ancient plant life and powerful natural forces.</span>
+                </li>
 
-            <p><strong>The Apothics:</strong> The Tenno gathers plants and crafts special Apothics to reveal and awaken the grove's ancient guardians.</p>
+                <li>
+                    <span class="section-title">The Apothics:</span>
+                    <span class="section-text">The Tenno gathers plants and crafts special Apothics to reveal and awaken the grove's ancient guardians.</span>
+                </li>
 
-            <p><strong>The Conclusion:</strong> The Tenno confronts the Specters guarding the Silver Grove and uncovers more of its history, while helping preserve the sanctuary from those who would threaten it.</p>
+                <li>
+                    <span class="section-title">The Conclusion:</span>
+                    <span class="section-text">The Tenno confronts the Specters guarding the Silver Grove and uncovers more of its history, while helping preserve the sanctuary from those who would threaten it.</span>
+                </li>
+            </ul>
         </div>
 
         <a class="transcript" href="../transcripts/the-silver-grove.html">View Transcript</a>
     </main>
 
     <footer>
-        The Lorak Codex
+        The Lorak Codex — Warframe Lore Archive
     </footer>
+
 </body>
 </html>
