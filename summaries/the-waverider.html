@@ -13,16 +13,16 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background-color: #0b0b0b;
+            background: #0b0b0b;
             color: #ddd;
             line-height: 1.6;
         }
 
         header {
-            background-color: #111;
+            background: #111;
             padding: 20px;
             text-align: center;
-            border-bottom: 2px solid #d4af37;
+            border-bottom: 1px solid #333;
         }
 
         header h1 {
@@ -32,33 +32,34 @@
         }
 
         nav {
+            background: #151515;
             display: flex;
-            flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            flex-wrap: wrap;
+            gap: 20px;
             padding: 15px;
-            background-color: #111;
+            border-bottom: 1px solid #292929;
         }
 
         nav a {
-            color: #d4af37;
+            color: #ccc;
             text-decoration: none;
-            font-weight: bold;
+            font-size: 14px;
         }
 
         nav a:hover {
-            color: #fff;
+            color: #d4af37;
         }
 
         main {
             max-width: 900px;
-            margin: auto;
-            padding: 20px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
 
         h2 {
             color: #d4af37;
-            border-bottom: 1px solid #d4af37;
+            border-bottom: 1px solid #333;
             padding-bottom: 8px;
         }
 
@@ -70,30 +71,47 @@
             text-decoration: none;
         }
 
-        .summary {
-            background: #111;
+        .summary-box {
+            background: #101010;
             border: 1px solid #333;
             border-radius: 6px;
-            padding: 15px;
-            margin-bottom: 20px;
+            padding: 15px 20px;
         }
 
-        .summary p {
-            margin: 0 0 15px;
+        .summary-box ul {
+            padding-left: 20px;
+            margin: 0;
         }
 
-        .summary p:last-child {
+        .summary-box li {
+            margin-bottom: 15px;
+        }
+
+        .summary-box li:last-child {
             margin-bottom: 0;
         }
 
-        .links a {
+        .summary-box li::marker {
+            color: #d4af37;
+        }
+
+        .section-title {
+            color: #d4af37;
+            font-weight: bold;
+            display: block;
+        }
+
+        .section-text {
+            color: #ddd;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .transcript {
             display: inline-block;
-            color: #0b0b0b;
-            background: #d4af37;
-            padding: 10px 15px;
-            margin: 5px 8px 5px 0;
-            border-radius: 4px;
-            text-decoration: none;
+            color: #d4af37;
+            margin-top: 20px;
+            text-decoration: underline;
             font-weight: bold;
         }
 
@@ -108,6 +126,7 @@
 </head>
 
 <body>
+
     <header>
         <h1>The Lorak Codex</h1>
     </header>
@@ -121,7 +140,7 @@
         <a href="../timeline.html">Timeline</a>
         <a href="../operations.html">Operations</a>
         <a href="../args.html">ARGs</a>
-        <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
+        <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
     </nav>
 
     <main>
@@ -129,25 +148,41 @@
 
         <h2>The Waverider</h2>
 
-        <div class="summary">
-            <p>• <strong>The Comic:</strong> Roky discovers <em>Waverider #1</em>, a rare Graphica telling the story of Yareli, a legendary Warframe who inspired the Ventkids and their love of K-Driving. After Roky is left comatose from injuring her neuro-conduit while trying to unlock the comic, Boon asks the Tenno to finish what she started.</p>
+        <div class="summary-box">
+            <ul>
+                <li>
+                    <span class="section-title">The Comic:</span>
+                    <span class="section-text">Roky discovers <em>Waverider #1</em>, a rare Graphica telling the story of Yareli, a legendary Warframe who inspired the Ventkids and their love of K-Driving. After Roky is left comatose from injuring her neuro-conduit while trying to unlock the comic, Boon asks the Tenno to finish what she started.</span>
+                </li>
 
-            <p>• <strong>Roky’s Story:</strong> As the Tenno unlocks the comic’s pages, Boon narrates Yareli’s story. The Graphica depicts Yareli confronting Vulgran, a slave-driver who forces children to work assembling Grav-lifters. Yareli challenges him, giving the children hope and inspiring them to stand together.</p>
+                <li>
+                    <span class="section-title">Roky’s Story:</span>
+                    <span class="section-text">As the Tenno unlocks the comic’s pages, Boon narrates Yareli’s story. The Graphica depicts Yareli confronting Vulgran, a slave-driver who forces children to work assembling Grav-lifters. Yareli challenges him, giving the children hope and inspiring them to stand together.</span>
+                </li>
 
-            <p>• <strong>The Trials:</strong> The Tenno completes a series of K-Drive challenges to unlock the comic’s five pages, gradually revealing Yareli’s story. Meanwhile, Nef Anyo pressures the Ventkids to hand over the completed Graphica in exchange for resolving their debts and helping Roky.</p>
+                <li>
+                    <span class="section-title">The Trials:</span>
+                    <span class="section-text">The Tenno completes a series of K-Drive challenges to unlock the comic’s five pages, gradually revealing Yareli’s story. Meanwhile, Nef Anyo pressures the Ventkids to hand over the completed Graphica in exchange for resolving their debts and helping Roky.</span>
+                </li>
 
-            <p>• <strong>The Rescue:</strong> After the comic is completed, Boon discovers that the mysterious buyer on Deimos is Grandmother. She gives the Ventkids an elixir that restores Roky’s neuro-conduit, allowing her to awaken. Grandmother also purchases the ventilation shafts where the Ventkids live, freeing them from their debts to Nef Anyo.</p>
+                <li>
+                    <span class="section-title">The Rescue:</span>
+                    <span class="section-text">After the comic is completed, Boon discovers that the mysterious buyer on Deimos is Grandmother. She gives the Ventkids an elixir that restores Roky’s neuro-conduit, allowing her to awaken. Grandmother also purchases the ventilation shafts where the Ventkids live, freeing them from their debts to Nef Anyo.</span>
+                </li>
 
-            <p><strong>Conclusion:</strong> Grandmother sends the Tenno a message explaining what she has done and sends them Yareli’s blueprint. She asks the Tenno to build Yareli and don the Yareli Warframe when visiting the Ventkids, in the hope that the children will enjoy meeting the legendary Waverider herself.</p>
+                <li>
+                    <span class="section-title">Conclusion:</span>
+                    <span class="section-text">Grandmother sends the Tenno a message explaining what she has done and sends them Yareli’s blueprint. She asks the Tenno to build Yareli and don the Yareli Warframe when visiting the Ventkids, in the hope that the children will enjoy meeting the legendary Waverider herself.</span>
+                </li>
+            </ul>
         </div>
 
-        <div class="links">
-            <a href="../transcripts/the-waverider.html">View Transcript</a>
-        </div>
+        <a class="transcript" href="../transcripts/the-waverider.html">View Transcript</a>
     </main>
 
     <footer>
-        The Lorak Codex
+        The Lorak Codex — Warframe Lore Archive
     </footer>
+
 </body>
 </html>
