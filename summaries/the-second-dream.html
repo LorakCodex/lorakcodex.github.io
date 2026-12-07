@@ -13,16 +13,16 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background-color: #0b0b0b;
+            background: #0b0b0b;
             color: #ddd;
             line-height: 1.6;
         }
 
         header {
-            background-color: #111;
+            background: #111;
             padding: 20px;
             text-align: center;
-            border-bottom: 2px solid #d4af37;
+            border-bottom: 1px solid #333;
         }
 
         header h1 {
@@ -32,33 +32,34 @@
         }
 
         nav {
+            background: #151515;
             display: flex;
-            flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            flex-wrap: wrap;
+            gap: 20px;
             padding: 15px;
-            background-color: #111;
+            border-bottom: 1px solid #292929;
         }
 
         nav a {
-            color: #d4af37;
+            color: #ccc;
             text-decoration: none;
-            font-weight: bold;
+            font-size: 14px;
         }
 
         nav a:hover {
-            color: #fff;
+            color: #d4af37;
         }
 
         main {
             max-width: 900px;
-            margin: auto;
-            padding: 20px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
 
         h2 {
             color: #d4af37;
-            border-bottom: 1px solid #d4af37;
+            border-bottom: 1px solid #333;
             padding-bottom: 8px;
         }
 
@@ -70,30 +71,47 @@
             text-decoration: none;
         }
 
-        .summary {
-            background: #111;
+        .summary-box {
+            background: #101010;
             border: 1px solid #333;
             border-radius: 6px;
-            padding: 15px;
-            margin-bottom: 20px;
+            padding: 15px 20px;
         }
 
-        .summary p {
-            margin: 0 0 15px;
+        .summary-box ul {
+            padding-left: 20px;
+            margin: 0;
         }
 
-        .summary p:last-child {
+        .summary-box li {
+            margin-bottom: 15px;
+        }
+
+        .summary-box li:last-child {
             margin-bottom: 0;
         }
 
-        .links a {
+        .summary-box li::marker {
+            color: #d4af37;
+        }
+
+        .section-title {
+            color: #d4af37;
+            font-weight: bold;
+            display: block;
+        }
+
+        .section-text {
+            display: block;
+            color: #ddd;
+            margin-top: 5px;
+        }
+
+        .transcript {
             display: inline-block;
-            color: #0b0b0b;
-            background: #d4af37;
-            padding: 10px 15px;
-            margin: 5px 8px 5px 0;
-            border-radius: 4px;
-            text-decoration: none;
+            color: #d4af37;
+            margin-top: 20px;
+            text-decoration: underline;
             font-weight: bold;
         }
 
@@ -108,6 +126,7 @@
 </head>
 
 <body>
+
     <header>
         <h1>The Lorak Codex</h1>
     </header>
@@ -121,7 +140,7 @@
         <a href="../timeline.html">Timeline</a>
         <a href="../operations.html">Operations</a>
         <a href="../args.html">ARGs</a>
-        <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
+        <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
     </nav>
 
     <main>
@@ -129,17 +148,36 @@
 
         <h2>The Second Dream</h2>
 
-        <div class="summary">
-            <p>Summary coming soon.</p>
+        <div class="summary-box">
+            <ul>
+                <li>
+                    <span class="section-title">Hunhow's Return:</span>
+                    <span class="section-text">The World-Destroyer Sentient, Hunhow, lurks at the cusp of the Lotus' mind with the goal to destroy what "Natah", now Lotus, had left behind: the Tenno. His destructive plans are aided by the Stalker, a mysterious character who resembles the Tenno in all but intention. The Lotus conscripts the Tenno to protect their own weakpoint, a hidden place called the Reservoir, from Hunhow and the Stalker's attacks.</span>
+                </li>
+
+                <li>
+                    <span class="section-title">The Reservoir's Reveal:</span>
+                    <span class="section-text">The Tenno are reluctantly joined by Alad V to aid the Lotus' defensive efforts. However, her plans fall through and the Reservoir's location is revealed: Earth's moon, Lua, hidden in the Void long ago by the Lotus. The Stalker raids Lua and collapses the Void around the moon to destroy the Reservoir. The Lotus and Tenno pull Lua out of the Void to prevent further structural damage but that leaves the moon exposed to Hunhow’s more direct attacks by Sentient forces. Alad V runs away to avoid Hunhow’s attention.</span>
+                </li>
+
+                <li>
+                    <span class="section-title">Forming a New Somatic Link:</span>
+                    <span class="section-text">While protecting the Reservoir, the Tenno hear of memories belonging to the couple, Margulis and Ballas, discussing the salvation of the "devils". In the end of the recollection, Margulis is executed for protecting the "devils" that are revealed to be her wards and the weak points of the Tenno: the Operators, human children with immense void powers. The Stalker hesitates to kill a weakened Operator and allows the Operator to escape. Despite his hesitance, Hunhow commands the Stalker to attack the Operator back in their Orbiter. The attack fails and the Operator reforms their Somatic Link to their Orbiter.</span>
+                </li>
+
+                <li>
+                    <span class="section-title">To Fight on Two Fronts:</span>
+                    <span class="section-text">Awakened from the dream sequence, the Operator and Lotus establish the Operator's certain past: they are one of the children found aboard the Zariman Ten Zero after its Void-Jump failure and disappearance of its adult crew. The Archimedean, Margulis, chose to work with the children to help them control their powers. In time, the Tenno became too powerful of a threat to the Orokin. Margulis had confronted the Orokin to keep helping the Tenno and was executed for her disobedience; the Orokin continued to use her work of Transference technology to control the Operators who she sent to rest in the dream sequence before her execution. With the Operator's past now affirmed, they and the Lotus continue their work.</span>
+                </li>
+            </ul>
         </div>
 
-        <div class="links">
-            <a href="../transcripts/the-second-dream.html">View Transcript</a>
-        </div>
+        <a class="transcript" href="../transcripts/the-second-dream.html">View Transcript</a>
     </main>
 
     <footer>
-        The Lorak Codex
+        The Lorak Codex — Warframe Lore Archive
     </footer>
+
 </body>
 </html>
