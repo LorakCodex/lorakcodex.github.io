@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,11 +7,15 @@
     <meta name="description" content="Read The Lorak Codex summary of Warframe's Stolen Dreams quest, following the search for the Arcane Codices and hidden Orokin secrets.">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
+            margin: 0;
             background: #0b0b0b;
             color: #ddd;
             font-family: Arial, sans-serif;
-            margin: 0;
             line-height: 1.6;
         }
 
@@ -58,18 +61,18 @@
         h2 {
             color: #d4af37;
             border-bottom: 1px solid #333;
-            padding-bottom: 8px;
+            padding-bottom: 10px;
         }
 
-        .back-link {
+        .back {
             display: block;
             color: #d4af37;
-            text-decoration: none;
             font-weight: bold;
+            text-decoration: none;
             margin-bottom: 20px;
         }
 
-        .back-link:hover {
+        .back:hover {
             text-decoration: underline;
         }
 
@@ -82,10 +85,11 @@
 
         .summary-box ul {
             margin: 0;
-            padding-left: 20px;
+            padding-left: 25px;
         }
 
         .summary-box li {
+            color: #ddd;
             margin-bottom: 15px;
         }
 
@@ -100,85 +104,84 @@
         .section-title {
             color: #d4af37;
             font-weight: bold;
-            display: block;
         }
 
         .section-text {
-            color: #fff;
             display: block;
+            color: #ddd;
             margin-top: 5px;
         }
 
         .transcript-link {
             display: inline-block;
-            color: #d4af37;
             margin-top: 20px;
+            color: #d4af37;
             text-decoration: underline;
         }
 
         footer {
             text-align: center;
-            color: #888;
-            margin-top: 40px;
-            padding: 20px;
+            padding: 30px;
+            color: #777;
             border-top: 1px solid #333;
+            margin-top: 50px;
         }
     </style>
 </head>
 
 <body>
 
-<header>
-    <h1>The Lorak Codex</h1>
-</header>
+    <header>
+        <h1>The Lorak Codex</h1>
+    </header>
 
-<nav>
-    <a href="../index.html">Home</a>
-    <a href="../quests.html">Quests</a>
-    <a href="../transcripts.html">Transcripts</a>
-    <a href="../extra-lore.html">Extra Lore</a>
-    <a href="../factions.html">Factions</a>
-    <a href="../timeline.html">Timeline</a>
-    <a href="../operations.html">Operations</a>
-    <a href="../args.html">ARGs</a>
-    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
-</nav>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../quests.html">Quests</a>
+        <a href="../transcripts.html">Transcripts</a>
+        <a href="../extra-lore.html">Extra Lore</a>
+        <a href="../factions.html">Factions</a>
+        <a href="../timeline.html">Timeline</a>
+        <a href="../operations.html">Operations</a>
+        <a href="../args.html">ARGs</a>
+        <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+    </nav>
 
-<main>
-    <a class="back-link" href="../quests.html">← Back to Quests</a>
+    <main>
+        <a class="back" href="../quests.html">← Back to Quest Index</a>
 
-    <h2>Stolen Dreams</h2>
+        <h2>Stolen Dreams</h2>
 
-    <div class="summary-box">
-        <ul>
-            <li>
-                <span class="section-title">The Investigation:</span>
-                <span class="section-text">The Tenno investigates mysterious artifacts known as the Arcane Codices, which have attracted the attention of both the Corpus and the Grineer.</span>
-            </li>
+        <div class="summary-box">
+            <ul>
+                <li>
+                    <span class="section-title">The Investigation:</span>
+                    <span class="section-text">The Tenno investigates mysterious artifacts known as the Arcane Codices, which have attracted the attention of both the Corpus and the Grineer.</span>
+                </li>
 
-            <li>
-                <span class="section-title">The Rivalry:</span>
-                <span class="section-text">The Tenno follows the trail of the artifacts, competing with Corpus and Grineer forces who are searching for the same Orokin secrets.</span>
-            </li>
+                <li>
+                    <span class="section-title">The Rivalry:</span>
+                    <span class="section-text">The Tenno follows the trail of the artifacts, competing with Corpus and Grineer forces who are searching for the same Orokin secrets.</span>
+                </li>
 
-            <li>
-                <span class="section-title">The Discovery:</span>
-                <span class="section-text">The investigation reveals that the artifacts contain clues connected to hidden Orokin knowledge and the mysterious past of the Origin System.</span>
-            </li>
+                <li>
+                    <span class="section-title">The Discovery:</span>
+                    <span class="section-text">The investigation reveals that the artifacts contain clues connected to hidden Orokin knowledge and the mysterious past of the Origin System.</span>
+                </li>
 
-            <li>
-                <span class="section-title">The Conclusion:</span>
-                <span class="section-text">The Tenno recovers the Codices and uncovers evidence of a larger mystery, setting the stage for further investigations into Orokin secrets.</span>
-            </li>
-        </ul>
-    </div>
+                <li>
+                    <span class="section-title">The Conclusion:</span>
+                    <span class="section-text">The Tenno recovers the Codices and uncovers evidence of a larger mystery, setting the stage for further investigations into Orokin secrets.</span>
+                </li>
+            </ul>
+        </div>
 
-    <a class="transcript-link" href="../transcripts/stolen-dreams.html">View Transcript</a>
-</main>
+        <a class="transcript-link" href="../transcripts/stolen-dreams.html">View Transcript</a>
+    </main>
 
-<footer>
-    The Lorak Codex — Warframe Lore Archive
-</footer>
+    <footer>
+        The Lorak Codex — Warframe Lore Archive
+    </footer>
 
 </body>
 </html>
