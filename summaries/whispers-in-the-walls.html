@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,30 +12,23 @@
 
         body {
             margin: 0;
-            background: #0b0b0b;
-            color: #e6e6e6;
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: Arial, sans-serif;
+            background-color: #0b0b0b;
+            color: #ddd;
             line-height: 1.6;
         }
 
         header {
             background: #111;
-            border-bottom: 1px solid #333;
-            padding: 30px 20px;
+            padding: 20px;
             text-align: center;
+            border-bottom: 1px solid #333;
         }
 
         header h1 {
-            margin: 0;
             color: #d4af37;
-            font-size: 32px;
             letter-spacing: 3px;
-        }
-
-        header p {
-            margin-top: 10px;
-            color: #999;
-            font-size: 14px;
+            margin: 0;
         }
 
         nav {
@@ -60,14 +52,14 @@
         }
 
         main {
-            max-width: 1000px;
-            margin: auto;
-            padding: 30px 20px;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
 
         h2 {
             color: #d4af37;
-            border-bottom: 1px solid #d4af37;
+            border-bottom: 1px solid #333;
             padding-bottom: 8px;
         }
 
@@ -79,52 +71,54 @@
             text-decoration: none;
         }
 
-        .summary {
-            background: #141414;
-            border: 1px solid #292929;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
+        .summary-box {
+            background: #101010;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 15px 20px;
         }
 
-        .summary p {
-            margin: 0 0 15px;
-            color: #ddd;
-            line-height: 1.7;
+        .summary-box ul {
+            padding-left: 20px;
+            margin: 0;
         }
 
-        .summary p:last-child {
+        .summary-box li {
+            margin-bottom: 15px;
+        }
+
+        .summary-box li:last-child {
             margin-bottom: 0;
         }
 
-        .links a {
+        .summary-box li::marker {
+            color: #d4af37;
+        }
+
+        .section-title {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .section-text {
+            display: block;
+            color: #ddd;
+            margin-top: 5px;
+        }
+
+        .transcript-link {
             display: inline-block;
-            color: #0b0b0b;
-            background: #d4af37;
-            padding: 10px 15px;
-            margin: 5px 8px 5px 0;
-            border-radius: 4px;
-            text-decoration: none;
+            color: #d4af37;
+            margin-top: 20px;
             font-weight: bold;
         }
 
         footer {
             text-align: center;
-            padding: 30px 20px;
-            border-top: 1px solid #292929;
-            color: #a0a0a0;
-            font-size: 13px;
-            margin-top: 40px;
-        }
-
-        @media (max-width: 480px) {
-            header h1 {
-                font-size: 26px;
-            }
-
-            main {
-                padding: 20px 16px;
-            }
+            padding: 20px;
+            color: #888;
+            border-top: 1px solid #333;
+            margin-top: 30px;
         }
     </style>
 </head>
@@ -132,8 +126,7 @@
 <body>
 
 <header>
-    <h1>THE LORAK CODEX</h1>
-    <p>Archives of history, transcripts and forgotten truths.</p>
+    <h1>The Lorak Codex</h1>
 </header>
 
 <nav>
@@ -154,24 +147,31 @@
 
     <h2>Whispers in the Walls</h2>
 
-    <div class="summary">
+    <div class="summary-box">
+        <ul>
+            <li>
+                <span class="section-title">The Kalymos Sequence:</span>
+                <span class="section-text">Necraloid summons the Tenno to the Necralisk to help him wake “The Sleeper” to complete the Kalymos Sequence. The then newly re-awakened “Sleeper”--- the genuine Loid in the flesh— informs the chosen Tenno wielding Albrecht’s Grimoire the purpose of the Kalymos Sequence: send the chosen Tenno to Albrecht Entrati, who has trapped himself in 1999 to distract the Man in the Wall from Loid and their research.</span>
+            </li>
 
-        <p><strong>The Kalymos Sequence:</strong> Necraloid summons the Tenno to the Necralisk to help him wake “The Sleeper” to complete the Kalymos Sequence. The then newly re-awakened “Sleeper”--- the genuine Loid in the flesh— informs the chosen Tenno wielding Albrecht’s Grimoire the purpose of the Kalymos Sequence: send the chosen Tenno to Albrecht Entrati, who has trapped himself in 1999 to distract the Man in the Wall from Loid and their research.</p>
+            <li>
+                <span class="section-title">The Missing Page:</span>
+                <span class="section-text">Frustrated that helping Albrecht seal himself in 1999 supposedly did nothing of value, Loid’s anger is further compounded by the Man in the Wall’s taunts. After installing the Jahu Gargoyle, the Chosen Operator and Loid will be able to understand the Cavia, Albrecht’s experimental pets. The Norg fish, Fibonacci, informs the chosen operator and Loid that without the last page of the Grimoire, they cannot comprehend Albrecht’s true intentions.</span>
+            </li>
 
-        <p><strong>The Missing Page:</strong> Frustrated that helping Albrecht seal himself in 1999 supposedly did nothing of value, Loid’s anger is further compounded by the Man in the Wall’s taunts. After installing the Jahu Gargoyle, the Chosen Operator and Loid will be able to understand the Cavia, Albrecht’s experimental pets. The Norg fish, Fibonacci, informs the chosen operator and Loid that without the last page of the Grimoire, they cannot comprehend Albrecht’s true intentions.</p>
-
-        <p><strong>The Vessels:</strong> The Man in the Wall—the great Indifference—attacks the Sanctum Anatomica directly with his Murmur forces fueled by Loid’s anger towards Albrecht. While fighting the Murmur, the chosen operator will be able to hear Albrecht’s true intentions for Loid; Albrecht’s words are full of praise and love for Loid rather than taunting insults of neglect. The mission ends with the Chosen Operator using one of the gigantic Vessels to show Loid what Albrecht’s intentions were, and to finally slow the Indifference’s attacks.</p>
-
+            <li>
+                <span class="section-title">The Vessels:</span>
+                <span class="section-text">The Man in the Wall—the great Indifference—attacks the Sanctum Anatomica directly with his Murmur forces fueled by Loid’s anger towards Albrecht. While fighting the Murmur, the chosen operator will be able to hear Albrecht’s true intentions for Loid; Albrecht’s words are full of praise and love for Loid rather than taunting insults of neglect. The mission ends with the Chosen Operator using one of the gigantic Vessels to show Loid what Albrecht’s intentions were, and to finally slow the Indifference’s attacks.</span>
+            </li>
+        </ul>
     </div>
 
-    <div class="links">
-        <a href="../transcripts/whispers-in-the-walls.html">View Transcript</a>
-    </div>
+    <a class="transcript-link" href="../transcripts/whispers-in-the-walls.html">View Transcript</a>
 
 </main>
 
 <footer>
-    The Lorak Codex · A fan-made Warframe lore archive
+    The Lorak Codex — Warframe Lore Archive
 </footer>
 
 </body>
