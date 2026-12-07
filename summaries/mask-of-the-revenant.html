@@ -5,78 +5,126 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mask of the Revenant - Quest Summaries - The Lorak Codex</title>
+
     <style>
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
             background: #0b0b0b;
             color: #ddd;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
         }
+
         header {
             background: #111;
             padding: 20px;
             text-align: center;
-            border-bottom: 2px solid #d4af37;
+            border-bottom: 1px solid #333;
         }
-        header h1 {
+
+        h1 {
             color: #d4af37;
             letter-spacing: 3px;
             margin: 0;
         }
+
         nav {
+            background: #151515;
             display: flex;
-            flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            flex-wrap: wrap;
+            gap: 20px;
             padding: 15px;
-            background: #111;
+            border-bottom: 1px solid #292929;
         }
+
         nav a {
-            color: #d4af37;
+            color: #ccc;
             text-decoration: none;
+            font-size: 14px;
         }
+
         nav a:hover {
-            text-decoration: underline;
+            color: #d4af37;
         }
+
         main {
             max-width: 900px;
-            margin: auto;
-            padding: 20px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
+
         h2 {
             color: #d4af37;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
         }
-        .back {
+
+        .back-link {
             display: block;
             color: #d4af37;
             text-decoration: none;
             font-weight: bold;
             margin-bottom: 20px;
         }
-        .summary {
-            background: #111;
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .summary-box {
+            background: #101010;
             border: 1px solid #333;
-            padding: 15px;
-            line-height: 1.6;
+            border-radius: 6px;
+            padding: 15px 20px;
         }
-        .transcript {
-            display: inline-block;
-            margin-top: 20px;
-            background: #d4af37;
-            color: #0b0b0b;
-            padding: 10px 15px;
+
+        .summary-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .summary-box li {
+            margin-bottom: 15px;
+        }
+
+        .summary-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-box li::marker {
+            color: #d4af37;
+        }
+
+        .section-title {
+            color: #d4af37;
             font-weight: bold;
-            text-decoration: none;
+            display: block;
         }
+
+        .section-text {
+            color: #fff;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .transcript-link {
+            display: inline-block;
+            color: #d4af37;
+            margin-top: 20px;
+            text-decoration: underline;
+        }
+
         footer {
             text-align: center;
+            color: #888;
+            margin-top: 40px;
             padding: 20px;
-            color: #777;
-            border-top: 1px solid #222;
-            margin-top: 30px;
+            border-top: 1px solid #333;
         }
     </style>
 </head>
+
 <body>
 
 <header>
@@ -92,29 +140,43 @@
     <a href="../timeline.html">Timeline</a>
     <a href="../operations.html">Operations</a>
     <a href="../args.html">ARGs</a>
-    <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
 </nav>
 
 <main>
-    <a class="back" href="../quests.html">← Back to Quest Index</a>
+    <a class="back-link" href="../quests.html">← Back to Quests</a>
 
     <h2>Mask of the Revenant</h2>
 
-    <div class="summary">
-        <p><strong>• The Mask:</strong> The Tenno obtains a mysterious mask connected to the lost history of the Revenant Warframe and the people of Cetus.</p>
+    <div class="summary-box">
+        <ul>
+            <li>
+                <span class="section-title">The Mask:</span>
+                <span class="section-text">The Tenno obtains a mysterious mask connected to the lost history of the Revenant Warframe and the people of Cetus.</span>
+            </li>
 
-        <p><strong>• The Unfinished Story:</strong> By investigating the mask and speaking with Nakak, the Tenno uncovers a legend involving the Eidolon and a mysterious guardian who once protected the Plains of Eidolon.</p>
+            <li>
+                <span class="section-title">The Unfinished Story:</span>
+                <span class="section-text">By investigating the mask and speaking with Nakak, the Tenno uncovers a legend involving the Eidolon and a mysterious guardian who once protected the Plains of Eidolon.</span>
+            </li>
 
-        <p><strong>• The Revenant:</strong> The investigation leads the Tenno to discover traces of the Revenant Warframe, whose connection to the Eidolon transformed it into something strange and dangerous.</p>
+            <li>
+                <span class="section-title">The Revenant:</span>
+                <span class="section-text">The investigation leads the Tenno to discover traces of the Revenant Warframe, whose connection to the Eidolon transformed it into something strange and dangerous.</span>
+            </li>
 
-        <p><strong>• Conclusion:</strong> The Tenno follows the clues surrounding the Revenant's past and recovers the blueprints needed to reconstruct the Warframe.</p>
+            <li>
+                <span class="section-title">Conclusion:</span>
+                <span class="section-text">The Tenno follows the clues surrounding the Revenant's past and recovers the blueprints needed to reconstruct the Warframe.</span>
+            </li>
+        </ul>
     </div>
 
-    <a class="transcript" href="../transcripts/mask-of-the-revenant.html">View Transcript</a>
+    <a class="transcript-link" href="../transcripts/mask-of-the-revenant.html">View Transcript</a>
 </main>
 
 <footer>
-    The Lorak Codex
+    The Lorak Codex — Warframe Lore Archive
 </footer>
 
 </body>
