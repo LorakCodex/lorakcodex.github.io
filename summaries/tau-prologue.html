@@ -1,186 +1,172 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tau Prologue - Quest Summary - The Lorak Codex</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tau Prologue - Quest Summary - The Lorak Codex</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-body {
-    margin: 0;
-    background: #0b0b0b;
-    color: #ddd;
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-}
+        body {
+            margin: 0;
+            background: #0b0b0b;
+            color: #ddd;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
 
-header {
-    background: #111;
-    padding: 20px;
-    text-align: center;
-    border-bottom: 1px solid #333;
-}
+        header {
+            background: #111;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
 
-h1 {
-    color: #d4af37;
-    letter-spacing: 3px;
-    margin: 0;
-}
+        h1 {
+            color: #d4af37;
+            letter-spacing: 3px;
+            margin: 0;
+        }
 
-nav {
-    background: #151515;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding: 15px;
-    border-bottom: 1px solid #292929;
-}
+        nav {
+            background: #151515;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 15px;
+            border-bottom: 1px solid #292929;
+        }
 
-nav a {
-    color: #ccc;
-    text-decoration: none;
-    font-size: 14px;
-}
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+        }
 
-nav a:hover {
-    color: #d4af37;
-}
+        nav a:hover {
+            color: #d4af37;
+        }
 
-main {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
 
-h2 {
-    color: #d4af37;
-    border-bottom: 1px solid #333;
-    padding-bottom: 10px;
-}
+        h2 {
+            color: #d4af37;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
 
-.back {
-    display: block;
-    color: #d4af37;
-    font-weight: bold;
-    text-decoration: none;
-    margin-bottom: 20px;
-}
+        .back {
+            display: block;
+            color: #d4af37;
+            font-weight: bold;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
 
-.back:hover {
-    text-decoration: underline;
-}
+        .back:hover {
+            text-decoration: underline;
+        }
 
-.summary-box {
-    background: #101010;
-    border: 1px solid #333;
-    border-radius: 6px;
-    padding: 15px 20px;
-}
+        .summary-box {
+            background: #101010;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 15px 20px;
+        }
 
-.summary-box ul {
-    margin: 0;
-    padding-left: 25px;
-}
+        .summary-box ul {
+            margin: 0;
+            padding-left: 25px;
+        }
 
-.summary-box li {
-    color: #ddd;
-    margin-bottom: 15px;
-}
+        .summary-box li {
+            color: #ddd;
+            margin-bottom: 15px;
+        }
 
-.summary-box li:last-child {
-    margin-bottom: 0;
-}
+        .summary-box li:last-child {
+            margin-bottom: 0;
+        }
 
-.summary-box li::marker {
-    color: #d4af37;
-}
+        .summary-box li::marker {
+            color: #d4af37;
+        }
 
-.section-title {
-    color: #d4af37;
-    font-weight: bold;
-}
+        .section-title {
+            color: #d4af37;
+            font-weight: bold;
+        }
 
-.section-text {
-    display: block;
-    color: #ddd;
-    margin-top: 5px;
-}
+        .section-text {
+            color: #ddd;
+        }
 
-.transcript-link {
-    display: inline-block;
-    margin-top: 20px;
-    color: #d4af37;
-    text-decoration: underline;
-}
+        .transcript-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #d4af37;
+            text-decoration: underline;
+        }
 
-footer {
-    text-align: center;
-    padding: 30px;
-    color: #777;
-    border-top: 1px solid #333;
-    margin-top: 50px;
-}
-</style>
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            border-top: 1px solid #333;
+            margin-top: 50px;
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <h1>The Lorak Codex</h1>
-</header>
+    <header>
+        <h1>The Lorak Codex</h1>
+    </header>
 
-<nav>
-    <a href="../index.html">Home</a>
-    <a href="../quests.html">Quests</a>
-    <a href="../transcripts.html">Transcripts</a>
-    <a href="../extra-lore.html">Extra Lore</a>
-    <a href="../factions.html">Factions</a>
-    <a href="../timeline.html">Timeline</a>
-    <a href="../operations.html">Operations</a>
-    <a href="../args.html">ARGs</a>
-    <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
-</nav>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../quests.html">Quests</a>
+        <a href="../transcripts.html">Transcripts</a>
+        <a href="../extra-lore.html">Extra Lore</a>
+        <a href="../factions.html">Factions</a>
+        <a href="../timeline.html">Timeline</a>
+        <a href="../operations.html">Operations</a>
+        <a href="../args.html">ARGs</a>
+        <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
+    </nav>
 
-<main>
+    <main>
 
-    <a class="back" href="../quests.html">← Back to Quest Index</a>
+        <a class="back" href="../quests.html">← Back to Quest Index</a>
 
-    <h2>Tau Prologue</h2>
+        <h2>Tau Prologue</h2>
 
-    <div class="summary-box">
-        <ul>
-            <li>
-                <span class="section-title">The Lotus's Deal</span>
-                <span class="section-text">The Drifter, despite the Operator's reluctance, dives into the Lotus' memories and recovers her memory of the deal she made with The Man in The Wall to protect the Operators after the Old Peace. To preserve the Lotus' memories, the Drifter makes a deal with The Man in The Wall to travel to Tau to find out what Albrecht is doing over there.</span>
-            </li>
+        <div class="summary-box">
+            <ul>
+                <li><span class="section-title">The Lotus's Deal:</span> <span class="section-text">The Drifter, despite the Operator's reluctance, dives into the Lotus' memories and recovers her memory of the deal she made with The Man in The Wall to protect the Operators after the Old Peace. To preserve the Lotus' memories, the Drifter makes a deal with The Man in The Wall to travel to Tau to find out what Albrecht is doing over there.</span></li>
 
-            <li>
-                <span class="section-title">Feeding Praghasa</span>
-                <span class="section-text">To begin the ventures to Tau, the Lotus requires fuel for the resting Sentient ship and her mother, Praghasa; she consigns the infested moon of Eris as the fuel source. The Tenno then use Albrecht's Vessels to clear parts of Eris and to signal Praghasa to awaken and feed.</span>
-            </li>
+                <li><span class="section-title">Feeding Praghasa:</span> <span class="section-text">To begin the ventures to Tau, the Lotus requires fuel for the resting Sentient ship and her mother, Praghasa; she consigns the infested moon of Eris as the fuel source. The Tenno then use Albrecht's Vessels to clear parts of Eris and to signal Praghasa to awaken and feed.</span></li>
 
-            <li>
-                <span class="section-title">Natahgasa</span>
-                <span class="section-text">After a sufficient meal, Praghasa destroys the rest of Eris for fuel. She is now able to make the trip to Tau, but not without a navigator. The Lotus sacrifices herself once more to merge with Praghasa to become the ship's navigator; their merged title, "Natahgasa", will be preserved only in Tau.</span>
-            </li>
-        </ul>
-    </div>
+                <li><span class="section-title">Natahgasa:</span> <span class="section-text">After a sufficient meal, Praghasa destroys the rest of Eris for fuel. She is now able to make the trip to Tau, but not without a navigator. The Lotus sacrifices herself once more to merge with Praghasa to become the ship's navigator; their merged title, "Natahgasa", will be preserved only in Tau.</span></li>
+            </ul>
+        </div>
 
-    <a class="transcript-link" href="../transcripts/tau-prologue.html">
-        View Transcript
-    </a>
+        <a class="transcript-link" href="../transcripts/tau-prologue.html">View Transcript</a>
 
-</main>
+    </main>
 
-<footer>
-    The Lorak Codex — Warframe Lore Archive
-</footer>
+    <footer>
+        The Lorak Codex — Warframe Lore Archive
+    </footer>
 
 </body>
 </html>
