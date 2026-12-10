@@ -1,20 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tau Quest Transcript | Warframe Lore | The Lorak Codex</title>
-<meta name="description" content="Read the Tau quest transcript from Warframe, as the Tenno journey beyond the Origin System to discover what has become of Tau.">
-<meta name="robots" content="index, follow">
+<meta name="description" content="Read the complete Tau quest transcript from Warframe, as the Tenno journey beyond the Origin System to discover what has become of Tau.">
 <link rel="canonical" href="https://lorakcodex.github.io/transcripts/tau-2026.html">
+<link rel="icon" href="../lorak-codex-favicon-48x48.png">
 
 <style>
+*{box-sizing:border-box}
+
 body{
     margin:0;
     background:#0b0b0b;
     color:#ddd;
     font-family:Arial,sans-serif;
+    line-height:1.6;
 }
 
 header{
@@ -25,9 +27,9 @@ header{
 }
 
 header h1{
-    margin:0;
     color:#d4af37;
     letter-spacing:3px;
+    margin:0;
 }
 
 nav{
@@ -37,7 +39,7 @@ nav{
     flex-wrap:wrap;
     gap:20px;
     padding:15px;
-    border-bottom:1px solid #292929;
+    border-bottom:1px solid #333;
 }
 
 nav a{
@@ -56,33 +58,26 @@ nav a:hover{
     padding:0 15px;
 }
 
+.quest-title{
+    color:#d4af37;
+    text-align:center;
+    letter-spacing:2px;
+}
+
 .back{
     display:block;
     color:#d4af37;
-    text-decoration:none;
     font-weight:bold;
+    text-decoration:none;
     margin-bottom:20px;
 }
 
-.back:hover{
-    text-decoration:underline;
-}
-
-.quest-title{
-    color:#d4af37;
-    font-size:26px;
-    font-weight:bold;
-    margin-bottom:10px;
-    letter-spacing:1px;
-}
-
-.quest-description{
+.summary{
     background:#111;
     border-left:2px solid #d4af37;
     padding:15px;
-    margin-bottom:25px;
+    margin:20px 0 25px;
     line-height:1.8;
-    box-sizing:border-box;
 }
 
 .mission-button{
@@ -97,13 +92,10 @@ nav a:hover{
     font-weight:bold;
     cursor:pointer;
     border-radius:4px;
-    box-sizing:border-box;
 }
 
-.mission-button:hover,
-.mission-button.active{
-    background:#d4af37;
-    color:#0b0b0b;
+.mission-button:hover{
+    background:#e3c45b;
 }
 
 .content{
@@ -119,7 +111,7 @@ nav a:hover{
     color:#d4af37;
     font-weight:bold;
     font-size:18px;
-    margin:18px 0 8px;
+    margin:22px 0 8px;
 }
 
 .text{
@@ -129,14 +121,37 @@ nav a:hover{
     margin-top:10px;
     white-space:pre-line;
     line-height:2.2;
-    box-sizing:border-box;
     overflow-wrap:anywhere;
+}
+
+.choice{
+    background:#111;
+    border:1px solid #333;
+    border-left:3px solid #d4af37;
+    border-radius:4px;
+    padding:14px 16px;
+    margin:12px 0;
+    line-height:1.9;
+}
+
+.inbox-button{
+    width:100%;
+    background:#d4af37;
+    color:#0b0b0b;
+    border:none;
+    padding:14px 15px;
+    margin-top:25px;
+    text-align:left;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:4px;
 }
 
 footer{
     text-align:center;
     padding:30px;
-    color:#777;
+    color:#888;
     border-top:1px solid #333;
     margin-top:40px;
 }
@@ -146,7 +161,7 @@ footer{
 <body>
 
 <header>
-    <h1>The Lorak Codex</h1>
+    <h1>THE LORAK CODEX</h1>
 </header>
 
 <nav>
@@ -158,32 +173,808 @@ footer{
     <a href="../timeline.html">Timeline</a>
     <a href="../operations.html">Operations</a>
     <a href="../args.html">ARGs</a>
-    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
 </nav>
 
 <div class="container">
 
-    <h2 class="quest-title">Tau</h2>
+<h2 class="quest-title">Tau</h2>
 
-    <a href="../transcripts.html" class="back">← Back to Transcripts</a>
+<a class="back" href="../transcripts.html">← Back to Transcripts</a>
 
-    <div class="quest-description">
-        The search for Albrecht has finally led to the shores of Tau. At dreadful cost, Praghasa has opened the path. The ultimate step awaits.
-    </div>
+<div class="summary">
+The search for Albrecht has finally led to the shores of Tau. At dreadful cost, Praghasa has opened the path. The ultimate step awaits.
+</div>
 
-    <button class="mission-button">1. Tau in Sight</button>
+<!-- MISSION 1 -->
 
-    <div class="content">
+<button class="mission-button">1. Tau in Sight</button>
+<div class="content">
 
-        <div class="label">Intro</div>
-        <div class="text">The Hunra: "Dig a grave. Plant a stone. Bury the past. But when the black rain falls, everything you buried will come clutching back up."</div>
+    <div class="label">Intro</div>
+    <div class="text">The Hunra: "Dig a grave. Plant a stone. Bury the past. But when the black rain falls, everything you buried will come clutching back up."</div>
 
-        <div class="label">The Railjack</div>
-        <div class="text">Cephalon Cy: "Navigation Updated. New System Unlocked."
+    <div class="label">The Railjack</div>
+    <div class="text">Cephalon Cy: "Navigation Updated. New System Unlocked."
 
 Lotus: "For generations you've slept. But you awoke. With a purpose. We leave behind the Origin System and its mysteries. A new system calls to us: Tau. A lost memory, a painful reminder. War. Ruin. But together, we're finally going. My Child. My Champion. What has become of Tau?"</div>
 
-    </div>
+</div>
+
+<!-- MISSION 2 -->
+
+<button class="mission-button">2. Enter Brysko</button>
+<div class="content">
+
+    <div class="label">Sanctum Novum</div>
+    <div class="text">Albrecht: "There. Done.”
+
+Brysko: Ah, shit. I'm alive again.
+
+Albrecht: "You must take better care of yourself. None of your kin remain functional. You are the last."
+
+Brysko: Same goes for you, doesn't it, my maker?
+
+Albrecht: "I know you want a voice of your own. Have patience."
+
+Brysko: I guess I can keep my thoughts to myself. Better that way.
+
+Albrecht: "They are finally on their way. Your relatives... and my old friends. Exciting, is it not?"
+
+Brysko: Being beaten to shit down at the docks was enough excitement for me.
+
+Albrecht: "Let us improve your powers of negotiation."
+
+Albrecht: "If the Hunra is still in power when they arrive, there will be war. I need you close to him, Brysko. Keep running his errands, but feed me his plans, his thoughts."
+
+Brysko: And if the Hunra figures out I'm working for you, not him, there won't be enough left of me to put back together.</div>
+
+    <div class="label">Slum Locorda</div>
+    <div class="text">Stevidact: "Brysko back on feet! How?"
+
+Drowner Raknolyst: "The sky. Bleeds. The stone. Waits."
+
+Brysko: The black rain seeps into everything. Nothing keeps it out. And when it gets into your head, the screaming starts.
+
+Brysko: Cards scattered. No firearm damage on the bodies. Only moderate users, going through sprout length. Someone just smashed their heads together. All adds up to one thing: never play against a Brachiolyst with a Bloom habit.
+
+Brysko: Bloom roots are eating him alive. He doesn't care. When the black rain is boiling your brains in your head, the Bloom makes it all go away.
+
+Brysko: All dreaming or dead. Until the rains come.
+
+Brysko: The ones who struck out for the old System could never have kids again. The ones who stayed and got hooked on the Bloom ended up with these. Poor kids.
+
+Neolyst: "Black Rain's almost here! Hear the thunder? You're gonna get hive-drowned!"
+
+Brysko: Shit. Raining hard.
+
+Brysko: At least I'm not out on one of the old battlefields. Warframes and Sentients lurching back to life, fighting old wars over and over again. Mindless. Heartless. Dead
+
+Neolyst: "Run, Brysko, run!"
+
+Brysko: I heard of worlds where the rain made things clean. Not here in Fornax. Here the rain brings nightmares, and even the dead wake up howling
+
+Bloom Addict: "Got a dose? Oh shit. You the frame!"
+
+Brysko: Yeah. The last.
+
+Neolyst: "The boss man's lookin' for ya Brysko!"</div>
+
+    <div class="label">Industrial Plantux</div>
+    <div class="text">Brysko: Tolvenar. Messenger boy of the Hunra. Right on time. And his driver, my 'best buddy' Raspos.
+
+Raspos: "You're looking well, Brysko. Real well. I told Tolvenar here you were beaten up real bad, but I guess you made a liar out of me."
+
+Tolvenar: "As you suspected, Jeldrin and Zoff have the missing shipment. Your assignment has been upgraded to a termination."
+
+Brysko: The twins. Dock supervisors. Also small-time Bloom smugglers.
+
+Tolvenar: "I shall await you at the docks."
+
+Raspos: "Give my love to the twins, Brysko!"
+
+Stevidact: "Going somewhere, Brysko?"
+
+Brysko: The twins got half a brain each. I guess that makes them dumb enough to steal from the Hunra, even after a warning. Nobody gets warned twice.
+
+Brysko: Lockbox. Wonder if I've got any luck left.</div>
+
+    <div class="label">Jeldrin and Zoff vs. Brysko</div>
+    <div class="text">Jeldrin: "Brysko, what the hell is wrong with you? Do you think we like beating the shit out of you every time?"
+
+Zoff: "You know the Hunra's lapdog doesn't talk, Jeldrin. But I'll bet we can make him whimper."</div>
+
+    <div class="label">During fight</div>
+    <div class="text">Jeldrin: "Gonna run to the Hunra, Brysko? Beg him to take you in?"
+
+Zoff: "You won't find no shelter from the storm that's coming, sinner-man."
+
+Jeldrin: "Seriously, you really think the Hunra wants a Warframe in his inner circle? Are you that deluded?"
+
+Zoff: "He hates your kind, Brysko! Worse than you hate yourself!"
+
+Jeldrin: "I see it! I see it!"
+
+Zoff: "Quit wriggling."
+
+Zoff: "Give 'em the double act."
+
+Zoff: "Warned ya!"
+
+Jeldrin: "You looking to get stomped?"
+
+Zoff: "Don't mess with our business!"
+
+Jeldrin: "Zoff! Trouble!"
+
+The Hunra: "The chittering hivelings say I traded my heart to the Devil for power. No. There was no 'trade'. I tore it out and burned it. That is what I do to liars."
+
+Tolvenar: "My employer wishes to convey his satisfaction in person. Attend the Nest promptly. Transport has been provided."
+
+Brysko: This is it. This is what Albrecht wanted. A place at the Hunra's table.</div>
+
+    <div class="label">F-04 Ringway</div>
+    <div class="text">Keeping steady, I'm pacing
+just passing on by
+Heavy handed, I'm playing up on a live wire
+You could be anyone
+Another face in the view
+So you might the be the winning kind
+But you’re not winning with me
+In another dimension
+I could be what you need
+Before you go and chase it
+Share the view from the top with me</div>
+
+    <div class="label">The Lastbloom Lounge</div>
+    <div class="text">Brysko: Poor saps graft hard all day then blow it all playing Portau or Vortiko. Just like the Bloomheads, they all want a shortcut to the big dream.
+
+Larynde: "You finally made it up here, B. Take a spin to celebrate?"
+
+Larynde: "Ooh. I see how it is. Saving up your luck for later, huh? Stay safe, okay? I miss you."
+
+Brysko: It's not personal. I can only afford one gamble tonight.</div>
+
+    <div class="label">The Hunra's Nest</div>
+    <div class="text">The Indifference: "Is that how you remember it?"
+
+Adis: "Let me feel... sunlight?"
+
+The Indifference/Operator: "Adis, I'm sorry, but... you're dying."
+
+Adis: "Tenno? My light... you're taking it all!"
+
+The Indifference/Operator: "Your light will go with me now."
+
+Brysko: Gotta stay cool
+
+Raspos: "Look at you. You're our golden boy, aren't ya?"</div>
+
+    <div class="label">Approaching the Hunra</div>
+    <div class="text">The Hunra: "Ah, the Warframe. In less civilized times, we tortured your kind and placed wagers on how long you could endure. Tonight, though, you are my guest. Join me. Please."
+
+The Hunra: "A game. Winner takes all."
+
+The Hunra: "Let's raise the stakes. How about secrets? The truth about what is coming back to Tau. About the Bloom."
+
+The Hunra: "And about who created you and why. If you lose... I take your Core. Well?"</div>
+
+    <div class="label">Sanctum Novum</div>
+    <div class="text">Albrecht: "Soon."</div>
+
+</div>
+
+<!-- MISSION 3 -->
+
+<button class="mission-button">3. Everything in Ordis</button>
+<div class="content">
+
+    <div class="label">The Railjack</div>
+    <div class="text">Ordis: "Ordis MUST find time to - ANNIHILATE - appreciate the view! But duty must come first. He must acclimatize to this TAU system and keep things safe for the Operator and... Drifter."</div>
+
+    <div class="label">View Natahgasa</div>
+    <div class="text">Ordis: "Oh Lotus, the things you do for my Operator..."</div>
+
+    <div class="label">Assess Hull</div>
+    <div class="text">Ordis: "Atmospheric pressure is good... no breaches... no mold... absolutely no sign of the Stalker..."</div>
+
+    <div class="label">Report to the Bridge</div>
+    <div class="text">Ordis: "We have survived the journey in Praghasa's belly. Cephalon Cy, you have done enough! Rest!"</div>
+
+    <div class="label">Observe Reliquary</div>
+    <div class="text">Ordis: "Whatever this thing is, it is clearly still alive. How... nice. Check complete! Time to go down to the Orbiter!"</div>
+
+    <div class="label">The Orbiter</div>
+    <div class="text">Drifter: "That orbital ring - how long has it been here?"
+
+Operator: "Ordis called it 'Fornax'. It builds."
+
+Drifter: "Looks like the universe is getting used to... us."
+
+Operator: "I'm not sure that's good news."
+
+Drifter: "How about a game? Whoever finds him first.."
+
+Ordis: "Impossible! I'm detecting a Warframe signature... and it's less than a week old!"
+
+Operator: "Albrecht. Gotta be. I'm heading down."</div>
+
+</div>
+
+<!-- MISSION 4 -->
+
+<button class="mission-button">4. The Doctor is In</button>
+<div class="content">
+
+    <div class="label">Outer Locorda</div>
+    <div class="text">Brysko (VO): Folks tell a million mixed-up stories about 'em, but the truth is, the kid was a good kid.
+
+Drifter: "Okay, gonna need multiple scans to triangulate. Get moving."</div>
+
+    <div class="label">Approaching the first scan area</div>
+    <div class="text">Drowner Clotholyst: "It's a Frame! And it ain't Brysko! You seein' this?"</div>
+
+    <div class="label">First scan complete</div>
+    <div class="text">Drifter: "Got it. Next one”</div>
+
+    <div class="label">Approaching the second scan area</div>
+    <div class="text">Drowner Soldato: "Paydirt! We got some golden shit here! Don't none of you tell Raspos before I do. This is my strike."</div>
+
+    <div class="label">Second scan complete</div>
+    <div class="text">Drifter: "Looking good. One more</div>
+
+    <div class="label">Approaching the third scan area</div>
+    <div class="text">Drowner Alkonost: "Thisss one is oursss. Try to take it alive. I will make it sssspeak!"
+
+Drifter: "Bingo. Got a lock."
+
+Neolyst: "You lookin' for Brysko, kin? Ain't none of us seen him! So you better turn around and go home!"</div>
+
+    <div class="label">Sanctum Novum</div>
+    <div class="text">Albrecht: "Hm. The 'Chosen Operator'. Did you bring your other?"
+
+Operator: "Drifter? Yeah, but -"
+
+Albrecht: "Good. I have need of parts. Send them! Brysko is missing. Probably killed again. His tracker places him in the Elder Rustgarden. Fetch him. Then we can proceed."
+
+Operator: "No way. We need to talk."
+
+Albrecht: "We shall. Now go."</div>
+
+</div>
+
+<!-- MISSION 5 -->
+
+<button class="mission-button">5. Meet the Haulers</button>
+<div class="content">
+
+    <div class="label">Manifold 90-BF</div>
+    <div class="text">Brysko (VO): The Drifter? Now there's someone with a story to tell over a hand of Portau. They got things done</div>
+
+    <div class="label">Talking to Vyathan</div>
+    <div class="text">Vyathan: "Ikki! There's a bio here to see ya!"
+
+Ikkilyst: "Ah, shite. Ya know I hate the Dazannah."
+
+Vyathan: "It's business! Talk to them!"</div>
+
+    <div class="label">Talking to Ikkilyst</div>
+    <div class="text">Ikkilyst: "Say yer piece and piss off back to Perita."
+
+Drifter: "Albrecht sent me."
+
+Ikkilyst: "Oh, it's Orokin business you're on? Oh, well, pray excuse my disrespect! I'm sure that consignment's around here somewhere, now where was it..."
+
+Vyathan: "She's breaching! Ikki! We got another Void leak!"
+
+Ikkilyst: "That's all I need. Seal and purge! Everybody out! You too, bio."
+
+Vyathan: "Ikki, I can't lose another!"
+
+Drifter: "I can handle a Void leak. Show me."
+
+Ikkilyst: "You gotta be kiddin' me. That Hunhullus is scrap. And if you don't get out now, so are you!"
+
+Vyathan: "IKKI!"
+
+Ikkilyst: "FINE! Popping the hatch. You're on your own."</div>
+
+    <div class="label">Outside Manifold</div>
+    <div class="text">Vyathan: "You're doin' them a kindness. Once the Void gets to 'em, it's over."</div>
+
+    <div class="label">One exolizer purged</div>
+    <div class="text">Vyathan: "You ain't from Perita, are ya? Whoever you are, you're doin' good."</div>
+
+    <div class="label">Two Exolizers purged</div>
+    <div class="text">Drifter: "Clear."
+
+Vyathan: "Ya did it. Ikkilyst! Get your ass back in here now and give that bio what they came for!"</div>
+
+    <div class="label">Returning to Manifold 90-BF</div>
+    <div class="text">Ikkilyst: "You got a name, kin?"
+
+Drifter: "Friends call me Marty."
+
+Ikkilyst: "Well, uh. I owe yeh one, Marty. Here's your goods. You got nothin' to fear from Ikki's Haulers."
+
+Brysko (VO): The kid was on their way. Now all I had to do was wait. Luckily I didn't have any pressing engagements.</div>
+
+</div>
+
+<!-- MISSION 6 -->
+
+<button class="mission-button">6. Wake Up</button>
+<div class="content">
+
+    <div class="label">Outside Elder Rustgarden</div>
+    <div class="text">Neolyst: "Wait for meee! Vulchies! Vulchies coming!"</div>
+
+    <div class="label">After protecting the Neolyst</div>
+    <div class="text">Neolyst: "What you doing out in the rain, kin? You been getting Bloomed up?"
+
+Operator: "Uhh... Do you know where the Elder Rustgarden is?"
+
+Neolyst: "Sure I do! But I ain't gonna send you there, kin. 'Cause you just saved me, and if I was to take you to meet the Old Ones, I'd be doin' you a bad, bad turn."</div>
+
+    <div class="label">Finding Brysko</div>
+    <div class="text">Brysko: I've looked better.
+
+Mantanimax: "GAVEK-TAVOTOKH SEVIA VO BARAN TEY?"
+
+Sentient Elder 1: "TES-KRATEK? SHEL-DAR?"
+
+Sentient Elder 2: "KRA-TEL! KRA-TEL!"
+
+Operator (Kinspeak): “(Be silent! My weapons are at rest!)”
+
+Mantanimax (Kinspeak): “(You... speak the old tongue?)”
+
+Operator (Kinspeak): (I was kin to Adis Truth-Bloom. I bear his light. I am of the Tenno.)
+
+Other Sentients: "Tenno... Tenno..."</div>
+
+    <div class="label">Examine Brysko's body</div>
+    <div class="text">Albrecht: "Do not be squeamish. Brysko is accustomed to having his Core put into a new body. That is the price of his Sentience."
+
+Operator: "His Core's gone."
+
+Albrecht: "Unacceptable. The Core is the life.
+
+Operator: "Let me try something."
+
+Brysko: What happened? Am I dead?
+
+Brysko: Brysko: “Whoa. No no no. My legs. STOP!”
+
+Operator: "Hey! Easy. I've got this.”
+
+Brysko: Not gonna argue.
+
+Raspos: "I gotta witness says someone's pokin' around poor old Brysko's resting place. Take a squad and go teach 'em not to mess with our business."
+
+Mantanimax (Kinspeak): “(They come! Protect the gates!)”</div>
+
+    <div class="label">Defend the Rustgarden's entrance (1m30s remaining)</div>
+    <div class="text">Hokra-Sten: "You disrespect the Hunra. YOU DISRESPECT ME!"</div>
+
+    <div class="label">After defeating Hokra-Sten</div>
+    <div class="text">Brysko: You're the 'old friend'? And Albrecht sent you into the Rustgarden with no backup?
+
+Operator: "He expected I'd find you dead."
+
+Brysko: Yeah. He's not what you'd call sentimental. Hey. Do me a favour? Check inside my coat. I got a sikarra on the go.
+
+Operator: "A what?"
+
+Brysko: Sikarra. What, you don't smoke? Nah, of course you don't.</div>
+
+</div>
+
+<!-- MISSION 7 -->
+
+<button class="mission-button">7. The Drowners Strike Back</button>
+<div class="content">
+
+    <div class="label">Sanctum Novum</div>
+    <div class="text">Hunra (projection): "Look, Warframe. I feed on what I win. A fair player of fair games. Death is a mercy. Pray the Tenno never return to deprive you of it. Like they did me."
+
+Operator: "No. He died. His light saved my life!"
+
+Albrecht: "This is all that remains of Adis. The Adversary partakes of my own scientific curiosity. Consider. Can a lie change a person? We know. All humanity knows. The Adversary does not."
+
+Operator: "Why? Why him?"
+
+Albrecht: "An experiment, is it not? You must confront him. Dig down below the lies of time. Discover whether anything remains of the bloom of truth. All of Fornax depends upon it.”
+
+Drowner Soldato: "Hey, bios! Open up!"
+
+Drowner Clotholyst: "Folks saw you bodysnatchin' and that ain't nice!"
+
+Drowner Soldato: "Yeah! Maybe that's just how it goes where you come from, but don't go tryin' that shit in Fornax!"
+
+Albrecht: "XATA FASS XATA!"
+
+Brysko: C'mon, kid! Time to get rough!</div>
+
+    <div class="label">While fighting to extraction</div>
+    <div class="text">Operator: "Adis is alive? He's spent all these years hating me?"
+
+Brysko: Kid, I know you got a lot of thinking to do, but we're in a FIGHT right now, and you gotta focus or we're both dead!
+
+Albrecht: "The face I have shown you thus far has been without emotion, without direction. This is a defense, a preservation. Tau's moons, planets, and suns have been here long before we arrived, and will be here after we die. But memory also endures."
+
+Operator: "Brysko... you know what you are, right?"
+
+Brysko: I always figured I wasn't one of a kind. Seems like that's just the start of it so... C'mon. Hit me with it. I want to hear the whole rotten story.
+
+Operator: "I will. I promise. Just as soon as we're safe."</div>
+
+</div>
+
+<!-- MISSION 8 -->
+
+<button class="mission-button">8. Raising the Stake</button>
+<div class="content">
+
+    <div class="label">The Orbiter</div>
+    <div class="text">Brysko: With the kid as my go-between, I laid it out for them. The kid needed to get to the Hunra. Problem. No bios allowed at the Hunra's Table. He hates humans.
+
+Drifter: "So what's our play?"
+
+Drifter: "Oh, that's smart."
+
+Brysko: All we'd need is a convincing reason for me to go... and I just happened to have one.
+
+Plix: "New Warframes Sighted On Fornax! Is the Golden Wrath happening again?"
+
+Plix: "BRYSKO ALIVE! Challenges Hunra to a rematch! 'I'm going to win my Core back'"</div>
+
+    <div class="label">Meanwhile, at the Hunra's Nest...</div>
+    <div class="text">Tolvenar: "How should we respond?"
+
+Plix: "BIG REMATCH LATEST Hunra sets opening stake: ONE MILLION CHIPS! 'Let's see how much his Core is worth to him.'"
+
+Drifter: "He thinks we can't raise a million."
+
+Brysko: Between Larynde, Ikkilyst and Mantanimax, I can think of a few places to start</div>
+
+    <div class="label">Earning chips (plays at random)</div>
+    <div class="text">Brysko: Keep 'em comin'.
+
+Brysko: We'll get there.
+
+Brysko: Love to hear the chips rattle.
+
+Brysko: You're doing good, kid.
+
+Brysko: Well on the way.</div>
+
+    <div class="label">Playing Portau again after the first time</div>
+    <div class="text">Brysko: Kid, do I have to remind you I'm putting my life on the line here? No more wasting Chips!</div>
+
+    <div class="label">Visiting Sanctum Novum without enough Chips</div>
+    <div class="text">Brysko: We don't got the money yet, kid. Come back when we hit a million Chips.</div>
+
+    <div class="label">Visiting Sanctum Novum with one million Chips</div>
+    <div class="text">Operator: "Everything's ready. I just don't know what you expect me to do when I get to Adis."
+
+Albrecht: "It was never my intention to send you in unprepared. We must deal you a fresh hand. Come. XATA FASS XATA!"</div>
+
+</div>
+
+<!-- MISSION 9 -->
+
+<button class="mission-button">9. The Perita Redemption</button>
+<div class="content">
+
+    <div class="label">Fort Tennadis</div>
+    <div class="text">Albrecht: "I do not expect forgiveness."
+
+Operator: "What have you done??"
+
+Albrecht: "What was necessary! It and I are too much alike. I could never have borne such a burden. But you can!"</div>
+
+    <div class="label">Player Choice</div>
+
+    <div class="choice">Operator: "You had no right! You're going to die for this!"</div>
+    <div class="choice">Operator: "I won't do it! I won't let that thing be part of me!"</div>
+
+    <div class="text">Albrecht: "After the catastrophe of the Bell, I crawled into the darkness to die. A stronger force than my guilt coaxed me out again.”</div>
+
+    <div class="label">Player Choice</div>
+
+    <div class="choice">Operator: "Yeah. The power of love, right? Give me a break."</div>
+    <div class="choice">Operator: "Loid. He still loves you, in spite of everything."</div>
+
+    <div class="text">Albrecht: "Love elevates a person beyond the prison of the self. That is the terrible simplicity of it. We convince ourselves that we are weak, worthless and irredeemable, until love brutally tears those vanities away. It is easy and sweet to be wretched. But what a fearful responsibility it is to accept another's love."</div>
+
+    <div class="label">Player Choice</div>
+
+    <div class="choice">Operator: "I watched love burn and die on the Zariman. So spare me the sermons."</div>
+    <div class="choice">Operator: "But what if we've done something unforgivable?"</div>
+
+    <div class="text">Albrecht: "Why must you constantly seek to be the exception? For all your experience, you remain a child."</div>
+
+    <div class="label">Player Choice</div>
+
+    <div class="choice">Operator: "Don't condescend to me, old man. Did you forget? All of this is your fault!"</div>
+    <div class="choice">Operator: "I didn't choose any of this. The Indifference singled me out. It wouldn't exist if it weren't for you."</div>
+
+    <div class="text">Albrecht: "Yes. It is salutary to hear it spoken so plainly. I am to blame, Tenno. You bear the weight of my sins."
+
+Albrecht: "But will you help me to make amends?"</div>
+
+    <div class="label">Player Choice</div>
+
+    <div class="choice">Operator: "Are you seriously gonna pretend we have a chance against the Indifference?"</div>
+    <div class="choice">Operator: "If you think there's still hope."</div>
+
+    <div class="label">The Truth</div>
+    <div class="text">Albrecht: "What awaits you in that place of desolation is the truth. Confront it."
+
+Operator: "This... is where it happened."
+
+Albrecht: "Your friend is not altogether lost."
+
+Operator: "How do I find him?"
+
+Albrecht: "Xata. Truth. There is no god above knowledge, and no lie survives truth. You now have the only key to unlock this door."</div>
+
+</div>
+
+<!-- MISSION 10 -->
+
+<button class="mission-button">10. The Stolen Sarx</button>
+<div class="content">
+
+    <div class="label">Fort Tennadis</div>
+    <div class="text">Drifter: "Finally got a lock on you. Get to an extraction point, we're coming to pick you up! Where's Albrecht? Are you okay?"
+
+Operator: "Negative."
+
+Sump Dazannah 1: "Ee ba! Ree kee teg!"
+
+Sump Dazannah 2: "Kee reena ra tee!”
+
+Kigah: "A Tenno? Haaaaaaaha. Finally something worthy of the SUMP. We will take its Warframe and use it to break the GLAIVE. Hang them from their precious trees. Neressh - watch your last son die by Warframe might!"</div>
+
+    <div class="label">The Orbiter</div>
+    <div class="text">Drifter: "What are you meant to do with it?"
+
+Operator: "Unlock the door...'"</div>
+
+    <div class="label">Through the Door</div>
+    <div class="text">??? (unnamed): "Zikh! Uuzikh! Netra cheni! Netra veh! Gith-ullah! Iv-gith-ullah!"</div>
+
+    <div class="label">The Orbiter</div>
+    <div class="text">Drifter: "Easy. I got you. Where did you go?"
+
+Operator: "I'm not sure... there were remains..."
+
+Drifter: "Ready to go again?"
+
+Operator: "It needs people to be a bridge into our world, but humanity is like an infection to it. A weakness. We contaminate it, but it has to keep using us. It can't stop!"
+
+Drifter: "That's it. That's what Albrecht needed you to see. Get Brysko. We have to get you to the Hunra."</div>
+
+</div>
+
+<!-- MISSION 11 -->
+
+<button class="mission-button">11. Old Scores</button>
+<div class="content">
+
+    <div class="label">The Ringway</div>
+    <div class="text">Brysko (VO): A dose of the truth can mess a person up worse than the Bloom. But the kid was determined. They were going all in on this one. I had to respect their grit.
+
+Brysko: That's it, kid. Just drive. We gotta make this look natural.
+
+Vehiculyst A: "I got him, boss! It's Brysko all right!"
+
+Vehiculyst B: "What kinda dope drives around with a million chips?"
+
+Vehiculyst C: "Big mistake, Brysko!"</div>
+
+</div>
+
+<!-- MISSION 12 -->
+
+<button class="mission-button">12. Surprise</button>
+<div class="content">
+
+    <div class="label">Outside the Lastbloom Lounge</div>
+    <div class="text">Raspos: "You're meant to be dead, Brysko! Why won't you stay dead?"
+
+Operator: "Uh, Brysko? You know this guy?"
+
+Raspos: "It's just not fair, how you keep making poor Larynde cry her heart out over you, then you come bouncing back!"
+
+Operator: "Something I should know about Larynde?"
+
+Brysko: It's a conversation for the Drifter, kid.</div>
+
+    <div class="label">Mid-fight taunts</div>
+    <div class="text">Raspos: "This ain't gonna hurt."
+
+Raspos: "Boom."
+
+Raspos: "Goodnight, old friend."
+
+Raspos: "Bye-bye, old buddy."
+
+Raspos: "This time I'm taking care of business personally."
+
+Raspos: "Gonna dig two graves! One for you and that dog of yours!"
+
+Raspos: "The Hunra won't mind if I take you down."
+
+Raspos: "Gonna beg, little man? Bet you wish you had a voice!"
+
+Raspos: "This bullet's been waitin' for you."
+
+Raspos: "You're goin' in the Crucible. No wakin' up this time."
+
+Raspos: "I'll drink to your memory."
+
+Raspos: "I'll look after her!"
+
+Raspos: "You wanna know the sad part? I really did respect ya, once."
+
+Raspos: "Shame it's gotta end like this!"</div>
+
+    <div class="label">After killing Raspos</div>
+    <div class="text">Brysko: You had to make it personal, didn't you?
+
+Brysko: The Hunra's expecting us up in the Nest. Let's move!</div>
+
+</div>
+
+<!-- MISSION 13 -->
+
+<button class="mission-button">13. The Lastbloom Lounge</button>
+<div class="content">
+
+    <div class="text">Brysko: Okay. Almost there. Just keep moving. Head down, look straight ahead.
+
+Brysko: Take us over to Larynde, would ya? We've got time.</div>
+
+    <div class="label">Speaking to Larynde</div>
+    <div class="text">Larynde: "What woke you up this time, Brysko? Cause it sure as hell wasn't me. It was the black rain, wasn't it? How else are you here? Look at you. You're dead."</div>
+
+    <div class="label">Speaking to Larynde again</div>
+    <div class="text">Larynde: "How many times can I light a candle for a dead man, only to hear his footsteps outside my door? It's over. Too many ghosts in my life already."
+
+Brysko: Let's get this done.</div>
+
+    <div class="label">The Hunra's Nest</div>
+    <div class="text">Hunra: "I admit I was not expecting to see you again, Brysko. He has the stake?"
+
+Tolvenar: "Unlikely though it seems, he does."
+
+Hunra: "A deal's a deal. Let's play."
+
+Hunra: "You are hard to kill, Brysko. I'll give you that. But there are beetles on Perita that are hard to kill. Is that all you wish to be?"
+
+Hunra: "I'm not stupid, Brysko. I know what species of vermin you have been running with. What did he promise you? A voice?"
+
+Hunra: "Your Core has been providing me with sweet, rich life. I wonder: what, or who, is providing you with yours?"
+
+Brysko: Now, kid!
+
+Hunra: "Always you know where to find me, Ten-no."
+
+Operator: "If I'd known, I would have been here a long time ago."
+
+Operator: "Whatever the years have done to you, Adis, I know you're still in there."
+
+Operator: "The Indifference has had you in its grasp for centuries. No longer."
+
+Hunra: "You were lied to. By Margulis. By your Lotus. I REMEMBER IT ALL."
+
+Operator: "Seracos. Vehtul. Ris ra karis!"
+
+Operator: " "Hey, kiddo." "
+
+The Indifference/Operator: "You can't be here!"
+
+The Indifference/Operator: "He'll never be your friend again! You abandoned him for TOO LONG!"
+
+Operator: "That's not up to you."
+
+Operator: "You can't resist us, can you? Our lives. Our experience. I've seen how they contaminate you. But you just keep coming back for more. Over and over. You... are... so... WEAK."
+
+The Indifference/Operator: "You want to talk addiction, kiddo? Dependency? Adis can't live without me! You want me gone? You want him dead? FINE!"
+
+Hunra: "Tenno... what are you doing?"
+
+Operator: "Giving back some of what you gave me."
+
+Operator: "Adis..."
+
+Hunra: "No. Adis would hate what I've become. Just go."
+
+Operator: "I won't leave you like this!"
+
+Hunra: "Walk away, Tenno. Nobody here will raise a hand against you. One day we may speak again, if I choose. But for now, we are done."</div>
+
+</div>
+
+<!-- MISSION 14 -->
+
+<button class="mission-button">14. Ending</button>
+<div class="content">
+
+    <div class="text">Brysko: Turned out he was done with being Hunra, too. I wish I could tell you there were no more Fornax Drowners, no more Bloom, with the Hunra gone. But that'd be a lie. He's seen more than anyone that this 'Indifference' can steal lifetimes. Not quite an enemy, but not exactly a friend, either. We just gotta hope he comes around.
+
+Brysko: Took about ten minutes for the new Hunra to step up. Turned out Tolvenar had been cooking the books for months. Building his 'rainy day fund'. Paying soldiers to take his side when push came to shove. Now he's the man at the top. We'll have our work cut out keeping him in check.
+
+Brysko: As for me? I think I'm done with gambling. A Core is a terrible thing to lose. Might have to start workin' on some other vices...</div>
+
+</div>
+
+<!-- MISSION 15 -->
+
+<button class="mission-button">15. Quest complete</button>
+<div class="content">
+
+    <div class="text">Albrecht's twisted gift has left him almost utterly hollowed, and now he slumbers in all ways but one. The Operator and Drifter must now watch over Tau, knowing their next encounter may be the last.</div>
+
+</div>
+
+<!-- INBOX -->
+
+<button class="inbox-button">Inbox messages</button>
+<div class="content">
+
+    <div class="label">Inbox messages</div>
+    <div class="text">The Inbox message received is player-determined based on the most used Warframe what you selected when talking with Albrecht on Perita and choice of Drifter romance</div>
+
+    <div class="label">Counsel</div>
+    <div class="text">Greetings to you, [Player], in both your aspects.
+
+There is now, and ever was, a strand. A filament, spun by a Weaver quite unknown. Dusted with Khra, vibrant with promise.
+
+Upon that strand walks [your most-used Warframe], your bond with them impeccable. You have embraced them. Understood them. A golem effigy of demented flesh. Do you doubt that you will, in time, embrace the burden of the severed sarx you now bear?
+
+(chose mostly lower answers) You comprehend, better than I, the patience love requires. Within the cavern of your breast swells JELIIRA-KAREH. The fortified heart.
+
+Drifter.
+
+if dating Amir) Amir Beckett’s brain is fertile soil for the Indifference. If a trap needs to be laid, he will make succulent bait.
+
+(if dating Aoi) I have hated your beloved Aoi in the past. I am unsure whether the hatred was mine, or the Adversary’s. You must keep her safe from us both.
+
+(if dating Arthur) The valiant Arthur has ghosts howling in his skull. Your love keeps him from hearing them; without you, he may poison himself with vile nectars, washing away his guilt in a welter of self-pity. Keep him close.
+
+(if dating Eleanor) We may find ourselves in need of a monster of our own. Eleanor Nightingale is one such
+
+(if dating Lettie) Leticia Garcia would scourge the bloodied flesh from her bones sooner than succumb to Indifference. Listen to her.
+
+(if dating Quincy) Quincy Isaacs intends to murder me. Unfortunately, there is something of a queue for this privilege. He must be patient.
+
+(if not dating any of The Hex) Cherish Kalymos. You are a hunter, as she is. Yours is the prize of fang and claw.
+
+Furthermore,
+
+if dating Lyon) I may require a second Rell to contain the Adversary. Lyon Allard will suffice. He is damaged, but his scars will hold.
+
+if dating Marie) Marie Leroux is a fire, but her light may be summoning the very crawling legions I meant her to oppose. Do you have the strength to snuff her out? Would you grant her a martyr's death?
+
+if dating Roathe) If you bring Roathe to Tau, keep his sanity upon a tight leash. The tortuous shadows of his past are reflected here, in a dark glass.
+
+if not dating any of the Devil's Triad) I have assembled three human Relics to keep a lamp burning against the encroaching futility. They wait in the crypt of the Cathedrale. Consult them.
+
+if not dating anybody, replaces above lines) You are treading a solitary path through the darkness. Be sure that this is by choice. Embitterment is the venom of the deceiver.
+
+As for parting guidance: allow an old man his poetry. I scratched these lines upon a fitful night in the Sanctum, long ago:
+
+We end as we began
+
+Our next conversation will be our last. It will define an end and a beginning to what I once took to be ‘science’. I have learned it is something no laboratory may replicate, nor can it be measured by any gleaming instruments.
+
+The shadow cast upon the mockery of ‘life’ shall be gazed upon, torch in hand, as it was in the grunting primal infancy of our species.</div>
+
+</div>
 
 </div>
 
@@ -192,9 +983,8 @@ Lotus: "For generations you've slept. But you awoke. With a purpose. We leave be
 </footer>
 
 <script>
-document.querySelectorAll(".mission-button").forEach(button=>{
+document.querySelectorAll(".mission-button, .inbox-button").forEach(button=>{
     button.addEventListener("click",()=>{
-        button.classList.toggle("active");
         const content=button.nextElementSibling;
         if(content){
             content.classList.toggle("show");
