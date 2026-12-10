@@ -134,20 +134,6 @@ nav a:hover{
     line-height:1.9;
 }
 
-.inbox-button{
-    width:100%;
-    background:#d4af37;
-    color:#0b0b0b;
-    border:none;
-    padding:14px 15px;
-    margin-top:25px;
-    text-align:left;
-    font-size:17px;
-    font-weight:bold;
-    cursor:pointer;
-    border-radius:4px;
-}
-
 footer{
     text-align:center;
     padding:30px;
@@ -923,7 +909,7 @@ Brysko: As for me? I think I'm done with gambling. A Core is a terrible thing to
 
 <!-- INBOX -->
 
-<button class="inbox-button">Inbox messages</button>
+<button class="mission-button">Inbox messages</button>
 <div class="content">
 
     <div class="label">Inbox messages</div>
@@ -983,7 +969,7 @@ The shadow cast upon the mockery of ‘life’ shall be gazed upon, torch in han
 </footer>
 
 <script>
-document.querySelectorAll(".mission-button, .inbox-button").forEach(button=>{
+document.querySelectorAll(".mission-button").forEach(button=>{
     button.addEventListener("click",()=>{
         const content=button.nextElementSibling;
         if(content){
