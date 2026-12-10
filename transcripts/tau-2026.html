@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tau Quest Transcript | Warframe Lore | The Lorak Codex</title>
+<meta name="description" content="Read the Tau quest transcript from Warframe, as the Tenno journey beyond the Origin System to discover what has become of Tau.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://lorakcodex.github.io/transcripts/tau-2026.html">
+
+<style>
+body{
+    margin:0;
+    background:#0b0b0b;
+    color:#ddd;
+    font-family:Arial,sans-serif;
+}
+
+header{
+    background:#111;
+    padding:25px;
+    text-align:center;
+    border-bottom:1px solid #333;
+}
+
+header h1{
+    margin:0;
+    color:#d4af37;
+    letter-spacing:3px;
+}
+
+nav{
+    background:#151515;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:15px;
+    border-bottom:1px solid #292929;
+}
+
+nav a{
+    color:#ccc;
+    text-decoration:none;
+    font-size:14px;
+}
+
+nav a:hover{
+    color:#d4af37;
+}
+
+.container{
+    max-width:900px;
+    margin:30px auto;
+    padding:0 15px;
+}
+
+.back{
+    display:block;
+    color:#d4af37;
+    text-decoration:none;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.back:hover{
+    text-decoration:underline;
+}
+
+.quest-title{
+    color:#d4af37;
+    font-size:26px;
+    font-weight:bold;
+    margin-bottom:10px;
+    letter-spacing:1px;
+}
+
+.quest-description{
+    background:#111;
+    border-left:2px solid #d4af37;
+    padding:15px;
+    margin-bottom:25px;
+    line-height:1.8;
+    box-sizing:border-box;
+}
+
+.mission-button{
+    width:100%;
+    background:#d4af37;
+    color:#0b0b0b;
+    border:none;
+    padding:14px 15px;
+    margin-top:10px;
+    text-align:left;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:4px;
+    box-sizing:border-box;
+}
+
+.mission-button:hover,
+.mission-button.active{
+    background:#d4af37;
+    color:#0b0b0b;
+}
+
+.content{
+    display:none;
+    padding:10px 0;
+}
+
+.content.show{
+    display:block;
+}
+
+.label{
+    color:#d4af37;
+    font-weight:bold;
+    font-size:18px;
+    margin:18px 0 8px;
+}
+
+.text{
+    background:#111;
+    border-left:2px solid #d4af37;
+    padding:15px;
+    margin-top:10px;
+    white-space:pre-line;
+    line-height:2.2;
+    box-sizing:border-box;
+    overflow-wrap:anywhere;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#777;
+    border-top:1px solid #333;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>The Lorak Codex</h1>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../quests.html">Quests</a>
+    <a href="../transcripts.html">Transcripts</a>
+    <a href="../extra-lore.html">Extra Lore</a>
+    <a href="../factions.html">Factions</a>
+    <a href="../timeline.html">Timeline</a>
+    <a href="../operations.html">Operations</a>
+    <a href="../args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+</nav>
+
+<div class="container">
+
+    <h2 class="quest-title">Tau</h2>
+
+    <a href="../transcripts.html" class="back">← Back to Transcripts</a>
+
+    <div class="quest-description">
+        The search for Albrecht has finally led to the shores of Tau. At dreadful cost, Praghasa has opened the path. The ultimate step awaits.
+    </div>
+
+    <button class="mission-button">1. Tau in Sight</button>
+
+    <div class="content">
+
+        <div class="label">Intro</div>
+        <div class="text">The Hunra: "Dig a grave. Plant a stone. Bury the past. But when the black rain falls, everything you buried will come clutching back up."</div>
+
+        <div class="label">The Railjack</div>
+        <div class="text">Cephalon Cy: "Navigation Updated. New System Unlocked."
+
+Lotus: "For generations you've slept. But you awoke. With a purpose. We leave behind the Origin System and its mysteries. A new system calls to us: Tau. A lost memory, a painful reminder. War. Ruin. But together, we're finally going. My Child. My Champion. What has become of Tau?"</div>
+
+    </div>
+
+</div>
+
+<footer>
+    The Lorak Codex
+</footer>
+
+<script>
+document.querySelectorAll(".mission-button").forEach(button=>{
+    button.addEventListener("click",()=>{
+        button.classList.toggle("active");
+        const content=button.nextElementSibling;
+        if(content){
+            content.classList.toggle("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
