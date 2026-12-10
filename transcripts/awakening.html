@@ -19,7 +19,7 @@ body{
 
 header{
     background:#111;
-    padding:25px;
+    padding:30px 20px;
     text-align:center;
     border-bottom:1px solid #333;
 }
@@ -31,17 +31,23 @@ header h1{
 }
 
 nav{
-    margin-top:15px;
+    background:#151515;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:15px;
+    border-bottom:1px solid #292929;
 }
 
 nav a{
-    color:#d4af37;
+    color:#ccc;
     text-decoration:none;
-    margin:0 10px;
+    font-size:14px;
 }
 
 nav a:hover{
-    text-decoration:underline;
+    color:#d4af37;
 }
 
 .container{
@@ -141,19 +147,19 @@ footer{
 
 <header>
     <h1>The Lorak Codex</h1>
-
-    <nav>
-        <a href="../index.html">Home</a>
-        <a href="../quests.html">Quests</a>
-        <a href="../transcripts.html">Transcripts</a>
-        <a href="../extra-lore.html">Extra Lore</a>
-        <a href="../factions.html">Factions</a>
-        <a href="../timeline.html">Timeline</a>
-        <a href="../operations.html">Operations</a>
-        <a href="../args.html">ARGs</a>
-        <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
-    </nav>
 </header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../quests.html">Quests</a>
+    <a href="../transcripts.html">Transcripts</a>
+    <a href="../extra-lore.html">Extra Lore</a>
+    <a href="../factions.html">Factions</a>
+    <a href="../timeline.html">Timeline</a>
+    <a href="../operations.html">Operations</a>
+    <a href="../args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+</nav>
 
 <div class="container">
 
@@ -165,14 +171,16 @@ footer{
         The Tenno: monuments of an ancient warrior caste. For generations you've slept, with no call to awake you. Until now.
     </div>
 
+    <p style="color:#d4af37; font-weight:bold;">
+        Wake Up, Kiddo — the Lotus Calls
+    </p>
+
     <button class="mission-button">
         1. Introduction
     </button>
 
     <div class="content">
-<p style="color:#d4af37; font-weight:bold;">
-Wake Up, Kiddo — the Lotus Calls
-</p>
+
         <div class="label">Opening Cinematic</div>
 
         <div class="text">Lotus: "For generations, you've slept. No purpose.... no call... to wake you."
@@ -234,8 +242,6 @@ Vor: "My decrepit heart is pounding! This one is stronger than the rest. Lock th
 Lotus: "Get out of there Tenno! You'll have to face Vor another time, when you are fully restored."
 
 Vor: "Grineer, my sons. Prepare the reinforcements, we need that Tenno."
-
-Vor: "The Queens want to destroy you, but I need to know more."
 
 Lotus: "Quick, get to the console and release the lockdown. Do that and I will guide you to your old ship. It's your only chance."
 
