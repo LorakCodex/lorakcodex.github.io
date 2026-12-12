@@ -59,6 +59,22 @@
             color: #d4af37;
         }
 
+        nav .search-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                gap: 14px;
+            }
+
+            nav .search-text {
+                display: none;
+            }
+        }
+
         main {
             max-width: 1000px;
             margin: auto;
@@ -157,6 +173,10 @@
     <a href="operations.html">Operations</a>
     <a href="args.html">ARGs</a>
     <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="/search.html" class="search-link" aria-label="Search" title="Search">
+        <span class="search-icon">🔍</span>
+        <span class="search-text">Search</span>
+    </a>
 </nav>
 
 <main>
