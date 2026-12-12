@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Search quests, transcripts, archives, factions, operations and other Warframe lore in The Lorak Codex.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://lorakcodex.github.io/search.html">
+<link rel="icon" type="image/png" href="/lorak-codex-favicon-48x48.png">
+<title>Search | The Lorak Codex</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b0b0b;
+    color: #e6e6e6;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    background: #111;
+    padding: 25px 15px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+}
+
+header h1 {
+    margin: 0;
+    color: #d4af37;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+nav {
+    background: #151515;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px;
+    border-bottom: 1px solid #292929;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #d4af37;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 35px 18px 50px;
+    min-height: 65vh;
+}
+
+h2 {
+    color: #d4af37;
+    margin-top: 0;
+}
+
+.intro {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0 18px;
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 15px;
+    border: 1px solid #444;
+    border-radius: 5px;
+    background: #151515;
+    color: #eee;
+    font-size: 16px;
+}
+
+#searchInput:focus {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
+}
+
+#searchButton {
+    border: 0;
+    border-radius: 5px;
+    padding: 0 20px;
+    background: #d4af37;
+    color: #0b0b0b;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#searchButton:hover {
+    background: #e5c451;
+}
+
+#status {
+    color: #999;
+    font-size: 14px;
+    margin: 18px 0;
+}
+
+.results {
+    display: grid;
+    gap: 12px;
+}
+
+.result {
+    display: block;
+    padding: 16px;
+    border: 1px solid #292929;
+    border-radius: 6px;
+    background: #141414;
+    color: inherit;
+    text-decoration: none;
+}
+
+.result:hover {
+    border-color: #d4af37;
+}
+
+.result h3 {
+    margin: 0 0 7px;
+    color: #d4af37;
+    font-size: 17px;
+}
+
+.result .path {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.result p {
+    color: #bbb;
+    line-height: 1.5;
+    margin: 0;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 1px solid #292929;
+    color: #777;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    nav {
+        gap: 12px 18px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    #searchButton {
+        padding: 13px;
+    }
+
+    main {
+        padding-top: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>THE LORAK CODEX</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="quests.html">Quests</a>
+    <a href="transcripts.html">Transcripts</a>
+    <a href="extra-lore.html">Extra Lore</a>
+    <a href="factions.html">Factions</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="operations.html">Operations</a>
+    <a href="args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+</nav>
+
+<main>
+    <h2>Search the Codex</h2>
+
+    <p class="intro">
+        Find quests, summaries, transcripts, archives, fragments,
+        factions, operations and other Warframe lore.
+    </p>
+
+    <form class="search-form" id="searchForm" role="search">
+        <input
+            id="searchInput"
+            type="search"
+            placeholder="Search the Codex..."
+            autocomplete="off"
+            aria-label="Search The Lorak Codex"
+        >
+        <button id="searchButton" type="submit">Search</button>
+    </form>
+
+    <p id="status" aria-live="polite">
+        Loading the Codex search index...
+    </p>
+
+    <section class="results" id="results" aria-label="Search results"></section>
+</main>
+
+<footer>
+    The Lorak Codex · A fan-made Warframe lore archive
+</footer>
+
+<script>
+(() => {
+    const input = document.getElementById("searchInput");
+    const form = document.getElementById("searchForm");
+    const status = document.getElementById("status");
+    const results = document.getElementById("results");
+
+    let pages = [];
+
+    fetch("/search-index.json")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Search index unavailable.");
+            }
+
+            return response.json();
+        })
+        .then(data => {
+            pages = data;
+
+            status.textContent =
+                pages.length + " pages ready to search.";
+
+            const params = new URLSearchParams(window.location.search);
+
+            if (params.has("q")) {
+                input.value = params.get("q");
+                runSearch(input.value);
+            }
+        })
+        .catch(() => {
+            status.textContent =
+                "The search index is temporarily unavailable. Please try again later.";
+        });
+
+    function makeSnippet(page, terms) {
+        const content = page.text || "";
+        const lower = content.toLowerCase();
+
+        let position = -1;
+
+        for (const term of terms) {
+            position = lower.indexOf(term);
+
+            if (position !== -1) {
+                break;
+            }
+        }
+
+        if (position === -1) {
+            return content.slice(0, 190);
+        }
+
+        const start = Math.max(0, position - 65);
+        const end = Math.min(content.length, position + 135);
+
+        return (
+            (start > 0 ? "..." : "") +
+            content.slice(start, end) +
+            (end < content.length ? "..." : "")
+        );
+    }
+
+    function runSearch(rawQuery) {
+        const query = rawQuery.trim().toLowerCase();
+
+        results.replaceChildren();
+
+        if (!query) {
+            status.textContent =
+                pages.length + " pages ready to search. Enter a word or phrase.";
+
+            return;
+        }
+
+        const terms = query.split(/\s+/).filter(Boolean);
+
+        const matches = pages.map(page => {
+            const title = (page.title || "").toLowerCase();
+            const description = (page.description || "").toLowerCase();
+            const content = (page.text || "").toLowerCase();
+
+            const searchable =
+                title + " " + description + " " + content;
+
+            if (!terms.every(term => searchable.includes(term))) {
+                return null;
+            }
+
+            let score = 0;
+
+            for (const term of terms) {
+                if (title.includes(term)) score += 12;
+                if (title.startsWith(term)) score += 5;
+                if (description.includes(term)) score += 4;
+
+                const first = content.indexOf(term);
+
+                if (first >= 0) {
+                    score += Math.max(
+                        1,
+                        5 - Math.floor(first / 1200)
+                    );
+                }
+            }
+
+            return { page, score };
+        })
+        .filter(Boolean)
+        .sort((a, b) =>
+            b.score - a.score ||
+            a.page.title.localeCompare(b.page.title)
+        );
+
+        status.textContent = matches.length
+            ? matches.length + " matching pages. Showing the first " +
+              Math.min(matches.length, 40) + "."
+            : "No pages found. Try another word or phrase.";
+
+        for (const match of matches.slice(0, 40)) {
+            const page = match.page;
+
+            const link = document.createElement("a");
+            link.className = "result";
+            link.href = page.url;
+
+            const title = document.createElement("h3");
+            title.textContent = page.title;
+
+            const path = document.createElement("div");
+            path.className = "path";
+            path.textContent = page.path;
+
+            const snippet = document.createElement("p");
+            snippet.textContent = makeSnippet(page, terms);
+
+            link.append(title, path, snippet);
+            results.appendChild(link);
+        }
+    }
+
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const query = input.value.trim();
+        const url = new URL(window.location.href);
+
+        if (query) {
+            url.searchParams.set("q", query);
+        } else {
+            url.searchParams.delete("q");
+        }
+
+        history.replaceState({}, "", url);
+        runSearch(query);
+    });
+})();
+</script>
+
+</body>
+</html>
