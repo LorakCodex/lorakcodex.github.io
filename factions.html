@@ -44,21 +44,41 @@ header {
     font-weight: bold;
 }
 
+/* Main navigation matching the homepage */
 nav {
-    margin-top: 15px;
+    background: #151515;
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 8px 18px;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px;
+    border-bottom: 1px solid #292929;
 }
 
 nav a {
-    color: #d4af37;
+    color: #ccc;
     text-decoration: none;
+    font-size: 14px;
 }
 
 nav a:hover {
-    text-decoration: underline;
+    color: #d4af37;
+}
+
+nav .search-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+@media (max-width: 600px) {
+    nav {
+        gap: 14px;
+    }
+
+    nav .search-text {
+        display: none;
+    }
 }
 
 .container {
@@ -157,19 +177,23 @@ footer {
 
 <header>
     <div class="site-title">The Lorak Codex</div>
-
-    <nav aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="quests.html">Quests</a>
-        <a href="transcripts.html">Transcripts</a>
-        <a href="extra-lore.html">Extra Lore</a>
-        <a href="factions.html" aria-current="page">Factions</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="operations.html">Operations</a>
-        <a href="args.html">ARGs</a>
-        <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
-    </nav>
 </header>
+
+<nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="quests.html">Quests</a>
+    <a href="transcripts.html">Transcripts</a>
+    <a href="extra-lore.html">Extra Lore</a>
+    <a href="factions.html" aria-current="page">Factions</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="operations.html">Operations</a>
+    <a href="args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="/search.html" class="search-link" aria-label="Search" title="Search">
+        <span class="search-icon">🔍</span>
+        <span class="search-text">Search</span>
+    </a>
+</nav>
 
 <main class="container">
 
