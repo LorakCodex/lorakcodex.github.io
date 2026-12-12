@@ -51,9 +51,7 @@
             font-size: 14px;
         }
 
-        nav a:hover {
-            color: #d4af37;
-        }
+        nav a:hover { color: #d4af37; }
 
         main {
             max-width: 900px;
@@ -69,9 +67,7 @@
             font-size: 14px;
         }
 
-        .back:hover {
-            text-decoration: underline;
-        }
+        .back:hover { text-decoration: underline; }
 
         h2 {
             color: #d4af37;
@@ -114,6 +110,17 @@
             font-size: 13px;
             margin-top: 40px;
         }
+
+        /* Search navigation */
+        nav .search-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        @media (max-width: 600px) {
+            nav .search-text { display: none; }
+        }
     </style>
 </head>
 
@@ -133,6 +140,10 @@
     <a href="timeline.html">Timeline</a>
     <a href="operations.html">Operations</a>
     <a href="args.html">ARGs</a>
+    <a href="/search.html" class="search-link" aria-label="Search" title="Search">
+        <span aria-hidden="true">⌕</span>
+        <span class="search-text">Search</span>
+    </a>
     <a href="https://discord.gg/X3WsdC8jP4" target="_blank">Discord</a>
 </nav>
 
