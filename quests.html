@@ -46,7 +46,15 @@ nav a {
     font-size: 14px;
 }
 
-nav a:hover { color: #d4af37; }
+nav a:hover {
+    color: #d4af37;
+}
+
+nav .search-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
 
 .container {
     max-width: 900px;
@@ -157,18 +165,13 @@ footer {
 }
 
 @media (max-width: 600px) {
-    nav { gap: 12px 18px; }
-}
+    nav {
+        gap: 14px;
+    }
 
-/* Search navigation */
-nav .search-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-
-@media (max-width: 600px) {
-    nav .search-text { display: none; }
+    nav .search-text {
+        display: none;
+    }
 }
 </style>
 </head>
@@ -188,11 +191,11 @@ nav .search-link {
     <a href="timeline.html">Timeline</a>
     <a href="operations.html">Operations</a>
     <a href="args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
     <a href="/search.html" class="search-link" aria-label="Search" title="Search">
-        <span aria-hidden="true">⌕</span>
+        <span class="search-icon">🔍</span>
         <span class="search-text">Search</span>
     </a>
-    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
 </nav>
 
 <div class="container">
