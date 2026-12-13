@@ -18,16 +18,22 @@
     <!-- Factions -->
     <url><loc>https://lorakcodex.github.io/factions/grineer.html</loc></url>
 
+    <!-- ARGs -->
+    <url><loc>https://lorakcodex.github.io/args/old-peace.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/args/fortuna.html</loc></url>
+
     <!-- Archives -->
     <url><loc>https://lorakcodex.github.io/archives/albrechts-requiems.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/ember-prime.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/excalibur-prime.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/executor-tuvul-logs.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/archives/fornax-informer.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/garuda.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/jades-memory-feathers.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/leverian.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/mag-prime.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/operator-report.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/archives/radio-transmissions.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/rhino-prime.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/roathe-vms.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/seven-crimes-of-kullervo.html</loc></url>
