@@ -1,0 +1,870 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Fornax Informer | The Lorak Codex</title>
+<meta name="description" content="Explore all three Fornax Informer investigations in Warframe, including all 29 newspaper clues, investigation notes and solutions.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://lorakcodex.github.io/archives/fornax-informer.html">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #0b0b0b;
+    color: #ddd;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #111;
+    padding: 25px 15px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+}
+
+header h1 {
+    color: #d4af37;
+    letter-spacing: 3px;
+    margin: 0;
+    font-size: 28px;
+}
+
+nav {
+    background: #151515;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px;
+    border-bottom: 1px solid #292929;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover { color: #d4af37; }
+
+main {
+    max-width: 900px;
+    margin: auto;
+    padding: 25px 15px 40px;
+}
+
+.back {
+    display: inline-block;
+    color: #d4af37;
+    text-decoration: none;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.back:hover { text-decoration: underline; }
+
+h2, h3 { color: #d4af37; }
+
+h2 { margin-top: 0; }
+
+h3 {
+    margin-top: 35px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #66551d;
+}
+
+.intro {
+    color: #ccc;
+    line-height: 1.7;
+}
+
+.investigation-info {
+    color: #999;
+    font-size: 14px;
+    margin: 8px 0 15px;
+}
+
+.clue { margin: 10px 0; }
+
+.clue-button {
+    display: block;
+    width: 100%;
+    background: #d4af37;
+    color: #0b0b0b;
+    border: none;
+    border-radius: 5px;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.clue-button:hover { background: #e5c451; }
+
+.clue-button::after {
+    content: "+";
+    float: right;
+    font-size: 18px;
+}
+
+.clue-button.active::after { content: "−"; }
+
+.clue-content {
+    display: none;
+    background: #111;
+    border: 1px solid #66551d;
+    border-radius: 5px;
+    padding: 16px;
+    margin-top: 9px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.clue-title {
+    color: #d4af37;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 0 0 8px;
+}
+
+.byline {
+    color: #999;
+    font-style: italic;
+    margin: 0 0 12px;
+}
+
+.newspaper {
+    white-space: pre-line;
+    line-height: 1.75;
+}
+
+.notes {
+    border-top: 1px solid #444;
+    margin-top: 18px;
+    padding-top: 12px;
+    color: #bbb;
+}
+
+.notes strong { color: #d4af37; }
+
+.notes ul {
+    padding-left: 22px;
+    margin-bottom: 0;
+}
+
+.notes li { margin-bottom: 8px; }
+
+.solution { margin-top: 25px; }
+
+.solution-button {
+    display: block;
+    width: 100%;
+    background: #292929;
+    color: #d4af37;
+    border: 1px solid #66551d;
+    border-radius: 5px;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.solution-button::after {
+    content: "+";
+    float: right;
+}
+
+.solution-button.active::after { content: "−"; }
+
+.solution-content {
+    display: none;
+    background: #111;
+    border: 1px solid #444;
+    border-radius: 5px;
+    padding: 16px;
+    margin-top: 10px;
+    line-height: 1.7;
+}
+
+.solution-content li { margin-bottom: 8px; }
+
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #66551d;
+    color: #777;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    nav { gap: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>THE LORAK CODEX</h1>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../quests.html">Quests</a>
+    <a href="../transcripts.html">Transcripts</a>
+    <a href="../extra-lore.html">Extra Lore</a>
+    <a href="../factions.html">Factions</a>
+    <a href="../timeline.html">Timeline</a>
+    <a href="../operations.html">Operations</a>
+    <a href="../args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+</nav>
+
+<main>
+
+<a class="back" href="../extra-lore.html">← Back to Extra Lore</a>
+
+<h2>The Fornax Informer</h2>
+
+<p class="intro">
+The Fornax Informer is an activity in which the player gathers and
+interprets clues to solve mysteries throughout Fornax.
+</p>
+
+<p class="intro">
+This archive preserves the newspaper clippings from all three
+investigations, including their accompanying notes and solutions.
+There are 29 clues in total.
+</p>
+
+<!-- SCANDAL AT THE LASTBLOOM -->
+
+<section class="investigation">
+
+<h3>Scandal at the Lastbloom</h3>
+<p class="investigation-info">Location: Lastbloom Lounge · 10 clues</p>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">1. Position Reopened</button>
+<div class="clue-content">
+<p class="clue-title">POSITION REOPENED</p>
+<div class="newspaper">Wanted, party of discretion for private inquiry. Must find what is lost and leave it unread. No references required; none given. Hours late, pay prompt. Previous holder need not apply. Provide finished work to THE LASTBLOOM, after the last set. Ask for L, the jeweled dazzler.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>It looks like "L," the "jeweled dazzler" is hiring someone for a very important and very secretive task...</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">2. After Dark</button>
+<div class="clue-content">
+<p class="clue-title">AFTER DARK</p>
+<p class="byline">with Garg'ul</p>
+<div class="newspaper">THE LASTBLOOM tables are bustling and full to the doors again, and for once it isn't the Hunra's table that draws the eye. The management, having lately promised this city's denizens a "cleaner house" has installed a brand-new jeweled dazzler to prove it: a slip of a thing with a voice like smoke and a past to match. She goes by LARYNDE, and when inquired about her point of origin, responds "no comment".
+
+Your resident Night Borean asked three waiters and the doorman and came away with three different dead ends. Hear her second set though, and you'll stop caring about the details.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>It seems like "L, the jeweled dazzler" is Larynde.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">3. Personals</button>
+<div class="clue-content">
+<p class="clue-title">PERSONALS</p>
+<div class="newspaper">L - The pier, three clicks. Doubled. Or the Informer gets a look. You know the rest. - A Friend
+
+TAKKA - Your chips spend like anyone's, but it isn't your debt and it isn't your pier. Next time she makes the delivery, or it prints. Keep off. - A Friend
+
+WANTED - Relief for the First Block night watch, Rustgarden, zero to Zaras-rise, any night. Will trade days for it. Ask for Helamek at the gate.
+
+FORNAX - I am retired. Not coming back. Stop writing. - The Gambler
+
+LOST - Pet vulchie named "Pip." Careful, still training it. See newsstand.
+
+PIER SPACE - Haulers' pier, three clicks to dawn, by the night. No questions, no manifests, no credit. Apply Haulers' house.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Whoever "A Friend" is, it seems they're blackmailing Larynde, but for what?</li>
+<li>Looks like Takka has been trying to pay on her behalf.</li>
+<li>Seems like Helamek is occupied on night watch at the First Block.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">4. Beside the Manifold</button>
+<div class="clue-content">
+<p class="clue-title">BESIDE THE MANIFOLD</p>
+<p class="byline">with Addrabotyx</p>
+<div class="newspaper">A bad week on the pier! One of Clorgo's manifold workers was struck down by a long black vehiculyst that did not stop, and every sent working MANIFOLD 90-BF can tell you to whom it was conscripted without being asked. The Haulers' head, made a rare exception to speak to the Informer for comment: "I'll have his withered core for this, or what little it's worth."
+
+The Hunra replied by issuing twenty crates with unlisted contents to the Haulers' house, delivered personally by his men Garvon & Raspos. The injured manifold worker is mending. The vehiculyst has a new front fender. Clorgo took delivery of the goods and had no further comment.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>It looks like Raspos & Garvon used to run goods for the Hunra back in the day.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">5. Sevenshades Cluster Burns!</button>
+<div class="clue-content">
+<p class="clue-title">SEVENSHADES CLUSTER BURNS!</p>
+<p class="byline">with Kathrakkis</p>
+<div class="newspaper">Proprietress Gone by Morning; Hunra Breaks Silence on "Insurance"
+
+THE SEVENSHADES CLUSTER, which burned to its foundations in the small clicks of the night, is now nothing but a heap of wet ash and a question nobody on the edge of the Hunra's turf cares to ask aloud! The fire took the building entire. It took no lives, which we at the Informer call a small miracle, and the suspicious might call orderly. The Hunra's people were seen on the street before the first alarm, and the house itself emptied like a theatre after last bow.
+
+The proprietress, a woman known to this paper only by her reputation, left Fornax by the dawning of Zaras and Sarvandi over the buildingtops, and has not been heard from. Among those who walked out the Hunra's crew–a Miss Lark, a frequent favorite of the Hunra. She has not been seen in the district since.
+
+Of the Sevenshade's more notorious forms of "insurance," long rumored to be scanned datakeys containing details of each client who ever passed through its doors, the Hunra made his first and only statement through his man Tolvenar on the steps of the Lastbloom: "No one leans on the people of Fornax and keeps the receipts." The lockbox of datakeys, we are told, has gone to the Rustgarden's furnace to be destroyed, brought there by the Hunra's two men who are typically tasked with carrying out such deeds. The Sentients of Fornax may rest easy, says the Hunra's house. Some of them, no doubt, will.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>The Hunra's favorite, "Lark" was never seen again, right when a jeweled dazzler with no past turned up at the Lastbloom.</li>
+<li>The "insurance" went to the Rustgarden furnace, carried by the Hunra's usual two men.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">6. Rustgarden Register</button>
+<div class="clue-content">
+<p class="clue-title">RUSTGARDEN REGISTER</p>
+<p class="byline">with Lukkyxa</p>
+<div class="newspaper">For the archives: Logbook of receivables and disposables at the Rustgarden incinerators for the week. Published by common agreement with Elder Mantanimax.
+
+Framing, scrap, two cart-loads. Haulers'. Burned.
+Spent vitalizer cells. Slums. Burned.
+Lockbox, sealed, one. Received. Not burned. Returned to bearer at request.
+Electrical diodes, one crate. Unclaimed. Burned.
+Effects, sundry, three crates. Sevenshades (salvage). Burned.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Not burned. Returned to the bearer. Whoever took it there might still have it.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">7. Personals</button>
+<div class="clue-content">
+<p class="clue-title">PERSONALS</p>
+<div class="newspaper">REWARD - For return of property told was burned. Lastbloom. Discretion one way; other way, none.
+
+L - Not chips this time. Dirt on the Big H upstairs. You know what I need. Same pier, same click. Don't make me print it. - A Friend
+
+THE ELDER of the Rustgarden receives no visitors and has not left in four hundred years. Kindly stop asking him to come.
+
+VYATHAN, midwife ship, tends nightly. Arrivals attended. Chips or kind.
+
+HAULERS' pays for paper. Chips on sight. Discretion both ways. -Ikk.
+
+EFFECTS of the late Rasp., unclaimed, to be burned at Zaras-rise. Rustgarden.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>It seems our "Friend" wants dirt on the Hunra.</li>
+<li>The Elder hasn't left the Rustgarden in four centuries.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">8. Heard Through the Synapse</button>
+<div class="clue-content">
+<p class="clue-title">HEARD THROUGH THE SYNAPSE</p>
+<p class="byline">with Ry'Mol</p>
+<div class="newspaper">What is it about the Haulers' pier that draws the Lastbloom's staff down at three clicks past zero? Twice this month the house's mistress of ceremonies has been seen at the edge at an hour when nobody and nothing should have business there but the vulchies. Your guess is as good as mine, reader.
+
+Meanwhile a certain floor-worker from the Lastbloom has been settling his accounts with the manifold in chips, and promptly, which is something he isn't known to do. Prosperity is such a wonderful thing, isn't it? One wonders where it came from.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Someone on the Lastbloom's floor has suddenly got chips to pay Manifold 90-BF with.</li>
+<li>The MC on the pier again.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">9. A Note from the Editor's Desk</button>
+<div class="clue-content">
+<p class="clue-title">A NOTE FROM THE EDITOR'S DESK</p>
+<div class="newspaper">This paper has lately received, by hand and unsigned, a packet of duplicated datakeys purporting to show a prominent figure of Fornax social life of this city in compromising circumstances from some years past. We have examined them and can corroborate their authenticity. We have declined to print them, for now.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Duplicated. So the originals are still in someone's hands.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">10. For Sale</button>
+<div class="clue-content">
+<p class="clue-title">FOR SALE</p>
+<div class="newspaper">CONDUCTORS - Stage conductors, one lot, good condition, worn nightly for ten years. Inquire at Lastbloom after last set. Ask for Takka.
+
+IKK - The whole lot, as we discussed. Chips on delivery. No counter-offers. You know when, you know where. - A Friend
+
+SCRAP IRON - By the cart, Rustgarden gate, daylight only. The Elder does not deliver, has not delivered, will not deliver.
+
+ESTATE - Contents of the upstairs office, Nest, late of A. Given entirely to the present occupant, who is getting rid of unwanted contents. No viewing.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Our "Friend" is now looking to sell the box directly to Ikkilyst, it seems...</li>
+</ul></div>
+</div>
+</div>
+
+<div class="solution">
+<button class="solution-button" onclick="toggleClue(this)">Scandal at the Lastbloom — Solution</button>
+<div class="solution-content">
+<ul>
+<li>Helamek can be ruled out as Clue 3 says he is on watch at the Rustgarden whenever the exchange takes place.</li>
+<li>Ikkilyst is the one being sold the box according to Clue 10, which rules him out.</li>
+<li>Larynde can obviously be ruled out as she cannot blackmail herself.</li>
+<li>Mantanimax has not left the Rustgarden in centuries according to Clue 7, and so cannot be meeting on the pier.</li>
+<li>Ordis can obviously be ruled out as he wasn't even in Tau until recently.</li>
+<li>Raspos can be ruled out, as Clue 3's mention of The Gambler indicates it takes place after Tau, and dead Sentients cannot blackmail anyone.</li>
+<li>Takkatamma can be ruled out as Clue 3 indicates she has been trying to pay the blackmailer herself.</li>
+<li>Tolvenar can be ruled out as Clue 7 indicates the "friend" wants information on the Hunra, which Tolvenar (as his right-hand man and later replacement) would already have.</li>
+<li>Vyathan has no motivation to blackmail Larynde and is busy at the Manifold, which rules her out.</li>
+</ul>
+<p>This leaves <strong>Garvon</strong> as the only suspect.</p>
+</div>
+</div>
+
+</section>
+
+<!-- THE HAULERS' DEBT -->
+
+<section class="investigation">
+
+<h3>The Haulers' Debt</h3>
+<p class="investigation-info">Location: Manifold 90-BF · 10 clues</p>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">1. Personals</button>
+<div class="clue-content">
+<p class="clue-title">PERSONALS</p>
+<div class="newspaper">REWARD - Vulchie, named "Pip." Watch out for teeth, very bitey. See newsstand.
+
+A NAME - The Haulers' house pays for the hand that murdered its head. Ten years is not too long. Ask at the pier. –Ikk.
+
+NOTICE - Contracts signed by the late Rasp. will not be honored at the Haulers' house.
+
+FOUND - Skiff, below the Haulers'. Still held. Fee rising.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Ikkilyst is paying for a name: the hand that killed the old head of the Haulers', ten years back.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">2. Haulers' Head Dead on His Own Pier!</button>
+<div class="clue-content">
+<p class="clue-title">HAULERS' HEAD DEAD ON HIS OWN PIER!</p>
+<p class="byline">with Kathrakkis</p>
+<div class="newspaper">UMBILIKA CABLE FALLS AT THREE CLICKS; PIER EMPTY; "AN ACCIDENT" SAY THE HAULERS!
+
+CLORGO, head of the Haulers' house these last thirty years, was found at dawn yesterday beneath the pier umbilika with the cable across him. The Haulers' house says it was a faulty cable, despite it being inspected the week before. No dockhand was on the pier at the time of the incident. No one has yet said what the head of the house was doing at three clicks in the morning.
+
+The body was found at dawn by the first dockhands who arrived the next morning. No one else was seen at the dock. The Haulers' house will return Clorgo to the Crucible at Sarvandi-rise and will not be taking questions, then or after.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>A cable inspected the week before snapped and killed "Clorgo" the previous head of the Haulers'. Ikki doesn't seem to think it was an accident.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">3. Beside the Manifold</button>
+<div class="clue-content">
+<p class="clue-title">BESIDE THE MANIFOLD</p>
+<p class="byline">with Addrabotyx</p>
+<div class="newspaper">The Hunra came down to Manifold 90-BF in a rare display of congeniality and went back empty-handed. The proposal, as this reporter understands it, was partnership: The Haulers were to fold their organization into the Hunra's. They would keep their name and lose everything else.
+
+Clorgo heard him out and gave the Informer the only comment he has given it in ten years: "The manifold ain't for sale." His son Ikkilyst was in attendance.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Seems the Hunra was trying to buy the manifold.</li>
+<li>Clorgo was Ikki's father.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">4. Heard Through the Synapse</button>
+<div class="clue-content">
+<p class="clue-title">HEARD THROUGH THE SYNAPSE</p>
+<p class="byline">with Ry'Mol</p>
+<div class="newspaper">The manufaxus ship VYATHAN has docked nightly at the Haulers' house for a month now, which is a curiosity, since the Haulers' house has announced no new impending impremex or other plans to expand their clan.
+
+The Hunra has again denied the rumor that he is in possession of a "core-replacement treatment" that he sells to any sent with the chips and the need.
+
+And to close us off this week, it seems the newsstand has once more lost their pet vulchie.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>A manufaxus ship visiting a house with no new arrivals. Interesting...</li>
+<li>That explains how Adis managed to stay alive for so long, if nothing else.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">5. After Dark</button>
+<div class="clue-content">
+<p class="clue-title">AFTER DARK</p>
+<p class="byline">with Garg'ul</p>
+<div class="newspaper">"Not for sale!" said Manifold 90-BF. And yet the Hunra's man RASPOS has been seen taking his refreshments at the Haulers' table three nights running. That is three more nights than the Haulers' head Clorgo has taken his refreshments from anyone who hails from the Nest in his life.
+
+Your correspondent is told that the son sat at the far end and the daughter did not sit at all, preferring to keep her distance. Somebody is reading the menu, reader. But it seems nobody is ordering.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Despite claiming the manifold wasn't for sale, it seems like some kind of negotiation was still going on.</li>
+<li>And what's this about Clorgo having a daughter...?</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">6. Personals</button>
+<div class="clue-content">
+<p class="clue-title">PERSONALS</p>
+<div class="newspaper">WANTED - Dock hands, night shift, Haulers' house. No drink, no questions. No casino workers.
+
+C - The pier at three. Bring the paper. Be ready to sign. -R
+
+VYATHAN, manufaxus ship. Arrivals attended. Chips or kind.
+
+FOR HIRE - Vehiculyst, extended, black, by the night. Lastbloom Lounge. Ask for G.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>"C." "The paper." "R." Raspos set a meeting on the pier at three clicks the night Clorgo died, and told him to bring a paper and be ready to sign it. Clorgo wasn't there by accident.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">7. Beside the Manifold</button>
+<div class="clue-content">
+<p class="clue-title">BESIDE THE MANIFOLD</p>
+<p class="byline">with Addrabotyx</p>
+<div class="newspaper">The casino held no memorial for RASPOS, but interestingly, the workers of the manifold held one of their own - if a bit counterintuitively. Festive streamers, drink, and loud music celebrated the life of the Hunra's previous right hand, though perhaps not in the way that the former fixer would have appreciated.
+
+The rather jovial approach to the news of Raspos' death may have something to do with the rumor that Raspos was seen at the manifold leaving the Haulers' pier the night that Clorgo died.
+
+A rumor that was dangerous to whisper, a Tenno has now made safe to say aloud.
+
+When questioned about the rumor, and if this might give the matter some long-due closure, Ikkilyst referred to the matter as "settled" and returned to the celebration.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Raspos was on the pier that night, so maybe he did it. But Raspos came down to get a paper signed. Something seems off to me, though...</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">8. Haulers' Traffic</button>
+<div class="clue-content">
+<p class="clue-title">HAULERS' TRAFFIC</p>
+<p class="byline">compiled by Addrabotyx</p>
+<div class="newspaper">The night's skiff log, as every night's. Printed by arrangement with the Haulers' house, for the record and the insurers.
+
+• Out 23 clicks, in 1 click. Vessel 4. Signed Harnalix. Oil to the point.
+• Out 1 click .05, in 1 click .40, Vessel 2. Signed Urdolin. Sounding.
+• Out 2 click .1, in 3 click .5. Vessel 1. Unsigned.*
+• Radar interrupted briefly by umbilika collapse**
+
+• Out 4 click .3, in 5 click. Vessel 4. Signed Urdolin. Dawn watch.
+
+*Haulers' vessel. For use by Haulers' family only.
+**No ship movement was lost in umbilika collapse. Noting here for record accuracy only.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>This traffic log was from the same night that Clorgo died.</li>
+<li>Whoever took out that Vessel 1 was part of the Haulers' direct family...</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">9. Correction</button>
+<div class="clue-content">
+<p class="clue-title">CORRECTION</p>
+<div class="newspaper">The Informer's account of the death of Clorgo, Haulers' head, stated that the body was discovered at dawn by dock hands. We are now aware of more information indicating that the body was discovered by his daughter. The Informer regrets the error.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>So, she was on the pier before anyone else... how much before? And who is she?</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">10. After Dark</button>
+<div class="clue-content">
+<p class="clue-title">AFTER DARK</p>
+<p class="byline">with Garg'ul</p>
+<div class="newspaper">The Hunra held court at his usual table tonight, a special guest lingering at the door and his bartender serving all the favorites. For one set, his special guest even dared to set foot inside–the HAULERS' DAUGHTER, down from Manifold 90-BF, perhaps to settle the matter of her father's impending sale.
+
+She left before the last set, unescorted and very unhappy by the looks of things. Meanwhile her brother, Ikkilyst, who both share Clorgo and Vyathan as volygia contributors, sat at the bar and drank himself silly before losing his entire months' wages in chips at the Portau table well past dawn.
+
+Your Night Borean has never once seen him do such a thing. Something is eating the manifold this week, reader. For once, it is not the vulchies.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Who is that in the photo with the Hunra...?</li>
+</ul></div>
+</div>
+</div>
+
+<div class="solution">
+<button class="solution-button" onclick="toggleClue(this)">The Haulers' Debt — Solution</button>
+<div class="solution-content">
+<ul>
+<li>The Hunra had been trying to buy the Manifold.</li>
+<li>The killer had been trying to stop the sale.</li>
+<li>There is mention of Clorgo's daughter and the sister of Ikkilyst.</li>
+<li>In the last clue, we can see the Hunra and Clorgo's daughter, Takatamma.</li>
+<li>Takatamma had learnt of Clorgo's sale proposal to the Hunra and tried to stop it by killing him.</li>
+<li>Takatamma then paid off Clorgo's debt to the Hunra.</li>
+</ul>
+<p>This leaves <strong>Takatamma</strong> as the only suspect. After some prodding, she admits that she murdered her father, Clorgo, but only after learning that he was planning to sell out the Manifold to save himself. She gives the Tenno permission to tell her brother Ikkilyst the truth, as long as they explain why she did it.</p>
+</div>
+</div>
+
+</section>
+
+<!-- THE FIRST BLOCK -->
+
+<section class="investigation">
+
+<h3>The First Block</h3>
+<p class="investigation-info">Location: Elder Rustgarden · 9 clues</p>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">1. Lost and Found</button>
+<div class="clue-content">
+<p class="clue-title">LOST AND FOUND</p>
+<div class="newspaper">LOST - Vulchie, grey. Answers to "Pip." Kind of. Be careful. Bites. Return to the newsstand.
+
+FOUND - One leg attachment, left, Haulers' pier. Owner may claim at the Haulers' house upon presentation of the matching pair.
+
+LOST FROM THE RUSTGARDEN - Will pay. Will not describe. Ask at the gate. Imperative that it be returned immediately. –The Elder.
+
+FOUND - Skiff, adrift below the Haulers', no name, no engine. Held against the fee.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Something was lost from the Rustgarden, and it seems like they're willing to pay a pretty sum to get it back. He won't even say what it is. Whatever it is, it's embarrassing to have lost.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">2. The Rustgarden Mourns</button>
+<div class="clue-content">
+<p class="clue-title">THE RUSTGARDEN MOURNS</p>
+<p class="byline">with Lukkyxa</p>
+<div class="newspaper">PALANAX, keeper of the First Block and the eldest reader of the old tongue in Fornax and all of Tau, was found at dawn yesterday in the Rustgarden's south compactor. The Rustgarden's south gate was shut in this reporter's face until the clicks had crept round to twelve. The Garden's statement, when it came, was four lines long; An accident. A great loss. The watch was kept by the now-promoted keeper. The gate is open again.
+
+Palanax was discovered by Helamek, sworn to the First Block watch under him these five years, to whom, by the custom of the Garden, the keeper's key now passes. Helamek did not speak to this paper. No one at the Garden did, which is customary.
+
+Palanax's death comes as a hard loss for the Garden. Its debts to the Hunra's house are the talk of the east acres, and the Hunra's interest in those acres is the talk of everywhere else. Elder Mantanimax, when asked whether the one had anything to do with the other, said he had buried his friend that morning and would answer nothing today.
+
+The First Block viewing area is shut until further notice. The next Showing, due within the year, is not being spoken of.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Palanax was the keeper of some kind of First Block and recently died in a compactor "accident." Helamek is now its keeper.</li>
+<li>The article has an interesting note about debts to the Hunra. I wonder if there is a connection…</li>
+<li>"The watch was kept." Helamek was at his post that night?</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">3. The Showing of the First Block</button>
+<div class="clue-content">
+<p class="clue-title">THE SHOWING OF THE FIRST BLOCK</p>
+<p class="byline">with Lukkyxa</p>
+<div class="newspaper">Once a Decade, the Rustgarden Opens a Door
+
+Tomorrow, for the first time in ten years, the Rustgarden will open the First Block and the Sentients of Fornax will file past the First Block: the engine block of the first Kadilla vehiculyst that ever knew thought and spoke with the old tongue. It is older than the city itself. Most of us may only have this opportunity to see it once in our lives. The Elder himself has overseen this ceremony forty times.
+
+In an Informer first, we were allowed to catalogue some details regarding the ceremony, for which we thank Elder Mantanimax. The First Block has one lock and two keys, and are never kept together. One is kept with Elder Mantanimax. The other with the First Block keeper, Palanax, who reads the old tongue. Tomorrow, he will deliver the speech as his predecessor delivered before him.
+
+No one else is allowed in the room, or near the Block. The watch stands outside.
+
+Line forms at the gate at Zaras-rise. Bring nothing. Take nothing. The Rustgarden does not accept offerings from outsiders.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>There are two keys to the First Block room. Helamek has one now, and Mantanimax has the other.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">4. Letters</button>
+<div class="clue-content">
+<p class="clue-title">LETTERS</p>
+<div class="newspaper">A Letter to the Nest:
+
+The Rustgarden is in debt to the Hunra's house and all in the Garden know it. The solution is to lock a door and pray to what's behind it. The old would rather we rust with our relics than live without them. I say the past can pay for the future, and should, and the only sacrilege is a Garden with no Sents left in it to be sacred. -H.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>A letter to "the nest," must be addressed to Hunra's Nest. Then the signed "H" must be…?</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">5. Haulers' Manifest</button>
+<div class="clue-content">
+<p class="clue-title">HAULERS' MANIFEST</p>
+<p class="byline">compiled by Addrabotyx</p>
+<div class="newspaper">Consigned and delivered by the Haulers' house this week. Published for the record.
+
+Vitalizer cells, forty. Slums east to the Haulers'. Delivered. Unpaid.
+
+Drink and bloom, six crates. The hill to the Lastbloom. Delivered. Signed: G.
+
+Rustgarden crate, one, sealed. Night consignment; handed through the south gate by the Garden's night watch, who gave no name and paid in chips. To the Lastbloom cellar. Delivered. Signed: G.
+
+Scrap iron, two carts. Rustgarden gate to the slums. Delivered. Paid.
+
+Skiff, one, recovered below the Haulers'. Held.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>I wonder what was in that Rustgarden crate…</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">6. Personals</button>
+<div class="clue-content">
+<p class="clue-title">PERSONALS</p>
+<div class="newspaper">THE ELDER of the Rustgarden will see no buyers, no brokers and no "friends of the Garden," at the gate or anywhere else. The Yard is not for sale. Nothing in it is. -M
+
+Quality tests garbage. Terms void. -H
+
+Nothing opened, nothing known. Haulers' carry; they don't look. Stop asking at the pier. -Ikk
+
+THE LASTBLOOM reminds its patrons that the cellar is not a cloakroom. The barman signs for what comes down the stairs. He didn't send it, and he doesn't keep it. It went upstairs. -Management</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Elder Mantanimax says nothing is for sale. And yet something left the Garden in a crate. Someone went around him.</li>
+<li>There's "H" again. But not Helamek this time. Whoever this is, bought the item, not sold it.</li>
+<li>Seems like Garvon was the middleman in this instance.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">7. Raspos, the Hunra's Man, Dead!</button>
+<div class="clue-content">
+<p class="clue-title">RASPOS, THE HUNRA'S MAN, DEAD!</p>
+<p class="byline">with Kathrakkis</p>
+<div class="newspaper">KILLED BY TENNO! Lastbloom enforcer found dead in the street!
+
+RASPOS, who for many years was the Hunra's bloody right hand, and for the entirety of his time in Fornax was the reason most Sents crossed the street, is dead. He was found murdered at the hands of a Tenno in the streets near the Lastbloom Lounge.
+
+The Hunra's house has issued no statement and there will be no memorial.
+
+The wreckage of his vehiculyst was discovered near the scene, and the Informer would be remiss without noting that its trunk was open, likely due to looters looking to enrich themselves with opportunity. However, in it, under a cloth, lay a quantity of slag–cooled, cracked, and cut across its face with marks that the Informer's oldest reporters took one look at and could identify as the old tongue.
+
+In a story that should be about the death of Raspos, we find ourselves with a far more important query, dear reader: what is Rustgarden iron doing in the trunk of one of the Hunra's men, melted down?
+
+The First Block is closed for showing. The Rustgarden's keeper is dead. Put those three together and you might have the answer to the question that Elder Mantanimax refuses to answer: HAS THE FIRST BLOCK BEEN MELTED DOWN FOR SCRAP?</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>Well, there goes the First Block…</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">8. From the Archives</button>
+<div class="clue-content">
+<p class="clue-title">FROM THE ARCHIVES</p>
+<p class="byline">with Lukkyxa</p>
+<div class="newspaper">Reprinted with permission by Elder Mantanimax.
+
+The Rustgarden has come through the Wasting with its gates standing, which is more than the slums can say. The Elder would like it known that the Kadilla asked for nothing and was given nothing.
+
+"We had iron and we had no chips," Elder Mantanimax told the paper, translated here by Helamek. "The gates were down. The Hunra offered to remake them for us, and we knew what that offering meant. So the Rustgarden traded its own iron to the foundry and stood its own gates up–Rustgarden Iron, the best we had. All Kadilla in this yard will drive under it for all their lives and I do not expect one of them to thank me."
+
+The First Block, the Elder added, would not be opened this decade; the Rustgarden is in no condition for a Showing, and the Wasting is still in full spread. He would not respond to further questions.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>"The best we had?" Hm…</li>
+</ul></div>
+</div>
+</div>
+
+<div class="clue">
+<button class="clue-button" onclick="toggleClue(this)">9. From the Archives</button>
+<div class="clue-content">
+<p class="clue-title">FROM THE ARCHIVES</p>
+<p class="byline">with Lukkyxa</p>
+<div class="newspaper">Reprinted with permission by Elder Mantanimax.
+
+NEW GATES FOR THE RUSTGARDEN.
+
+The Rustgarden's new gates were hung at Zaras-rise yesterday before a crowd, and they are a sight: twice the height of the old, black as the Hunra's personal vehiculyst, and poured, we are told, in a single night, with the Elder hovering over the crucible himself from first heat to last.
+
+Cut into the lintel, where every Sent entering the yard must pass beneath it, is a line in the old tongue, which the Elder would not translate and we reproduce here for the curious.
+
+[This Language Cannot Be Parsed By This Screen Reader.]
+
+A blessing, we presume, on all who pass beneath. The Elder when pressed only said it was "the proper words," and went in.</div>
+<div class="notes"><strong>Investigation notes</strong>
+<ul>
+<li>This Sentient is too old even for us to translate.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="solution">
+<button class="solution-button" onclick="toggleClue(this)">The First Block — Solution</button>
+<div class="solution-content">
+<p>Out of the full list of suspects, the characters known to have any meaningful involvement with the case are Helamek, Mantanimax, Garvon, Ikkilyst, Raspos, and Tolvenar:</p>
+<ul>
+<li>Garvon and Ikkilyst are unlikely to have directly participated, as their only stated involvement was acting as middlemen in the handling of the mysterious crate from clues 5 and 6.</li>
+<li>Raspos, mentioned as being the Hunra's enforcer and carrying out his role rather violently, may be argued to be a viable suspect in a case involving a debt to the Hunra. He can nonetheless be ruled out, as Clue 7 mentions the coveted item in his Vehiculyst's trunk following his death, indicating it took place after Tau.</li>
+<li>Tolvenar, being the Hunra himself, would have reason to go after the Rustgarden in response to the outstanding debts. However, Helamek's clearly outlined intention in clue 4 to sell him some precious Rustgarden relic to pay off said debts makes him less likely to have then intervened in so drastic a manner. He would have reason to signal his frustration after receiving the fake First Block, but by then Palanax was already dead.</li>
+<li>The strongest case overall is for Helamek, as clue 4 establishes his reason for stealing the First Block, which in turn gives him a plausible motive to kill Palanax. The notes under clue 6 also indicate that "someone went around" Mantanimax from within the Rustgarden as part of the dealings with the crate first mentioned in clue 5; Helamek is the only person in a position to do so, and its trajectory ending "upstairs" in the Lastbloom as mentioned in clue 6 lines up with the established fact that he intended to sell something valuable to the Hunra.</li>
+<li>Mantanimax is implied by clue 6 as being unaware of & uninvolved with Helamek's shady business. However, clues 7, 8, and 9 all point to him being involved in melting down the First Block and using it to rebuild the gates.</li>
+</ul>
+<p><strong>Helamek</strong> is the main culprit behind the case, and will admit responsibility for Palanax's death when pressed; according to his retelling, he and Palanax were in a heated argument which turned physical, and the latter was accidentally thrown to his death. He then attempted to sell the First Block to the Hunra to pay off the Rustgarden's debts. Unbeknownst to him, however, <strong>Mantanimax</strong> had already melted down the real First Block to rebuild the Rustgarden's gates, leaving Helamek with a worthless replica. Both Helamek and Mantanimax have to be confronted about their involvement in order for the case to count as fully closed, upon which the player will be awarded the <strong>Gumshoe</strong> Honoria.</p>
+</div>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+THE LORAK CODEX · Archives of history, transcripts and forgotten truths.
+</footer>
+
+<script>
+function toggleClue(button) {
+    const content = button.nextElementSibling;
+    const isOpen = content.style.display === "block";
+
+    content.style.display = isOpen ? "none" : "block";
+    button.classList.toggle("active", !isOpen);
+}
+</script>
+
+</body>
+</html>
