@@ -24,7 +24,6 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Header */
 header {
     background: #111;
     padding: 25px;
@@ -37,7 +36,6 @@ header h1 {
     letter-spacing: 3px;
 }
 
-/* Navigation */
 nav {
     background: #151515;
     display: flex;
@@ -64,7 +62,6 @@ nav .search-link {
     gap: 5px;
 }
 
-/* Main Content */
 .container {
     max-width: 900px;
     margin: 30px auto;
@@ -97,7 +94,11 @@ nav .search-link {
     margin-bottom: 25px;
 }
 
-/* ARG Buttons */
+/* ARG Sections */
+.arg-section {
+    margin-top: 10px;
+}
+
 .arg-button {
     display: block;
     width: 100%;
@@ -105,11 +106,9 @@ nav .search-link {
     color: #0b0b0b;
     border: none;
     padding: 14px 15px;
-    margin-top: 10px;
     text-align: left;
     font-size: 17px;
     font-weight: bold;
-    text-decoration: none;
     cursor: pointer;
     border-radius: 4px;
 }
@@ -118,7 +117,24 @@ nav .search-link {
     background: #e5c34e;
 }
 
-/* Footer */
+.arg-content {
+    display: none;
+    background: #151515;
+    border-left: 3px solid #d4af37;
+    padding: 18px;
+    margin-top: 5px;
+    color: #ddd;
+    line-height: 1.7;
+}
+
+.arg-content p {
+    margin: 0;
+}
+
+.arg-content.open {
+    display: block;
+}
+
 footer {
     text-align: center;
     padding: 30px 20px;
@@ -128,7 +144,6 @@ footer {
     font-size: 13px;
 }
 
-/* Mobile */
 @media (max-width: 600px) {
     nav {
         gap: 14px;
@@ -185,19 +200,67 @@ footer {
         throughout the Origin System.
     </p>
 
-    <a class="arg-button" href="args/fortuna.html">
-        Fortuna ARG
-    </a>
+    <div class="arg-section">
+        <button class="arg-button" onclick="toggleARG('fortuna')">
+            Fortuna ARG
+        </button>
+        <div class="arg-content" id="fortuna">
+            <p>
+                Documentation of the Fortuna ARG, including Solaris United
+                transmissions, hidden messages, discoveries and clues
+                connected to the events surrounding Fortuna.
+            </p>
+        </div>
+    </div>
 
-    <a class="arg-button" href="args/old-peace.html">
-        Old Peace ARG
-    </a>
+    <div class="arg-section">
+        <button class="arg-button" onclick="toggleARG('zariman')">
+            Zariman ARG
+        </button>
+        <div class="arg-content" id="zariman">
+            <p>
+                Documentation of the Zariman ARG, collecting its hidden
+                messages, discoveries, clues and related lore.
+            </p>
+        </div>
+    </div>
+
+    <div class="arg-section">
+        <button class="arg-button" onclick="toggleARG('1999')">
+            1999 ARG
+        </button>
+        <div class="arg-content" id="1999">
+            <p>
+                Documentation of the Warframe: 1999 ARG, including its
+                hidden clues, messages, discoveries and related material.
+            </p>
+        </div>
+    </div>
+
+    <div class="arg-section">
+        <button class="arg-button" onclick="toggleARG('old-peace')">
+            Old Peace ARG
+        </button>
+        <div class="arg-content" id="old-peace">
+            <p>
+                Documentation of the Old Peace ARG, collecting its
+                transmissions, clues, discoveries and additional lore.
+            </p>
+        </div>
+    </div>
 
 </div>
 
 <footer>
     The Lorak Codex
 </footer>
+
+<script>
+function toggleARG(id) {
+    const section = document.getElementById(id);
+    section.classList.toggle("open");
+}
+</script>
 
 </body>
 </html>
