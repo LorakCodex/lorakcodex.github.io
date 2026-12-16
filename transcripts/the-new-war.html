@@ -1095,3 +1095,24 @@ Veso: "Fleet control: Firing sync reengaged. Authorisation: Corpus Tech First Cl
     <p><strong>Margulis:</strong> "Narmer has divided the world, leaving a deep wound. We need healing. I am Margulis."</p>
   </div>
 </section>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".mission-button").forEach(function (button) {
+    const content = button.nextElementSibling;
+
+    if (!content || !content.classList.contains("content")) {
+      return;
+    }
+
+    content.style.display = "none";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("type", "button");
+
+    button.addEventListener("click", function () {
+      const isOpen = content.style.display !== "none";
+      content.style.display = isOpen ? "none" : "block";
+      button.setAttribute("aria-expanded", String(!isOpen));
+    });
+  });
+});
+</script>
