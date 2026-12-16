@@ -1096,23 +1096,14 @@ Veso: "Fleet control: Firing sync reengaged. Authorisation: Corpus Tech First Cl
   </div>
 </section>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll(".mission-button").forEach(function (button) {
-    const content = button.nextElementSibling;
-
-    if (!content || !content.classList.contains("content")) {
-      return;
-    }
-
-    content.style.display = "none";
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("type", "button");
-
-    button.addEventListener("click", function () {
-      const isOpen = content.style.display !== "none";
-      content.style.display = isOpen ? "none" : "block";
-      button.setAttribute("aria-expanded", String(!isOpen));
+<script>
+document.querySelectorAll(".mission-button").forEach(button=>{
+    button.addEventListener("click",()=>{
+        button.classList.toggle("active");
+        const content=button.nextElementSibling;
+        if(content){
+            content.classList.toggle("show");
+        }
     });
-  });
 });
 </script>
