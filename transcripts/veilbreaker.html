@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Veilbreaker Quest Transcript | Warframe Lore | The Lorak Codex</title>
 <meta name="description" content="Read the full Veilbreaker quest transcript from Warframe, featuring Daughter, Kahl-175, the fight against Narmer, and the mystery of Pazuul.">
 <meta name="robots" content="index, follow">
@@ -18,13 +17,13 @@
 body {
     margin: 0;
     background: #0b0b0b;
-    color: #e0e0e0;
+    color: #ddd;
     font-family: Arial, sans-serif;
 }
 
 header {
     background: #111;
-    padding: 25px 15px;
+    padding: 25px;
     text-align: center;
     border-bottom: 1px solid #333;
 }
@@ -33,7 +32,6 @@ header h1 {
     color: #d4af37;
     letter-spacing: 3px;
     margin: 0;
-    font-size: 28px;
 }
 
 nav {
@@ -56,10 +54,10 @@ nav a:hover {
     color: #d4af37;
 }
 
-main {
+.container {
     max-width: 900px;
-    margin: 0 auto;
-    padding: 25px 15px 40px;
+    margin: 30px auto;
+    padding: 0 15px;
 }
 
 .back {
@@ -78,7 +76,6 @@ main {
     color: #d4af37;
     font-size: 26px;
     font-weight: bold;
-    margin-top: 0;
     margin-bottom: 10px;
     letter-spacing: 1px;
 }
@@ -97,39 +94,24 @@ main {
     background: #d4af37;
     color: #0b0b0b;
     border: none;
-    padding: 14px 16px;
+    padding: 14px 15px;
+    margin-top: 10px;
     text-align: left;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: bold;
     cursor: pointer;
-    border-radius: 5px;
-    margin-top: 10px;
+    border-radius: 4px;
 }
 
-.mission-button:hover {
-    background: #e5c451;
-}
-
-.mission-button::after {
-    content: "+";
-    float: right;
-    font-size: 18px;
-}
-
-.mission-button.active::after {
-    content: "−";
+.mission-button:hover,
+.mission-button.active {
+    background: #d4af37;
+    color: #0b0b0b;
 }
 
 .content {
     display: none;
-    background: #111;
-    border: 1px solid #66551d;
-    border-radius: 5px;
-    padding: 10px 15px;
-    margin-top: 10px;
-    margin-bottom: 15px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
+    padding: 10px 0;
 }
 
 .content.show {
@@ -139,32 +121,26 @@ main {
 .label {
     color: #d4af37;
     font-weight: bold;
-    font-size: 16px;
+    font-size: 18px;
     margin: 18px 0 8px;
 }
 
 .text {
-    background: #0b0b0b;
-    border-left: 2px solid #66551d;
+    background: #111;
+    border-left: 2px solid #d4af37;
     padding: 15px;
     margin-top: 10px;
     white-space: pre-line;
-    line-height: 1.8;
+    line-height: 2.2;
     overflow-wrap: anywhere;
 }
 
 footer {
     text-align: center;
-    padding: 20px;
-    border-top: 1px solid #66551d;
+    padding: 30px;
     color: #777;
-    font-size: 13px;
-}
-
-@media (max-width: 600px) {
-    nav {
-        gap: 12px 18px;
-    }
+    border-top: 1px solid #333;
+    margin-top: 40px;
 }
 </style>
 </head>
@@ -172,7 +148,7 @@ footer {
 <body>
 
 <header>
-    <h1>THE LORAK CODEX</h1>
+    <h1>The Lorak Codex</h1>
 </header>
 
 <nav>
@@ -187,39 +163,40 @@ footer {
     <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
 </nav>
 
-<main>
+<div class="container">
 
-<a class="back" href="../transcripts.html">← Back to Transcripts</a>
+    <a href="../transcripts.html" class="back">← Back to Transcripts</a>
 
-<h2 class="quest-title">17. Veilbreaker</h2>
+    <h2 class="quest-title">17. Veilbreaker</h2>
 
-<div class="quest-description">
-Daughter Entrati gets more than she bargained for when she enlists the Tenno to investigate a call for reinforcements aboard a Narmer Murex
-</div>
+    <div class="quest-description">
+        Daughter Entrati gets more than she bargained for when she enlists the Tenno to investigate a call for reinforcements aboard a Narmer Murex.
+    </div>
 
-<button class="mission-button" onclick="toggleMission(this)" aria-expanded="false">1. Investigate the Murex</button>
-<div class="content">
+    <button class="mission-button">1. Investigate the Murex</button>
+    <div class="content">
 
-<div class="label">Who Is Pazuul?</div>
-<div class="text">Tenno, need your help. Check the message for details.
+        <div class="label">Inbox Message — Who Is Pazuul?</div>
+        <div class="text">Tenno, need your help. Check the message for details.
 
 —Daughter
 
-Daughter: "Nora Night keeps saying Narmer isn't dead. Someone new is at the top. All she knows is a name, Pazuul. Well, guess what, Tenno? I have a lead. I detected a dot code signal broadcast from inside a Murex. It only says one thing, over and over again. "NEED REINFORCEMENTS." It's probably one of the freedom fighters Nora keeps talking about. If they made it into a Murex, they have to know about Pazuul. Come on, Tenno, say you'll help."
+Daughter: "Nora Night keeps saying Narmer isn't dead. Someone new is at the top. All she knows is a name, Pazuul. Well, guess what, Tenno? I have a lead. I detected a dot code signal broadcast from inside a Murex. It only says one thing, over and over again. "NEED REINFORCEMENTS." It's probably one of the freedom fighters Nora keeps talking about. If they made it into a Murex, they have to know about Pazuul. Come on, Tenno, say you'll help."</div>
 
-Daughter: "Whoa. The inside of a Murex... organic scaffolds... node-based circulation... but on a scale I never thought possible. The Medusa network means I'm scanner blind in here. Knock it out, and I'll pinpoint the location of our messenger."
+        <div class="label">Investigate the Murex</div>
+        <div class="text">Daughter: "Whoa. The inside of a Murex... organic scaffolds... node-based circulation... but on a scale I never thought possible. The Medusa network means I'm scanner blind in here. Knock it out, and I'll pinpoint the location of our messenger."
 
 Daughter: "When Ballas and Narmer struck the system, I was ready to do something, anything... but no, the family said we had to 'guard the Heart of Deimos'. I spent the entire war laying low in the Necralisk, listening to Nora Night talk about those brave few fighters who were out there doing exciting things. Not this time."</div>
 
-<div class="label">Entering the Medusa Hub</div>
-<div class="text">Daughter: "Tenno, I think that's the central hub of the Medusa network. Without a scanner feed, you'll need to figure out how to disable it on your own."</div>
+        <div class="label">Entering the Medusa Hub</div>
+        <div class="text">Daughter: "Tenno, I think that's the central hub of the Medusa network. Without a scanner feed, you'll need to figure out how to disable it on your own."</div>
 
-<div class="label">After destroying the Medusa Hub</div>
-<div class="text">Daughter: "That's it! Triangulating distress beacon. There. The signal originates from the other side of the Murex. I hope they're not too frightened to talk."
+        <div class="label">After destroying the Medusa Hub</div>
+        <div class="text">Daughter: "That's it! Triangulating distress beacon. There. The signal originates from the other side of the Murex. I hope they're not too frightened to talk."
 
 Daughter: "Don't be afraid. We're here to-"
 
-Kahl: "Kahl NOT Afraid. Kahl ned brothers, Queens' send... Blue Girl?"
+Kahl: "Kahl NOT Afraid. Kahl need brothers, Queens' send... Blue Girl?"
 
 Daughter: "A... A... A... A VAT RAT?!I can't believe I expected to find out who Pazuul is. I'm an idiot."
 
@@ -235,8 +212,8 @@ Daughter: "So about Pazuul... Maybe you should just tell me everything now just 
 
 Kahl: "(grunts)"</div>
 
-<div class="label">After Getting Gun</div>
-<div class="text">Daughter: "You got your gun, and I will guide you out of here, but first, I need you to tell me about Pazuul."
+        <div class="label">After Getting Gun</div>
+        <div class="text">Daughter: "You got your gun, and I will guide you out of here, but first, I need you to tell me about Pazuul."
 
 Kahl: "Kahl find brothers. You help. Then talk."
 
@@ -244,18 +221,18 @@ Daughter: ""Brothers"? "Brothers" was not what we agreed to. You said "gun"! I g
 
 Kahl: "Find brothers. Then talk."</div>
 
-<div class="label">After Finding Brother</div>
-<div class="text">Daughter: "Ugh. Perfect. The field your brother is locked in is entangled with complex restraints. Get close. I'll use your signal to target a dissipation beam."
+        <div class="label">After Finding Brother</div>
+        <div class="text">Daughter: "Ugh. Perfect. The field your brother is locked in is entangled with complex restraints. Get close. I'll use your signal to target a dissipation beam."
 
 Kahl: "Kahl know what to do."</div>
 
-<div class="label">When Field Dissipation is at Half Progress</div>
-<div class="text">Daughter: "You could have said please."
+        <div class="label">When Field Dissipation is at Half Progress</div>
+        <div class="text">Daughter: "You could have said please."
 
 Kahl: "Release field... please?"</div>
 
-<div class="label">After Releasing your Brother</div>
-<div class="text">Kahl: "Brother wake up. Kahl give orders now. Come!"
+        <div class="label">After Releasing your Brother</div>
+        <div class="text">Kahl: "Brother wake up. Kahl give orders now. Come!"
 
 Rogg-417: "... Kahl? Where you lead, Rogg follow!"
 
@@ -263,8 +240,8 @@ Daughter: "A blockage? Not even a brutish Grineer fist can punch through that...
 
 Kahl: "Blue Girl stop think, Kahl see Rogg has bomb."</div>
 
-<div class="label">After destroying blockage</div>
-<div class="text">Daughter: "Grineer are good at destroying things. Shocking."
+        <div class="label">After destroying blockage</div>
+        <div class="text">Daughter: "Grineer are good at destroying things. Shocking."
 
 Daughter: "Vat rats are good at destroying things. Shocking."
 
@@ -286,31 +263,58 @@ Kahl: "Kahl... 180. Same tube."
 
 Kahl: "Hellion pack. How hard could be?"</div>
 
-<div class="label">Using jetpack</div>
-<div class="text">Kahl: "Whoa."</div>
+        <div class="label">Using jetpack</div>
+        <div class="text">Kahl: "Whoa."</div>
 
-<div class="label">When Field Dissipation is at Half Progress</div>
-<div class="text">Daughter: "Hold tight, Kahl. Just a little bit longer."</div>
+        <div class="label">When Field Dissipation is at Half Progress</div>
+        <div class="text">Daughter: "Hold tight, Kahl. Just a little bit longer."</div>
 
-<div class="label">After Freeing Grineer</div>
-<div class="text">Rescued Grineer: "For the Queens!"
+        <div class="label">Field Dissipation at Half Progress</div>
+        <div class="text">Kahl: "Need to get in position."
+
+Kahl: "Blue Girl need Kahl in that spot."</div>
+
+        <div class="label">Field Dissipation at 2/3 Progress</div>
+        <div class="text">Kahl: "Kahl need to be in two places."
+
+Kahl: "Must send Brother to other spot."
+
+Kahl: "Need to split up. Kahl go there, brother go there."</div>
+
+        <div class="label">After Freeing Grineer</div>
+        <div class="text">Rescued Grineer: "For the Queens!"
 
 Kahl: "No. Queens abandon us. Fight for brothers now."
 
 Rescued Grineer: "Huh?"</div>
 
-<div class="label">Approaching Corpus Captive</div>
-<div class="text">Daughter: "This one's just a Corpus."
+        <div class="label">Approaching Corpus Captive</div>
+        <div class="text">Daughter: "This one's just a Corpus."
 
 Daughter: "Ugh."
 
 Kahl: "Kahl know what Veil like. Nobody deserve Veil."</div>
 
-<div class="label">After Freeing Corpus</div>
-<div class="text">Corpus Captive: "I as ttee. I as it yout petp!" (I am free. I am in your debt.)</div>
+        <div class="label">After Freeing Corpus</div>
+        <div class="text">Corpus Captive: "I as ttee. I as it yout petp!" (I am free. I am in your debt.)</div>
 
-<div class="label">After Rescuing Every Captive</div>
-<div class="text">Daughter: "That's everyone. Can we go now? Dropship marked."
+        <div class="label">Freeing Captive</div>
+        <div class="text">Kahl: "We go now."
+
+Kahl: "Brother wake up. Killing time."
+
+Kahl: "Move."
+
+Kahl: "Time to fight."
+
+Kahl: "Your Brothers wait."
+
+Kahl: "Follow Kahl."
+
+Kahl: "Time for revenge Brother."</div>
+
+        <div class="label">After Rescuing Every Captive</div>
+        <div class="text">Daughter: "That's everyone. Can we go now? Dropship marked."
 
 Daughter: "You're coming up on the Bolkor... and - of course - it's held in place by a Tether Node. I've devised an eight-step plan to evade security and gain access. Step one -"
 
@@ -320,19 +324,21 @@ Kahl: "Need to bomb node thing"
 
 Kahl: "Can brother bomb node thing?"</div>
 
-<div class="label">After Shooting the Node Thing</div>
-<div class="text">Kahl: "We fight for no Queens. We fight for Brothers!"</div>
+        <div class="label">After Shooting the Node Thing</div>
+        <div class="text">Kahl: "We fight for no Queens. We fight for Brothers!"</div>
 
-<div class="label">Approaching the Dropship</div>
-<div class="text">Daughter: "I can pilot this thing remotely but I need you to man the guns."</div>
+        <div class="label">Approaching the Dropship</div>
+        <div class="text">Daughter: "I can pilot this thing remotely but I need you to man the guns."</div>
 
-<div class="label">After Manning the Gun</div>
-<div class="text">Daughter: "That Tether Node still has a grip on you. Take it out."
+        <div class="label">After Manning the Gun</div>
+        <div class="text">Daughter: "That Tether Node still has a grip on you. Take it out."
 
 Daughter: "Shoot the Tether Nodes Kahl!"</div>
 
-<div class="label">After Destroying Tether Nodes</div>
-<div class="text">Daughter: "Make any more stops, and you risk everyone you already saved. And you still haven't told me about Pazuul"
+        <div class="label">After Destroying Tether Nodes</div>
+        <div class="text">Kahl: "Now find the other Brothers."
+
+Daughter: "Make any more stops, and you risk everyone you already saved. And you still haven't told me about Pazuul."
 
 Kahl: "Blue Girl have brother? Would she leave him to die?"
 
@@ -350,28 +356,27 @@ Kahl: "It over. Kahl tell you about Pazuul."
 
 Daughter: "Not now, Kahl. I'll see if there's another way to get you and your brothers out of here."</div>
 
-<div class="label">After Freeing All Brothers</div>
-<div class="text">Daughter: "Kahl, I've called in a favor. Get to the hangar and you just might live."
+        <div class="label">After Freeing All Brothers</div>
+        <div class="text">Daughter: "Kahl, I've called in a favor. Get to the hangar and you just might live."
 
 Daughter: "Railjack just up ahead."
 
 Kahl: "Tenno? Hmmm. Brothers trust Kahl, and Kahl trust you. Brothers, get in!"
 
-Kahl: "Save teleport for wounded. Kahl walk
+Kahl: "Save teleport for wounded. Kahl walk."
 
 Kahl: "No teleport! Kahl go old fashioned way."
 
 Kahl: "Blue Girl bring brothers aboard. Kahl check everything safe."</div>
 
-</div>
+    </div>
 
-<button class="mission-button" onclick="toggleMission(this)" aria-expanded="false">2. Return to Drifters Camp</button>
-<div class="content">
+    <button class="mission-button">2. Return to the Drifter's Camp</button>
+    <div class="content">
 
-<div class="label">Return to Drifters Camp</div>
-<div class="text">Daughter: "Kahl. This is Blue Girl. Did my friend get you all set up?"
+        <div class="text">Daughter: "Kahl. This is Blue Girl. Did my friend get you all set up?"
 
-Kahl: "Tenno is friend. Kahl tell Blue Girl about Pazuul: Body is dead worm. Head like animal
+Kahl: "Tenno is friend. Kahl tell Blue Girl about Pazuul: Body is dead worm. Head like animal."
 
 Daughter: "'Dead worm,' is that all?"
 
@@ -381,23 +386,20 @@ Daughter: "Fine. I'm in. We'll get more done working together. Face it, Vat Rat,
 
 Kahl: "If Narmer make Veils, Kahl and Blue Girl break them."</div>
 
-</div>
+    </div>
 
-<button class="mission-button" onclick="toggleMission(this)" aria-expanded="false">3. Talk to Kahl</button>
-<div class="content">
+    <button class="mission-button">3. Talk to Kahl</button>
+    <div class="content">
 
-<div class="label">Talk to Kahl</div>
-<div class="text">Kahl: "Who help Grineer today? Not Queens. Not Vay Hek. Only Tenno and Blue Girl help brothers. Other Brothers still have Veil. So Kahl break. This camp little. But soon, it get big. You see. Kahl not afraid. And now Kahl not alone."</div>
+        <div class="text">Kahl: "Who help Grineer today? Not Queens. Not Vay Hek. Only Tenno and Blue Girl help brothers. Other Brothers still have Veil. So Kahl break. This camp little. But soon, it get big. You see. Kahl not afraid. And now Kahl not alone."</div>
 
-</div>
+    </div>
 
-<button class="mission-button" onclick="toggleMission(this)" aria-expanded="false">4. Conclusion</button>
-<div class="content">
+    <button class="mission-button">4. Inbox Message</button>
+    <div class="content">
 
-<div class="label">Conclusion</div>
-<div class="text">LET THE ARCHON HUNTS BEGIN!
-
-Tenno,
+        <div class="label">LET THE ARCHON HUNTS BEGIN!</div>
+        <div class="text">Tenno,
 
 Heard you're going to start hunting Archons. Now that sounds exciting!
 
@@ -409,25 +411,32 @@ My brother has designed a new Helminth segment for you. Build and install it, th
 
 You know, what with Kahl doing the intel gathering on the ground, me running mission command and you all ready to take down the Archons, this team is synergizing quite deliciously.
 
-'Blue Girl'</div>
+'Blue Girl'
+
+These items have been delivered to your inventory.
+
+—Daughter
+
+(Attachment: Helminth Archon Shard Segment Blueprint)</div>
+
+    </div>
 
 </div>
-
-</main>
 
 <footer>
     The Lorak Codex
 </footer>
 
 <script>
-function toggleMission(button) {
-    const content = button.nextElementSibling;
-    const isOpen = content.classList.contains("show");
-
-    content.classList.toggle("show", !isOpen);
-    button.classList.toggle("active", !isOpen);
-    button.setAttribute("aria-expanded", String(!isOpen));
-}
+document.querySelectorAll(".mission-button").forEach(button => {
+    button.addEventListener("click", () => {
+        button.classList.toggle("active");
+        const content = button.nextElementSibling;
+        if (content) {
+            content.classList.toggle("show");
+        }
+    });
+});
 </script>
 
 </body>
