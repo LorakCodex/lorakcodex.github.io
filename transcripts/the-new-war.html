@@ -851,6 +851,10 @@ document.querySelectorAll(".mission-button").forEach(function(button){
     panel.classList.toggle("show",!isOpen);
   });
 });
+document.querySelectorAll(".text").forEach(function(block){
+  block.textContent = block.textContent.replace(/\r?\n/g, "\n\n");
+});
+
 </script>
 </body>
 </html>
