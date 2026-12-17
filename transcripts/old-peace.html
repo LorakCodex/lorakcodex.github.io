@@ -812,5 +812,24 @@ footer{
     </div>
     </div>
     </div>
+    <script>
+document.querySelectorAll(".mission-button").forEach(button => {
+    button.addEventListener("click", () => {
+        const content = button.nextElementSibling;
+
+        if (!content || !content.classList.contains("content")) return;
+
+        const isOpen = content.classList.contains("show");
+
+        document.querySelectorAll(".content").forEach(section => {
+            section.classList.remove("show");
+        });
+
+        if (!isOpen) {
+            content.classList.add("show");
+        }
+    });
+});
+</script>
 </body>
 </html>
