@@ -4,161 +4,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Teacher Quest Transcript | Warframe Lore | The Lorak Codex</title>
-<meta name="description" content="Read The Teacher quest transcript from Warframe, following the Tenno's encounter with Teshin Dax, who teaches them about Mods, elemental damage, and their forgotten past.">
+<title>The Teacher Transcript | Warframe Lore | The Lorak Codex</title>
+<meta name="description" content="Read The Teacher transcript from Warframe, featuring Teshin, the Lotus and the Tenno's lessons in combat and Modding.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://lorakcodex.github.io/transcripts/the-teacher.html">
 
 <style>
-* {
-    box-sizing: border-box;
+body{
+    margin:0;
+    background:#0b0b0b;
+    color:#ddd;
+    font-family:Arial,sans-serif;
 }
 
-body {
-    margin: 0;
-    padding: 20px;
-    background: #0b0b0b;
-    color: #e0e0e0;
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
+header{
+    background:#111;
+    padding:25px;
+    text-align:center;
+    border-bottom:1px solid #333;
 }
 
-header {
-    text-align: center;
-    padding: 15px 0;
-    border-bottom: 2px solid #333;
-    margin-bottom: 25px;
+header h1{
+    margin:0;
+    color:#d4af37;
+    letter-spacing:3px;
 }
 
-header h1 {
-    color: #d4af37;
-    letter-spacing: 3px;
-    margin: 0;
+nav{
+    background:#151515;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:15px;
+    border-bottom:1px solid #292929;
 }
 
-header p {
-    color: #aaa;
-    letter-spacing: 2px;
-    margin-bottom: 0;
+nav a{
+    color:#ccc;
+    text-decoration:none;
+    font-size:14px;
 }
 
-nav {
-    max-width: 900px;
-    margin: 0 auto 25px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    background: #151515;
-    padding: 15px;
+nav a:hover{
+    color:#d4af37;
 }
 
-nav a {
-    color: #ccc;
-    text-decoration: none;
-    font-weight: bold;
+.container{
+    max-width:900px;
+    margin:30px auto;
+    padding:0 15px;
 }
 
-nav a:hover {
-    color: #d4af37;
+.back{
+    display:block;
+    color:#d4af37;
+    text-decoration:none;
+    font-weight:bold;
+    margin-bottom:20px;
 }
 
-main {
-    max-width: 900px;
-    margin: auto;
+.back:hover{
+    text-decoration:underline;
 }
 
-.back {
-    display: block;
-    color: #d4af37;
-    font-weight: bold;
-    text-decoration: none;
-    margin-bottom: 20px;
+.quest-title{
+    color:#d4af37;
+    font-size:26px;
+    font-weight:bold;
+    margin-bottom:10px;
+    letter-spacing:1px;
 }
 
-.back:hover {
-    text-decoration: underline;
+.quest-description{
+    background:#111;
+    border-left:2px solid #d4af37;
+    padding:15px;
+    margin-bottom:25px;
+    line-height:1.8;
+    box-sizing:border-box;
 }
 
-h2 {
-    color: #d4af37;
-    letter-spacing: 2px;
-    margin-top: 0;
-    margin-bottom: 5px;
+.mission-button{
+    width:100%;
+    background:#d4af37;
+    color:#0b0b0b;
+    border:none;
+    padding:14px 15px;
+    margin-top:10px;
+    text-align:left;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:4px;
+    box-sizing:border-box;
 }
 
-.description {
-    color: #d4af37;
-    background: #111;
-    border-left: 3px solid #d4af37;
-    padding: 12px 15px;
-    margin: 10px 0 20px;
+.mission-button:hover,
+.mission-button.active{
+    background:#d4af37;
+    color:#0b0b0b;
 }
 
-.mission-button {
-    width: 100%;
-    display: block;
-    background: #d4af37;
-    color: #0b0b0b;
-    border: none;
-    border-radius: 5px;
-    padding: 12px 15px;
-    margin: 0 0 10px;
-    text-align: left;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
+.content{
+    display:none;
+    padding:10px 0;
 }
 
-.mission-button::after {
-    content: "+";
-    float: right;
-    font-size: 18px;
+.content.show{
+    display:block;
 }
 
-.mission-button.active::after {
-    content: "−";
+.label{
+    color:#d4af37;
+    font-weight:bold;
+    font-size:18px;
+    margin:18px 0 8px;
 }
 
-.mission-content {
-    display: none;
-    padding: 0 0 10px;
+.text{
+    background:#111;
+    border-left:2px solid #d4af37;
+    padding:15px;
+    margin-top:10px;
+    white-space:pre-line;
+    line-height:2.2;
+    box-sizing:border-box;
+    overflow-wrap:anywhere;
 }
 
-.section-title {
-    color: #d4af37;
-    font-weight: bold;
-    margin: 10px 0;
-}
-
-.dialogue-box {
-    background: #111;
-    border-left: 3px solid #d4af37;
-    padding: 12px 15px;
-    margin: 10px 0;
-    white-space: pre-line;
-}
-
-footer {
-    text-align: center;
-    color: #d4af37;
-    border-top: 1px solid #d4af37;
-    margin-top: 35px;
-    padding-top: 15px;
-}
-
-@media (max-width: 600px) {
-    body {
-        padding: 15px;
-    }
-
-    nav {
-        gap: 12px 18px;
-    }
-
-    .mission-button {
-        font-size: 15px;
-    }
+footer{
+    text-align:center;
+    padding:30px;
+    color:#777;
+    border-top:1px solid #333;
+    margin-top:40px;
 }
 </style>
 </head>
@@ -166,8 +146,7 @@ footer {
 <body>
 
 <header>
-    <h1>THE LORAK CODEX</h1>
-    <p>WARFRAME LORE ARCHIVE</p>
+    <h1>The Lorak Codex</h1>
 </header>
 
 <nav>
@@ -182,40 +161,45 @@ footer {
     <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
 </nav>
 
-<main>
+<div class="container">
 
-<a class="back" href="../transcripts.html">← Back to Transcripts</a>
+    <h2 class="quest-title">The Teacher</h2>
 
-<h2>THE TEACHER</h2>
+    <a href="../transcripts.html" class="back">← Back to Transcripts</a>
 
-<p class="description">Corpus incursions into Grineer territory lead to showdown with a forgotten rival.</p>
+    <div class="quest-description">
+        Transmissions and dialogue throughout The Teacher.
+    </div>
 
-<button class="mission-button" onclick="toggleMission(this)" aria-expanded="false">1. Introduction</button>
-<div class="mission-content">
+    <button class="mission-button">1. Introduction</button>
+    <div class="content">
 
-    <div class="section-title">Introduction</div>
-    <div class="dialogue-box">Lotus: "Tenno. With Vor gone, Corpus forces have begun to scavenge his camps. Intel suggests they have detected a signal emanating from some reactivated Orokin-era technology. Move in and find the source of that signal before they do."</div>
+        <div class="label">Quest Description</div>
+        <div class="text">Corpus incursions into Grineer territory lead to showdown with a forgotten rival.</div>
 
-</div>
+        <div class="label">Introduction</div>
+        <div class="text">Lotus: "Tenno. With Vor gone, Corpus forces have begun to scavenge his camps. Intel suggests they have detected a signal emanating from some reactivated Orokin-era technology. Move in and find the source of that signal before they do."</div>
 
-<button class="mission-button" onclick="toggleMission(this)" aria-expanded="false">2. The Relic [Earth]</button>
-<div class="mission-content">
+    </div>
 
-    <div class="section-title">Investigate the signal</div>
-    <div class="dialogue-box">Lotus: "Careful. There are Corpus heat signatures ahead. Move towards the source of the signal. I will try and patch you into their comms."</div>
+    <button class="mission-button">2. The Relic (Earth)</button>
+    <div class="content">
 
-    <div class="section-title">Recover the Mod Segment</div>
-    <div class="dialogue-box">Treasurer: "Vor's demise is our golden opportunity. Corpus! Bring me the Orokin Mod Segment that our dearest benefactor, Nef Anyo, so deeply desires. Now, enough of this idleness. Go."
+        <div class="label">Investigate the signal</div>
+        <div class="text">Lotus: "Careful. There are Corpus heat signatures ahead. Move towards the source of the signal. I will try and patch you into their comms."</div>
+
+        <div class="label">Recover the Mod Segment</div>
+        <div class="text">Treasurer: "Vor's demise is our golden opportunity. Corpus! Bring me the Orokin Mod Segment that our dearest benefactor, Nef Anyo, so deeply desires. Now, enough of this idleness. Go."
 
 Lotus: "The technology is a Mod Segment? That must stay out of Corpus hands at all costs! Tenno, recover it immediately."
 
 Lotus: "Neither Grineer or Corpus have the authorization to activate an Orokin-era distress beacon. So who did? Be wary."</div>
 
-    <div class="section-title">Take the Mod Segment</div>
-    <div class="dialogue-box">Teshin: "Hmmm... Am I to believe that you are the Tenno who cut down the mighty Vor? Even these covetous merchants avoided triggering the segment's anti-tampering routine."</div>
+        <div class="label">Take the Mod Segment</div>
+        <div class="text">Teshin: "Hmmm... Am I to believe that you are the Tenno who cut down the mighty Vor? Even these covetous merchants avoided triggering the segment's anti-tampering routine."</div>
 
-    <div class="section-title">Defeat the Corpus</div>
-    <div class="dialogue-box">Lotus: "That voice!"
+        <div class="label">Defeat the Corpus</div>
+        <div class="text">Lotus: "That voice!"
 
 Teshin: "The Tenno I remember could find their enemy's weakness faster than the kubrodon finds a jugular. What happened to you?"
 
@@ -223,8 +207,8 @@ Lotus: "What are you doing here?"
 
 Teshin: "I need to see for myself. Have the Tenno risen or is this another Lotus trick?"</div>
 
-    <div class="section-title">Cutscene</div>
-    <div class="dialogue-box">Lotus: "Teshin Dax."
+        <div class="label">Cutscene</div>
+        <div class="text">Lotus: "Teshin Dax."
 
 Lotus: "This Tenno is not your foe."
 
@@ -232,13 +216,12 @@ Teshin: "We shall see."
 
 Lotus: "Tenno!"</div>
 
-</div>
+    </div>
 
-<button class="mission-button" onclick="toggleMission(this)" aria-expanded="false">3. Teshin’s Dojo [Earth]</button>
-<div class="mission-content">
+    <button class="mission-button">3. Teshin's Dojo (Earth)</button>
+    <div class="content">
 
-    <div class="section-title">Teshin's Dojo</div>
-    <div class="dialogue-box">Teshin: "Do you even remember the Old War?"
+        <div class="text">Teshin: "Do you even remember the Old War?"
 
 Teshin: "Well, you wouldn't anyway."
 
@@ -248,27 +231,27 @@ Teshin: "Finally. You have rested too long. Get up. Now."
 
 Teshin: "I have disabled your Warframe's abilities. Orokin tricks won't help you now. Pick up that weapon."</div>
 
-    <div class="section-title">Acquiring Thornback</div>
-    <div class="dialogue-box">Teshin: "Your life depends on you proving to me that you are a Tenno and not some imposter. Now, try and cut me down!"
+        <div class="label">Thornbak acquired</div>
+        <div class="text">Teshin: "Your life depends on you proving to me that you are a Tenno and not some imposter. Now, try and cut me down!"
 
-Lotus: "Ten- where-."
+Lotus: "Ten- where-"
 
 Teshin: "We are beyond her reach. You are alone."</div>
 
-    <div class="section-title">Fighting Teshin</div>
-    <div class="dialogue-box">Teshin Barks
+        <div class="label">Fighting Teshin</div>
 
-Teshin: "What are you? Another mimic?"
+        <div class="label">Teshin Barks</div>
+        <div class="text">Teshin: "What are you? Another mimic?"
 
 Teshin: "What feeble game is the Lotus playing?"
 
 Teshin: "Promising."</div>
 
-    <div class="section-title">First Health Bar Depleted</div>
-    <div class="dialogue-box">Teshin: "You do remember."</div>
+        <div class="label">First Health Bar Depleted</div>
+        <div class="text">Teshin: "You do remember."</div>
 
-    <div class="section-title">After Second Health Bar Depleted</div>
-    <div class="dialogue-box">Teshin: "Yes! A Tenno indeed. How long I have waited for this day. Stand down. We have much to review, and little time to do so."
+        <div class="label">After Second Health Bar Depleted</div>
+        <div class="text">Teshin: "Yes! A Tenno indeed. How long I have waited for this day. Stand down. We have much to review, and little time to do so."
 
 Teshin: "Come with me."
 
@@ -276,34 +259,43 @@ Teshin: "Your weapons bear no mods. Your Orbiter - no Mod Segment. Can the Lotus
 
 Teshin: "Your first lesson is simple. Destroy these targets."</div>
 
-    <div class="section-title">After Shooting Target Orbs</div>
-    <div class="dialogue-box">Teshin: "Can you not see? They are outfitted with advanced shields, vulnerable only to Electric elemental attacks. Your body remembers the stances, but your mind has forgotten your studies. Use my Arsenal and upgrade your weapon."</div>
+        <div class="label">After Shooting Target Orbs</div>
+        <div class="text">Teshin: "Can you not see? They are outfitted with advanced shields, vulnerable only to Electric elemental attacks. Your body remembers the stances, but your mind has forgotten your studies. Use my Arsenal and upgrade your weapon."</div>
 
-    <div class="section-title">After Installing Stormbringer Mod to Thornbak</div>
-    <div class="dialogue-box">Teshin: "Now, try again."
+        <div class="label">Stormbringer acquired</div>
+        <div class="label">After Installing Stormbringer Mod to Thornbak</div>
+        <div class="text">Teshin: "Now, try again."
 
 Teshin: "See? Mods were the hidden power behind the Orokin's military. Capable of turning simple weapons into implements of mass destruction. Fueled by the miracle of Endo, they can be endlessly rearranged and tailored to cut through the defenses of any foe."
 
 Teshin: "Next lesson, see how your weapon fares against these targets."
 
-Teshin: "These shields are only weak to Magnetic elemental damage."
+Teshin: "These shields are only weak to Magnetic elemental damage."</div>
 
-Teshin: "Remember your Alchemy. When Electricity combines with Cold you create a Magnetic field. Apply your mods accordingly."</div>
+        <div class="label">Cryo Rounds acquired</div>
+        <div class="text">Teshin: "Remember your Alchemy. When Electricity combines with Cold you create a Magnetic field. Apply your mods accordingly."</div>
 
-    <div class="section-title">After Installing Cryo Rounds Mod to Thornbak</div>
-    <div class="dialogue-box">Teshin: "See? So simple, even a child could do it. Now test your work."
+        <div class="label">After Installing Cryo Rounds Mod to Thornbak</div>
+        <div class="text">Teshin: "See? So simple, even a child could do it. Now test your work."
 
 Teshin: "Not bad. next we will-"
 
 Teshin: "Right on schedule. Show these Corpus all you have learned."</div>
 
-    <div class="section-title">Corpus Invasion</div>
-    <div class="dialogue-box">Treasurer: "Didn't think I would find you? Ha, you underestimate my tenacity and desire!"
+    </div>
 
-Teshin: "Your Warframe is fragile. How has the Lotus allow you to enter battle in this state?"</div>
+    <button class="mission-button">4. Corpus Invasion</button>
+    <div class="content">
 
-    <div class="section-title">After Installing Vitality Mod to Warframe</div>
-    <div class="dialogue-box">Teshin: "Let us try this again."
+        <div class="text">Treasurer: "Didn't think I would find you? Ha, you underestimate my tenacity and desire!"
+
+Teshin: "Your Warframe is fragile. How has the Lotus allow you to enter battle in this state?"
+
+Teshin: "More will come soon. Bolster your Warframe."</div>
+
+        <div class="label">Vitality acquired</div>
+        <div class="label">After Installing Vitality Mod to Warframe</div>
+        <div class="text">Teshin: "Let us try this again."
 
 Teshin: "Much better. That was the scouts, but the cavalry gather. Collect your weapons and take whatever Mods you need. We have little time."
 
@@ -315,31 +307,29 @@ Teshin: "Go! Now!"
 
 Lotus: "Tenno! Tenno? Get to extraction. Is that a Mod Segment?"</div>
 
-</div>
+    </div>
 
-<button class="mission-button" onclick="toggleMission(this)" aria-expanded="false">4. Applied Learning</button>
-<div class="mission-content">
+    <button class="mission-button">5. Applied Learning</button>
+    <div class="content">
 
-    <div class="section-title">Applied Learning</div>
-    <div class="dialogue-box">Treasurer: "Oh my, Tenno. I've gone and captured your comrade. So... Let's make a deal. You bring me the Mod Segment. I release the Dax."
+        <div class="text">Treasurer: "Oh my, Tenno. I've gone and captured your comrade. So... Let's make a deal. You bring me the Mod Segment. I release the Dax."
 
 Lotus: "Teshin gave you that Mod Segment? Maybe he can be trusted. Install it at once. You will need maximum power for your next mission."</div>
 
-    <div class="section-title">After Installing Mod Segment and Upgrading Stormbringer Mod</div>
-    <div class="dialogue-box">Lotus: "Good. When you are ready, find Teshin."</div>
+        <div class="label">After Installing Mod Segment and Upgrading Stormbringer Mod</div>
+        <div class="text">Lotus: "Good. When you are ready, find Teshin."</div>
 
-</div>
+    </div>
 
-<button class="mission-button" onclick="toggleMission(this)" aria-expanded="false">5. The Final Test [Earth]</button>
-<div class="mission-content">
+    <button class="mission-button">6. The Final Test (Earth)</button>
+    <div class="content">
 
-    <div class="section-title">The Final Test</div>
-    <div class="dialogue-box">Lotus: "Teshin is deep within this ship. Cut through the Corpus and find him."
+        <div class="text">Lotus: "Teshin is deep within this ship. Cut through the Corpus and find him."
 
 Treasurer: "Sweet fortune. What are the odds? Another bird flies into my hands. Nef Anyo will pay dearly for the two of you. Corpus, take the Tenno. Dead or alive, it matters little."</div>
 
-    <div class="section-title">Arriving at Prison Cells</div>
-    <div class="dialogue-box">Lotus: "You found him. First, eliminate the Wardens."
+        <div class="label">Arriving at Prison Cells</div>
+        <div class="text">Lotus: "You found him. First, eliminate the Wardens."
 
 Lotus: "Get Teshin out of that cell!"
 
@@ -347,39 +337,37 @@ Teshin: "She sent you to rescue me?"
 
 Lotus: "Not quite, Teshin. The Tenno is on a capture mission."
 
-Teshin: "Very well. If you think they are ready.”</div>
+Teshin: "Very well. If you think they are ready."</div>
 
-    <div class="section-title">Fighting Teshin</div>
-    <div class="dialogue-box">First Health Bar Depleted
+        <div class="label">Fighting Teshin</div>
 
-Teshin: "You have already learned mod fusion. Did you show them this, Lotus?"
+        <div class="label">First Health Bar Depleted</div>
+        <div class="text">Teshin: "You have already learned mod fusion. Did you show them this, Lotus?"</div>
 
-Second Health Bar Depleted
+        <div class="label">Second Health Bar Depleted</div>
+        <div class="text">Teshin: "Yes. You are the Tenno I remember."</div>
 
-Teshin: "Yes. You are the Tenno I remember."
-
-Last Health Bar Depleted
-
-Teshin: "Okay, Lotus. Let's talk."
+        <div class="label">Last Health Bar Depleted</div>
+        <div class="text">Teshin: "Okay, Lotus. Let's talk."
 
 Lotus: "One more order of business, Tenno. Scuttle this vessel."</div>
 
-    <div class="section-title">At Reactor Core</div>
-    <div class="dialogue-box">Lotus: "The reactor is protected by two control systems, you need to breach both systems to expose the reactor core."
+        <div class="label">At Reactor Core</div>
+        <div class="text">Lotus: "The reactor is protected by two control systems, you need to breach both systems to expose the reactor core."
 
 Lotus: "This is it. Take out the reactor."
 
 Treasurer: "Corpus! Stop that Tenno!!!"</div>
 
-    <div class="section-title">After Destroying Reactor Core</div>
-    <div class="dialogue-box">Lotus: "It is done. Now find extraction."
+        <div class="label">After Destroying Reactor Core</div>
+        <div class="text">Lotus: "It is done. Now find extraction."
 
 Treasurer: "No. My ship. By the Tenets, how is this possible???"
 
 Lotus: "Treasurer, may I make a suggestion? Put out a distress call. When you do, let them all know, the Tenno are back."</div>
 
-    <div class="section-title">Extraction</div>
-    <div class="dialogue-box">Teshin: "Lotus... What you had the Tenno do to the Orokin? It was necessary. I concede that now. Will you tell them the truth of the matter?
+        <div class="label">Extraction</div>
+        <div class="text">Teshin: "Lotus... What you had the Tenno do to the Orokin? It was necessary. I concede that now. Will you tell them the truth of the matter?"
 
 Lotus: "In time. There are difficult conversations ahead. They will need a mentor."
 
@@ -389,23 +377,40 @@ Lotus: "If you trust me to be their Lotus?"
 
 Teshin: "It is not my choice. It is theirs."</div>
 
+    </div>
+
+    <button class="mission-button">7. Inbox Message</button>
+    <div class="content">
+
+        <div class="label">More Lessons to Learn</div>
+        <div class="text">Tenno,
+
+You have learned much in a short period, but your work has barely started.
+
+I have word from Venus. The people of Fortuna suffer under a corrupt, despotic preacher named Nef Anyo. They require a champion capable of fighting Corpus. Use the Venus Junction to bypass faction blockades.
+
+When you get to Fortuna, find a gentleman who goes by the moniker, The Business. He is trustworthy.
+
+Your Lotus has graciously offered me residence in the relay. Come see me, when you wish to learn more.</div>
+
+    </div>
+
 </div>
 
-</main>
-
 <footer>
-    THE LORAK CODEX
+    The Lorak Codex
 </footer>
 
 <script>
-function toggleMission(button) {
-    const content = button.nextElementSibling;
-    const isOpen = content.style.display === "block";
-
-    button.classList.toggle("active", !isOpen);
-    button.setAttribute("aria-expanded", String(!isOpen));
-    content.style.display = isOpen ? "none" : "block";
-}
+document.querySelectorAll(".mission-button").forEach(button=>{
+    button.addEventListener("click",()=>{
+        button.classList.toggle("active");
+        const content=button.nextElementSibling;
+        if(content){
+            content.classList.toggle("show");
+        }
+    });
+});
 </script>
 
 </body>
