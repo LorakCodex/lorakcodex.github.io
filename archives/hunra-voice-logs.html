@@ -12,153 +12,158 @@
 <link rel="icon" type="image/png" href="../lorak-codex-favicon-48x48.png">
 
 <style>
-*{box-sizing:border-box}
-
-body{
-    margin:0;
-    background:#0b0b0b;
-    color:#ddd;
-    font-family:Arial,sans-serif;
+* {
+    box-sizing: border-box;
 }
 
-header{
-    background:#111;
-    padding:25px 15px;
-    text-align:center;
-    border-bottom:1px solid #333;
+body {
+    margin: 0;
+    background: #0b0b0b;
+    color: #ddd;
+    font-family: Arial, sans-serif;
 }
 
-header h1{
-    color:#d4af37;
-    letter-spacing:3px;
-    margin:0;
-    font-size:28px;
+header {
+    background: #111;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 1px solid #333;
 }
 
-nav{
-    background:#151515;
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:20px;
-    padding:15px;
-    border-bottom:1px solid #292929;
+header h1 {
+    margin: 0;
+    color: #d4af37;
+    letter-spacing: 3px;
 }
 
-nav a{
-    color:#ccc;
-    text-decoration:none;
-    font-size:14px;
+nav {
+    background: #151515;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px;
+    border-bottom: 1px solid #292929;
 }
 
-nav a:hover{color:#d4af37}
-
-main{
-    max-width:900px;
-    margin:auto;
-    padding:25px 15px 40px;
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
 }
 
-.back{
-    display:block;
-    color:#d4af37;
-    text-decoration:none;
-    font-weight:bold;
-    margin-bottom:20px;
+nav a:hover {
+    color: #d4af37;
 }
 
-h2{color:#d4af37}
-
-.intro{
-    line-height:1.7;
-    margin-bottom:25px;
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px 40px;
 }
 
-.group{
-    margin:20px 0;
+.back {
+    display: block;
+    color: #d4af37;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 20px;
 }
 
-.group-button{
-    display:block;
-    width:100%;
-    padding:15px;
-    background:#d4af37;
-    color:#0b0b0b;
-    border:1px solid #d4af37;
-    border-radius:6px;
-    text-align:left;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
+.back:hover {
+    text-decoration: underline;
 }
 
-.group-button:hover{
-    background:#e6c75a;
+h2 {
+    color: #d4af37;
+    letter-spacing: 1px;
+    font-size: 26px;
 }
 
-.group-button:focus-visible{
-    outline:2px solid #fff;
-    outline-offset:3px;
+.intro {
+    line-height: 1.8;
+    margin-bottom: 25px;
 }
 
-.indicator{
-    float:right;
-    font-size:18px;
+.group {
+    margin-bottom: 12px;
 }
 
-.recordings{
-    display:none;
-    padding:15px;
-    margin-top:8px;
-    background:#101010;
-    border:1px solid #333;
-    border-radius:6px;
+/* Matching the Syndicate Rank Ups archive buttons */
+
+.group-button {
+    display: block;
+    width: 100%;
+    background: #d4af37;
+    color: #0b0b0b;
+    text-decoration: none;
+    text-align: center;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
 }
 
-.recordings.open{
-    display:block;
+.group-button:hover {
+    background: #f0d36b;
 }
 
-.recordings p{
-    margin:8px 0;
-    padding:10px;
-    background:#191919;
-    border-left:3px solid #d4af37;
-    border-radius:3px;
-    color:#ddd;
-    line-height:1.7;
-    overflow-wrap:anywhere;
+.group-button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
 }
 
-.recording-number{
-    display:block;
-    color:#d4af37;
-    font-weight:bold;
-    margin-bottom:5px;
+.recordings {
+    display: none;
+    margin-top: 10px;
+    padding: 15px;
+    background: #111;
+    border: 1px solid #333;
+    border-left: 3px solid #d4af37;
+    border-radius: 6px;
 }
 
-.source{
-    margin-top:25px;
-    padding:16px;
-    background:#151515;
-    border-left:3px solid #d4af37;
-    line-height:1.7;
+.recordings.open {
+    display: block;
 }
 
-.source a{
-    color:#d4af37;
+.recordings p {
+    margin: 0 0 15px;
+    padding: 12px;
+    background: #191919;
+    border-radius: 4px;
+    color: #ddd;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
-footer{
-    text-align:center;
-    padding:20px;
-    border-top:1px solid #66551d;
-    color:#777;
-    font-size:13px;
+.recordings p:last-child {
+    margin-bottom: 0;
 }
 
-@media(max-width:600px){
-    nav{gap:12px 18px}
+.recording-number {
+    display: block;
+    color: #d4af37;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+    border-top: 1px solid #333;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    nav {
+        gap: 12px 18px;
+    }
 }
 </style>
 </head>
@@ -166,19 +171,19 @@ footer{
 <body>
 
 <header>
-<h1>THE LORAK CODEX</h1>
+    <h1>The Lorak Codex</h1>
 </header>
 
-<nav aria-label="Main navigation">
-<a href="../index.html">Home</a>
-<a href="../quests.html">Quests</a>
-<a href="../transcripts.html">Transcripts</a>
-<a href="../extra-lore.html">Extra Lore</a>
-<a href="../factions.html">Factions</a>
-<a href="../timeline.html">Timeline</a>
-<a href="../operations.html">Operations</a>
-<a href="../args.html">ARGs</a>
-<a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../quests.html">Quests</a>
+    <a href="../transcripts.html">Transcripts</a>
+    <a href="../extra-lore.html">Extra Lore</a>
+    <a href="../factions.html">Factions</a>
+    <a href="../timeline.html">Timeline</a>
+    <a href="../operations.html">Operations</a>
+    <a href="../args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
 </nav>
 
 <main>
@@ -191,13 +196,10 @@ footer{
 Within the Fornax Spy vault, a collection of holograms preserves thirty recorded voice memos from the Hunra. Six hologram displays contain five recordings each, revealing fragments of his memories, his past as Adis, and his thoughts on the history of the Sentients and Fornax.
 </p>
 
-<!-- 01 ADIS'S MASK -->
-
 <section class="group">
 
 <button class="group-button" type="button" aria-expanded="false" aria-controls="recordings-1" onclick="toggleGroup(this)">
 01 — Adis's Mask
-<span class="indicator">+</span>
 </button>
 
 <div class="recordings" id="recordings-1">
@@ -220,13 +222,10 @@ Tolvenar insists the Tenno must be long dead by now. I should focus on the prese
 </div>
 </section>
 
-<!-- 02 PORTAU TABLE -->
-
 <section class="group">
 
 <button class="group-button" type="button" aria-expanded="false" aria-controls="recordings-2" onclick="toggleGroup(this)">
 02 — Portau Table
-<span class="indicator">+</span>
 </button>
 
 <div class="recordings" id="recordings-2">
@@ -249,13 +248,10 @@ They seeded their lies early. They told me I had a "mother" and a "father", just
 </div>
 </section>
 
-<!-- 03 ROULETTE WHEEL -->
-
 <section class="group">
 
 <button class="group-button" type="button" aria-expanded="false" aria-controls="recordings-3" onclick="toggleGroup(this)">
 03 — Roulette Wheel
-<span class="indicator">+</span>
 </button>
 
 <div class="recordings" id="recordings-3">
@@ -278,13 +274,10 @@ The Dax Anarchs were given a paradise, and it was not enough. In their stupidity
 </div>
 </section>
 
-<!-- 04 THE HUNHULLUS -->
-
 <section class="group">
 
 <button class="group-button" type="button" aria-expanded="false" aria-controls="recordings-4" onclick="toggleGroup(this)">
 04 — The Hunhullus
-<span class="indicator">+</span>
 </button>
 
 <div class="recordings" id="recordings-4">
@@ -307,13 +300,10 @@ I was never told who had brought my remains to Fornax. Valdur, that stalwart bru
 </div>
 </section>
 
-<!-- 05 ARCHON AMAR -->
-
 <section class="group">
 
 <button class="group-button" type="button" aria-expanded="false" aria-controls="recordings-5" onclick="toggleGroup(this)">
 05 — Archon Amar
-<span class="indicator">+</span>
 </button>
 
 <div class="recordings" id="recordings-5">
@@ -336,13 +326,10 @@ The legions of the uncreated cry out to me. They would name me father. The manif
 </div>
 </section>
 
-<!-- 06 THREE-EYED JESTER -->
-
 <section class="group">
 
 <button class="group-button" type="button" aria-expanded="false" aria-controls="recordings-6" onclick="toggleGroup(this)">
 06 — Three-Eyed Jester
-<span class="indicator">+</span>
 </button>
 
 <div class="recordings" id="recordings-6">
@@ -365,35 +352,20 @@ What would I say, if they stood before me again? Would they even know me? How wo
 </div>
 </section>
 
-<div class="source">
-<strong>Original recording and transcript source</strong>
-<p>
-The thirty voice memos were recorded and transcribed by the original community contributor.
-</p>
-<p>
-<a href="https://www.tumgik.com/tag/I%20will%20never%20understand%20people%20who%20don't%20see%20it" target="_blank" rel="noopener noreferrer">View the Hunra voice memo transcript</a>
-</p>
-<p>
-<a href="https://www.youtube.com/watch?v=eyOwi-2zvlI" target="_blank" rel="noopener noreferrer">Listen to all thirty recordings</a>
-</p>
-</div>
-
 </main>
 
 <footer>
-The Lorak Codex — Archives of history, transcripts and forgotten truths.
+The Lorak Codex · A fan-made Warframe lore archive
 </footer>
 
 <script>
-function toggleGroup(button){
+function toggleGroup(button) {
     const recordings = document.getElementById(
         button.getAttribute("aria-controls")
     );
 
     const isOpen = recordings.classList.toggle("open");
-
     button.setAttribute("aria-expanded", isOpen);
-    button.querySelector(".indicator").textContent = isOpen ? "−" : "+";
 }
 </script>
 
