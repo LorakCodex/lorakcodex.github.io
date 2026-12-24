@@ -6,28 +6,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Venus | The Lorak Codex</title>
     <meta name="description" content="Explore the lore and historical fragments of Venus in the Origin System.">
-    <link rel="icon" type="image/png" href="../lorak-codex-favicon-48x48.png">
+    <link rel="icon" type="image/png" href="../lorak-codex-favicon-48x48.png?v=3">
 
     <style>
         body {
             margin: 0;
             background: #0b0b0b;
-            color: #ccc;
-            font-family: Arial, sans-serif;
+            color: #e6e6e6;
+            font-family: Arial, Helvetica, sans-serif;
             line-height: 1.7;
         }
 
         header {
             background: #111;
-            padding: 25px 15px;
-            text-align: center;
             border-bottom: 1px solid #333;
+            padding: 30px 20px;
+            text-align: center;
         }
 
         header h1 {
-            color: #d4af37;
-            letter-spacing: 3px;
             margin: 0;
+            color: #d4af37;
+            font-size: 32px;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            margin-top: 10px;
+            color: #999;
+            font-size: 14px;
         }
 
         nav {
@@ -51,7 +58,7 @@
         }
 
         main {
-            max-width: 900px;
+            max-width: 1000px;
             margin: auto;
             padding: 30px 20px;
         }
@@ -76,6 +83,7 @@
         .chapter-button {
             display: block;
             width: 100%;
+            box-sizing: border-box;
             background: #d4af37;
             color: #0b0b0b;
             border: none;
@@ -106,13 +114,81 @@
             margin: 0;
         }
 
+        .other-main-content {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .category-button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            background: #d4af37;
+            color: #0b0b0b;
+            border: none;
+            padding: 12px 16px;
+            margin-top: 10px;
+            text-align: left;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .category-button:hover {
+            background: #e5c451;
+        }
+
+        .category-content {
+            display: none;
+            background: #151515;
+            border: 1px solid #333;
+            border-left: 3px solid #d4af37;
+            padding: 10px 15px;
+            margin-top: 8px;
+            border-radius: 4px;
+        }
+
+        .category-content a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            padding: 7px 4px;
+            border-bottom: 1px solid #292929;
+        }
+
+        .category-content a:last-child {
+            border-bottom: none;
+        }
+
+        .category-content a:hover {
+            color: #d4af37;
+        }
+
         footer {
             text-align: center;
-            padding: 20px;
-            color: #777;
+            padding: 30px 20px;
             border-top: 1px solid #292929;
-            margin-top: 40px;
+            color: #a0a0a0;
             font-size: 13px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                gap: 10px;
+                padding: 9px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 26px;
+            }
+
+            main {
+                padding: 20px 16px;
+            }
         }
     </style>
 </head>
@@ -120,7 +196,8 @@
 <body>
 
 <header>
-    <h1>The Lorak Codex</h1>
+    <h1>THE LORAK CODEX — WARFRAME LORE ARCHIVE</h1>
+    <p>Archives of history, transcripts and forgotten truths.</p>
 </header>
 
 <nav>
@@ -152,10 +229,65 @@
         <p>Hidden and entrenched in the mountainous peaks of Venus, the Corpus practice their industrious craft. The superstructures built here are a testament to the inventive Corpus engineers that have settled in regions where lingering Orokin technologies still moderates surface temperatures.</p>
     </div>
 
+    <button class="chapter-button" onclick="toggleChapter('other-lore')">
+        Other Lore Featuring Venus
+    </button>
+
+    <div class="other-main-content" id="other-lore">
+
+        <button class="category-button" onclick="toggleChapter('venus-transcripts')">
+            Browse Transcripts
+        </button>
+        <div class="category-content" id="venus-transcripts">
+            <a href="../transcripts/the-archwing.html">The Archwing</a>
+            <a href="../transcripts/the-teacher.html">The Teacher</a>
+            <a href="../transcripts/rising-tide.html">Rising Tide</a>
+            <a href="../transcripts/hidden-messages.html">Hidden Messages</a>
+            <a href="../transcripts/stolen-dreams.html">Stolen Dreams</a>
+            <a href="../transcripts/vox-solaris.html">Vox Solaris</a>
+            <a href="../transcripts/deadlock-protocol.html">The Deadlock Protocol</a>
+            <a href="../transcripts/jade-shadows-constellations.html">Jade Shadows — Constellations</a>
+        </div>
+
+        <button class="category-button" onclick="toggleChapter('venus-fragments')">
+            Browse Fragments
+        </button>
+        <div class="category-content" id="venus-fragments">
+            <a href="../fragments/fortuna-fragments.html">Fortuna Fragments</a>
+            <a href="../fragments/partnership.html">The Partnership Fragment</a>
+            <a href="../fragments/ghoul-fragments.html">Ghoul Fragments</a>
+            <a href="../fragments/somachord-fragments.html">Somachord Fragments</a>
+        </div>
+
+        <button class="category-button" onclick="toggleChapter('venus-syndicate-rank-ups')">
+            Browse Syndicate Rank Ups
+        </button>
+        <div class="category-content" id="venus-syndicate-rank-ups">
+            <a href="../syndicate-rank-ups/the-prince.html">The Prince</a>
+        </div>
+
+        <button class="category-button" onclick="toggleChapter('venus-leverian')">
+            Browse Leverian
+        </button>
+        <div class="category-content" id="venus-leverian">
+            <a href="../leverian/nova.html">Nova Leverian</a>
+            <a href="../leverian/lavos.html">Lavos Leverian</a>
+        </div>
+
+        <button class="category-button" onclick="toggleChapter('venus-args')">
+            Browse ARGs
+        </button>
+        <div class="category-content" id="venus-args">
+            <a href="../args/fortuna.html">Fortuna ARG</a>
+            <a href="../args/old-peace.html">The Old Peace ARG</a>
+        </div>
+
+    </div>
+
 </main>
 
 <footer>
-    The Lorak Codex — A Warframe Lore Archive
+    The Lorak Codex · A fan-made Warframe lore archive
 </footer>
 
 <script>
