@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mars | The Lorak Codex</title>
+    <meta name="description" content="Explore the lore and historical fragments of Mars in the Origin System.">
+    <link rel="icon" type="image/png" href="../lorak-codex-favicon-48x48.png?v=3">
+
+    <style>
+        body {
+            margin: 0;
+            background: #0b0b0b;
+            color: #e6e6e6;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #111;
+            border-bottom: 1px solid #333;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #d4af37;
+            font-size: 32px;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            margin-top: 10px;
+            color: #999;
+            font-size: 14px;
+        }
+
+        nav {
+            background: #151515;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 10px;
+            border-bottom: 1px solid #292929;
+        }
+
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        h2 {
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #d4af37;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .chapter-button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            background: #d4af37;
+            color: #0b0b0b;
+            border: none;
+            padding: 14px 16px;
+            margin-top: 12px;
+            text-align: left;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .chapter-button:hover {
+            background: #e5c451;
+        }
+
+        .chapter-content {
+            display: none;
+            background: #151515;
+            border: 1px solid #333;
+            border-left: 3px solid #d4af37;
+            padding: 18px;
+            margin-top: 8px;
+            border-radius: 4px;
+        }
+
+        .chapter-content p {
+            margin: 0;
+        }
+
+        .other-main-content {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .category-button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            background: #d4af37;
+            color: #0b0b0b;
+            border: none;
+            padding: 12px 16px;
+            margin-top: 10px;
+            text-align: left;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .category-button:hover {
+            background: #e5c451;
+        }
+
+        .category-content {
+            display: none;
+            background: #151515;
+            border: 1px solid #333;
+            border-left: 3px solid #d4af37;
+            padding: 10px 15px;
+            margin-top: 8px;
+            border-radius: 4px;
+        }
+
+        .category-content a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            padding: 7px 4px;
+            border-bottom: 1px solid #292929;
+        }
+
+        .category-content a:last-child {
+            border-bottom: none;
+        }
+
+        .category-content a:hover {
+            color: #d4af37;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #292929;
+            color: #a0a0a0;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                gap: 10px;
+                padding: 9px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 26px;
+            }
+
+            main {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>THE LORAK CODEX — WARFRAME LORE ARCHIVE</h1>
+    <p>Archives of history, transcripts and forgotten truths.</p>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../quests.html">Quests</a>
+    <a href="../transcripts.html">Transcripts</a>
+    <a href="../extra-lore.html">Extra Lore</a>
+    <a href="../factions.html">Factions</a>
+    <a href="../timeline.html">Timeline</a>
+    <a href="../operations.html">Operations</a>
+    <a href="../args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+</nav>
+
+<main>
+
+    <a class="back-link" href="../archives/celestial-bodies.html">← Back to Celestial Bodies</a>
+
+    <h2>Mars</h2>
+
+    <p>
+        Mars is home to the remains of an ancient civilization, with its
+        abandoned settlements reclaimed by the Grineer. The following
+        fragments document the planet's ancient inhabitants, settlements
+        and history.
+    </p>
+
+    <button class="chapter-button" onclick="toggleChapter('mars-fragment')">
+        Mars Fragment
+    </button>
+    <div class="chapter-content" id="mars-fragment">
+        <p>A primitive and devout civilization was carved into the dust-filled canyons of Mars. These aging and severely eroded habitations miraculously remain intact, regardless of how much Grineer machinery has been fastened to it. Rusty metal and oil-soaked sand mark the territory of its new proprietors.</p>
+    </div>
+
+    <button class="chapter-button" onclick="toggleChapter('mars-settlements')">
+        Mars Settlement Fragment
+    </button>
+    <div class="chapter-content" id="mars-settlements">
+        <p>The Grineer have reclaimed the abandoned dwellings of an ancient society which sprung up around a massive Orokin terraforming device. Content to make use of existing structures, Mars' current occupants have established a base of military operations in one of the few regions that has a habitable climate moderated by Orokin technology.</p>
+    </div>
+
+    <button class="chapter-button" onclick="toggleChapter('other-lore')">
+        Other Lore Featuring Mars
+    </button>
+
+    <div class="other-main-content" id="other-lore">
+
+        <button class="category-button" onclick="toggleChapter('mars-transcripts')">
+            Browse Transcripts
+        </button>
+        <div class="category-content" id="mars-transcripts">
+            <a href="../transcripts/the-limbo-theorem.html">The Limbo Theorem</a>
+            <a href="../transcripts/stolen-dreams.html">Stolen Dreams</a>
+            <a href="../transcripts/rising-tide.html">Rising Tide</a>
+            <a href="../transcripts/hidden-messages.html">Hidden Messages</a>
+            <a href="../transcripts/the-new-strange.html">The New Strange</a>
+            <a href="../transcripts/angels-of-the-zariman.html">Angels of the Zariman</a>
+        </div>
+
+        <button class="category-button" onclick="toggleChapter('mars-summaries')">
+            Browse Summaries
+        </button>
+        <div class="category-content" id="mars-summaries">
+            <a href="../summaries/sands-of-inaros.html">Sands of Inaros</a>
+        </div>
+
+        <button class="category-button" onclick="toggleChapter('mars-archives')">
+            Browse Archives
+        </button>
+        <div class="category-content" id="mars-archives">
+            <a href="../archives/synthesis-imprints.html">Synthesis Imprints</a>
+            <a href="../archives/radio-transmissions.html">Radio Transmissions</a>
+        </div>
+
+        <button class="category-button" onclick="toggleChapter('mars-fragments')">
+            Browse Fragments
+        </button>
+        <div class="category-content" id="mars-fragments">
+            <a href="../fragments/cephalon-fragments.html">Cephalon Fragments</a>
+            <a href="../fragments/somachord-fragments.html">Somachord Fragments</a>
+        </div>
+
+        <button class="category-button" onclick="toggleChapter('mars-operations')">
+            Browse Operations and Events
+        </button>
+        <div class="category-content" id="mars-operations">
+            <a href="../operations/operation-gradivus-dilemma.html">The Gradivus Dilemma</a>
+            <a href="../operations/avalanche-offensive.html">Avalanche Offensive</a>
+            <a href="../operations/prime-resurgence.html">Prime Resurgence</a>
+        </div>
+
+        <button class="category-button" onclick="toggleChapter('mars-leverian')">
+            Browse Leverian
+        </button>
+        <div class="category-content" id="mars-leverian">
+            <a href="../leverian/ash.html">Ash Leverian</a>
+            <a href="../leverian/voruna.html">Voruna Leverian</a>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    The Lorak Codex · A fan-made Warframe lore archive
+</footer>
+
+<script>
+    function toggleChapter(id) {
+        const chapter = document.getElementById(id);
+        chapter.style.display =
+            chapter.style.display === "block" ? "none" : "block";
+    }
+</script>
+
+</body>
+</html>
