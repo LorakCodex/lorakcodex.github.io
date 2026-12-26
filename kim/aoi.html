@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aoi — KIM Dialogues | The Lorak Codex</title>
+<meta name="description" content="Explore Aoi's KIM conversations from Warframe: 1999, archived by The Lorak Codex.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://lorakcodex.github.io/kim/aoi.html">
+<link rel="icon" type="image/png" href="../lorak-codex-favicon-48x48.png">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b0b0b;
+    color: #e0e0e0;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #111;
+    padding: 25px 15px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+}
+
+header h1 {
+    color: #d4af37;
+    letter-spacing: 3px;
+    margin: 0;
+    font-size: 28px;
+}
+
+nav {
+    background: #151515;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px;
+    border-bottom: 1px solid #292929;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #d4af37;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 25px 15px 40px;
+}
+
+h2, h3 {
+    color: #d4af37;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #d4af37;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.character-heading {
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #66551d;
+}
+
+.character-heading h2 {
+    margin: 0 0 5px;
+    font-size: 24px;
+}
+
+.character-heading p {
+    margin: 0;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.description {
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+#kim-status {
+    margin: 20px 0;
+    padding: 13px 15px;
+    color: #aaa;
+    background: #151515;
+    border-left: 3px solid #d4af37;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.conversation {
+    margin-bottom: 12px;
+    background: #151515;
+    border: 1px solid #383838;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.conversation > summary {
+    position: relative;
+    display: block;
+    padding: 14px 45px 14px 16px;
+    color: #d4af37;
+    background: #151515;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.5;
+    cursor: pointer;
+    list-style: none;
+}
+
+.conversation > summary::-webkit-details-marker {
+    display: none;
+}
+
+.conversation > summary::after {
+    content: "+";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #d4af37;
+    font-size: 22px;
+    font-weight: normal;
+}
+
+.conversation[open] > summary {
+    background: #1c1c1c;
+    border-bottom: 1px solid #383838;
+}
+
+.conversation[open] > summary::after {
+    content: "−";
+}
+
+.conversation-body {
+    padding: 15px 18px 20px;
+    background: #101010;
+}
+
+.message {
+    margin: 0;
+    padding: 16px 0;
+    color: #e0e0e0;
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid #303030;
+}
+
+.message:last-child {
+    border-bottom: none;
+}
+
+.speaker {
+    display: block;
+    margin-bottom: 5px;
+    color: #d4af37;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+}
+
+.choice {
+    margin: 16px 0;
+    padding: 13px 15px;
+    background: #19160d;
+    border-left: 3px solid #d4af37;
+    border-radius: 2px;
+    color: #e0e0e0;
+}
+
+.choice > summary {
+    color: #d4af37;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.7;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.choice-body {
+    margin: 13px 0 0 5px;
+    padding-left: 14px;
+    border-left: 1px solid #66551d;
+}
+
+.condition {
+    margin: 14px 0;
+    padding: 11px 14px;
+    background: #171717;
+    border-left: 2px solid #777;
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.condition summary {
+    cursor: pointer;
+    color: #ccc;
+}
+
+.condition .choice-body {
+    margin-top: 12px;
+}
+
+.system-note {
+    margin: 12px 0;
+    padding: 10px 13px;
+    background: #151515;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.65;
+    font-style: italic;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #66551d;
+    color: #777;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    nav {
+        gap: 12px 18px;
+    }
+
+    main {
+        padding: 25px 15px 40px;
+    }
+
+    .conversation > summary {
+        padding: 15px 43px 15px 14px;
+        font-size: 15px;
+    }
+
+    .conversation-body {
+        padding: 12px 14px 17px;
+    }
+
+    .message {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .choice {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>THE LORAK CODEX</h1>
+</header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../quests.html">Quests</a>
+    <a href="../transcripts.html">Transcripts</a>
+    <a href="../extra-lore.html">Extra Lore</a>
+    <a href="../factions.html">Factions</a>
+    <a href="../timeline.html">Timeline</a>
+    <a href="../operations.html">Operations</a>
+    <a href="../args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP7" target="_blank" rel="noopener noreferrer">Discord</a>
+</nav>
+
+<main>
+
+    <a class="back-link" href="../archives/kim.html">← Back to KIM Dialogues</a>
+
+    <section class="character-heading">
+        <h2>Aoi</h2>
+        <p>The Hex — KIM Conversations</p>
+    </section>
+
+    <p class="description">
+        Browse Aoi's KIM conversations, organised by relationship rank.
+        Open a conversation to read the dialogue and expand individual
+        player responses to follow their dialogue paths.
+    </p>
+
+    <div data-kim-file="Aoi" data-kim-name="Aoi">
+        <div id="kim-status">Loading Aoi's conversations...</div>
+        <div id="kim-conversations"></div>
+    </div>
+
+</main>
+
+<footer>
+    The Lorak Codex — A Book of Warframe Lore
+</footer>
+
+<script src="../kim.js"></script>
+
+</body>
+</html>
