@@ -7,23 +7,27 @@
 
 <title>Arthur — KIM Dialogues | The Lorak Codex</title>
 <meta name="description" content="Explore Arthur's KIM conversations from Warframe, archived by The Lorak Codex.">
-
-<link rel="icon" href="../lorak-codex-favicon-48x48.png">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://lorakcodex.github.io/kim/arthur.html">
+<link rel="icon" type="image/png" href="../lorak-codex-favicon-48x48.png">
 
 <style>
 :root {
     --gold: #d4af37;
     --background: #0b0b0b;
-    --header: #111;
     --panel: #151515;
-    --panel-light: #191919;
+    --panel-light: #1b1b1b;
     --text: #e5e5e5;
     --muted: #aaa;
-    --border: #333;
+    --border: #383838;
 }
 
 * {
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -31,12 +35,13 @@ body {
     background: var(--background);
     color: var(--text);
     font-family: Arial, sans-serif;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.75;
 }
 
 header {
-    background: var(--header);
-    padding: 24px 15px;
+    background: #111;
+    padding: 25px 15px;
     text-align: center;
     border-bottom: 1px solid #292929;
 }
@@ -52,35 +57,42 @@ nav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 20px;
-    padding: 13px 12px;
+    gap: 12px 20px;
+    padding: 14px 12px;
     background: #151515;
     border-bottom: 1px solid #292929;
 }
 
 nav a {
-    color: #ddd;
+    color: #ccc;
     text-decoration: none;
     font-size: 14px;
-    transition: color 0.2s;
 }
 
 nav a:hover {
     color: var(--gold);
 }
 
-.container {
+nav a:focus-visible,
+.back-link:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+main {
+    width: 100%;
     max-width: 900px;
     margin: 0 auto;
-    padding: 28px 20px 45px;
+    padding: 28px 22px 50px;
 }
 
 .back-link {
     display: inline-block;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
     color: var(--gold);
+    font-size: 15px;
     text-decoration: none;
-    font-size: 14px;
 }
 
 .back-link:hover {
@@ -89,110 +101,113 @@ nav a:hover {
 
 .character-heading {
     margin-bottom: 25px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--gold);
+    padding-bottom: 18px;
+    border-bottom: 1px solid #66551f;
 }
 
 .character-heading h2 {
-    margin: 0 0 8px;
+    margin: 0 0 5px;
     color: var(--gold);
-    font-size: 25px;
+    font-size: 28px;
     letter-spacing: 1px;
 }
 
 .character-heading p {
     margin: 0;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .description {
-    margin: 20px 0 25px;
-    padding: 15px 18px;
-    background: var(--panel);
-    border-left: 3px solid var(--gold);
+    margin: 0 0 28px;
     color: #ccc;
-    font-size: 14px;
+    font-size: 16px;
+    line-height: 1.75;
 }
 
 #kim-status {
     margin: 20px 0;
-    padding: 12px 15px;
-    background: var(--panel);
-    border: 1px solid var(--border);
+    padding: 13px 15px;
     color: var(--muted);
+    background: #111;
+    border-left: 3px solid var(--gold);
     font-size: 14px;
-    text-align: center;
 }
 
 .section-title {
-    margin: 34px 0 16px;
-    padding: 0 0 9px;
+    margin: 38px 0 17px;
+    padding-bottom: 9px;
     color: var(--gold);
-    font-size: 19px;
-    font-weight: bold;
-    border-bottom: 1px solid #65531f;
-    letter-spacing: 0.5px;
+    font-size: 21px;
+    line-height: 1.4;
+    border-bottom: 1px solid #66551f;
 }
 
 .conversation {
-    margin: 0 0 14px;
+    margin: 0 0 13px;
     background: var(--panel);
-    border: 1px solid #303030;
-    border-left: 3px solid #806b2b;
-    border-radius: 3px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
     overflow: hidden;
 }
 
-.conversation summary {
+.conversation > summary {
     position: relative;
-    padding: 15px 48px 15px 17px;
+    display: block;
+    min-height: 54px;
+    padding: 15px 52px 15px 17px;
     color: var(--gold);
+    background: var(--panel);
+    font-size: 16px;
     font-weight: bold;
-    font-size: 15px;
+    line-height: 1.5;
     cursor: pointer;
     list-style: none;
-    background: #151515;
 }
 
-.conversation summary::-webkit-details-marker {
+.conversation > summary::-webkit-details-marker {
     display: none;
 }
 
-.conversation summary::after {
+.conversation > summary::after {
     content: "+";
     position: absolute;
-    right: 18px;
     top: 50%;
+    right: 18px;
     transform: translateY(-50%);
     color: var(--gold);
-    font-size: 22px;
+    font-size: 24px;
     font-weight: normal;
 }
 
-.conversation[open] summary {
-    background: #1b1b1b;
-    border-bottom: 1px solid #393939;
+.conversation[open] > summary {
+    background: #1c1c1c;
+    border-bottom: 1px solid var(--border);
 }
 
-.conversation[open] summary::after {
+.conversation[open] > summary::after {
     content: "−";
 }
 
-.conversation summary:hover {
+.conversation > summary:hover {
     background: #202020;
 }
 
-.conversation-content {
-    padding: 10px 18px 16px;
+/* Important: this matches the class generated by kim.js. */
+.conversation-body {
+    padding: 17px 21px 22px;
+    background: #101010;
 }
 
+/* Individual dialogue messages */
 .message {
-    padding: 13px 0;
-    border-bottom: 1px solid #303030;
+    margin: 0;
+    padding: 17px 0;
     color: var(--text);
-    font-size: 14px;
+    font-size: 17px;
+    line-height: 1.85;
     overflow-wrap: anywhere;
+    border-bottom: 1px solid #303030;
 }
 
 .message:last-child {
@@ -201,108 +216,215 @@ nav a:hover {
 
 .speaker {
     display: block;
-    margin-bottom: 4px;
-    color: var(--gold);
-    font-weight: bold;
-    font-size: 13px;
-    letter-spacing: 0.3px;
-}
-
-.choice {
-    margin: 10px 0;
-    padding: 11px 13px;
-    background: #101010;
-    border: 1px solid #66551f;
-    border-radius: 3px;
+    margin-bottom: 6px;
     color: var(--gold);
     font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    line-height: 1.4;
 }
 
-.choice-body {
-    margin-top: 8px;
-    padding-left: 12px;
-    border-left: 2px solid #66551f;
+/* Player responses */
+.choice {
+    margin: 17px 0;
+    padding: 15px 17px;
+    background: #19160d;
+    border-left: 3px solid var(--gold);
+    border-radius: 2px;
     color: var(--text);
 }
 
-.condition {
-    margin: 9px 0;
-    padding: 7px 11px;
-    background: #121212;
-    border-left: 2px solid #777;
-    color: #aaa;
-    font-size: 12px;
+.choice > summary {
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.7;
+    cursor: pointer;
+    overflow-wrap: anywhere;
 }
 
+.choice .speaker {
+    margin-bottom: 5px;
+}
+
+.choice-body {
+    margin: 14px 0 0 5px;
+    padding: 0 0 0 15px;
+    border-left: 1px solid #66551f;
+}
+
+/* Conditions and alternate dialogue paths */
+.condition {
+    margin: 15px 0;
+    padding: 12px 15px;
+    background: #171717;
+    border-left: 2px solid #777;
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.condition summary {
+    cursor: pointer;
+    color: #ccc;
+}
+
+.condition .choice-body {
+    margin-top: 12px;
+}
+
+/* Non-spoken source information */
 .system-note {
-    margin: 9px 0;
-    padding: 8px 11px;
-    color: #999;
-    background: #111;
-    font-size: 12px;
+    margin: 12px 0;
+    padding: 10px 13px;
+    background: #151515;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.65;
     font-style: italic;
+    overflow-wrap: anywhere;
 }
 
 .empty {
-    padding: 15px;
+    padding: 18px;
     color: var(--muted);
-    text-align: center;
     background: var(--panel);
-    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
 }
 
 footer {
-    margin-top: 35px;
-    padding: 20px 12px;
-    background: var(--header);
+    margin-top: 30px;
+    padding: 22px 15px;
+    background: #111;
     border-top: 1px solid #292929;
     color: #888;
     text-align: center;
-    font-size: 12px;
+    font-size: 13px;
 }
 
+/* Mobile layout */
 @media (max-width: 600px) {
+    body {
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
     header {
         padding: 20px 10px;
     }
 
     header h1 {
         font-size: 22px;
+        letter-spacing: 2px;
     }
 
     nav {
-        gap: 10px 15px;
-        padding: 12px 8px;
+        gap: 11px 16px;
+        padding: 13px 10px;
     }
 
     nav a {
         font-size: 13px;
+        padding: 3px 0;
     }
 
-    .container {
-        padding: 22px 13px 35px;
+    main {
+        padding: 21px 14px 38px;
+    }
+
+    .back-link {
+        margin-bottom: 21px;
+        font-size: 14px;
+    }
+
+    .character-heading {
+        margin-bottom: 21px;
+        padding-bottom: 15px;
     }
 
     .character-heading h2 {
-        font-size: 22px;
+        font-size: 25px;
+    }
+
+    .character-heading p {
+        font-size: 14px;
+    }
+
+    .description {
+        margin-bottom: 23px;
+        font-size: 15px;
     }
 
     .section-title {
-        margin-top: 28px;
-        font-size: 17px;
+        margin: 31px 0 14px;
+        font-size: 19px;
     }
 
-    .conversation summary {
-        padding: 14px 42px 14px 13px;
-        font-size: 14px;
+    .conversation {
+        margin-bottom: 12px;
     }
 
-    .conversation-content {
-        padding: 8px 13px 13px;
+    .conversation > summary {
+        min-height: 56px;
+        padding: 16px 48px 16px 14px;
+        font-size: 15px;
+    }
+
+    .conversation-body {
+        padding: 12px 15px 17px;
     }
 
     .message {
+        padding: 16px 0;
+        font-size: 16px;
+        line-height: 1.85;
+    }
+
+    .speaker {
+        margin-bottom: 6px;
         font-size: 14px;
+    }
+
+    .choice {
+        margin: 15px 0;
+        padding: 13px 13px;
+    }
+
+    .choice > summary {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .choice-body {
+        margin-left: 2px;
+        padding-left: 12px;
+    }
+
+    .condition {
+        padding: 11px 12px;
+        font-size: 13px;
+    }
+
+    .system-note {
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    main {
+        padding-right: 11px;
+        padding-left: 11px;
+    }
+
+    .conversation-body {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .message {
+        font-size: 15.5px;
     }
 }
 </style>
@@ -311,7 +433,7 @@ footer {
 <body>
 
 <header>
-    <h1>The Lorak Codex</h1>
+    <h1>THE LORAK CODEX</h1>
 </header>
 
 <nav>
@@ -326,7 +448,7 @@ footer {
     <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
 </nav>
 
-<main class="container">
+<main>
 
     <a class="back-link" href="../archives/kim.html">← Back to KIM Dialogues</a>
 
@@ -335,10 +457,10 @@ footer {
         <p>The Hex — KIM Conversations</p>
     </section>
 
-    <div class="description">
+    <p class="description">
         Browse Arthur's KIM conversations, organised by relationship rank.
-        Expand a conversation to read its dialogue and available responses.
-    </div>
+        Open a conversation to read the dialogue and available responses.
+    </p>
 
     <div data-kim-file="Arthur" data-kim-name="Arthur">
         <div id="kim-status">Loading Arthur's conversations...</div>
@@ -348,7 +470,7 @@ footer {
 </main>
 
 <footer>
-    The Lorak Codex — Warframe Lore Archive
+    The Lorak Codex — A Book of Warframe Lore
 </footer>
 
 <script src="../kim.js"></script>
