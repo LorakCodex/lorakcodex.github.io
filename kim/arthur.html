@@ -11,61 +11,245 @@
 <link rel="icon" href="../lorak-codex-favicon-48x48.png">
 
 <style>
-body{margin:0;background:#0b0b0b;color:#ddd;font-family:Arial,sans-serif;line-height:1.7;}
+*{box-sizing:border-box;}
 
-header{background:#111;padding:25px;text-align:center;border-bottom:1px solid #333;}
-header h1{margin:0;color:#d4af37;letter-spacing:3px;}
+body{
+margin:0;
+background:#0b0b0b;
+color:#ddd;
+font-family:Arial,sans-serif;
+line-height:1.8;
+}
 
-nav{background:#151515;display:flex;justify-content:center;flex-wrap:wrap;gap:14px;padding:10px 12px;border-bottom:1px solid #292929;}
-nav a{color:#ccc;text-decoration:none;font-size:12px;}
+header{
+background:#111;
+padding:25px;
+text-align:center;
+border-bottom:1px solid #333;
+}
+
+header h1{
+margin:0;
+color:#d4af37;
+letter-spacing:3px;
+}
+
+nav{
+background:#151515;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:14px;
+padding:10px 12px;
+border-bottom:1px solid #292929;
+}
+
+nav a{
+color:#ccc;
+text-decoration:none;
+font-size:12px;
+}
+
 nav a:hover{color:#d4af37;}
 
-.container{max-width:900px;margin:30px auto;padding:0 15px;}
+.container{
+max-width:900px;
+margin:30px auto;
+padding:0 15px;
+}
 
-.back{display:block;color:#d4af37;text-decoration:none;font-weight:bold;margin-bottom:20px;}
+.back{
+display:block;
+color:#d4af37;
+text-decoration:none;
+font-weight:bold;
+margin-bottom:20px;
+}
+
 .back:hover{text-decoration:underline;}
 
-.page-title{color:#d4af37;font-size:26px;font-weight:bold;margin-bottom:10px;letter-spacing:1px;}
+.page-title{
+color:#d4af37;
+font-size:26px;
+font-weight:bold;
+margin-bottom:10px;
+letter-spacing:1px;
+}
 
-.description{background:#111;border-left:2px solid #d4af37;padding:15px;margin-bottom:25px;line-height:1.8;box-sizing:border-box;}
+.description{
+background:#111;
+border-left:2px solid #d4af37;
+padding:16px;
+margin-bottom:25px;
+line-height:1.8;
+}
 
-#kim-status{color:#aaa;padding:12px 0;line-height:1.7;}
+#kim-status{
+color:#aaa;
+padding:12px 0;
+line-height:1.8;
+font-size:14px;
+}
 
-.section-title{color:#d4af37;font-size:20px;font-weight:bold;margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid #333;}
+.section-title{
+color:#d4af37;
+font-size:20px;
+font-weight:bold;
+margin:32px 0 14px;
+padding-bottom:8px;
+border-bottom:1px solid #333;
+}
 
-.conversation{background:#111;border:1px solid #292929;border-left:2px solid #d4af37;border-radius:4px;margin:12px 0;overflow:hidden;}
+.conversation{
+background:#111;
+border:1px solid #292929;
+border-left:2px solid #d4af37;
+border-radius:4px;
+margin:14px 0;
+overflow:hidden;
+}
 
-.conversation summary{padding:14px 15px;color:#d4af37;font-weight:bold;cursor:pointer;list-style:none;}
+.conversation>summary{
+padding:15px 17px;
+color:#d4af37;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+list-style:none;
+}
 
-.conversation summary::-webkit-details-marker{display:none;}
-.conversation summary::after{content:"+";float:right;color:#d4af37;}
+.conversation>summary::-webkit-details-marker{display:none;}
+
+.conversation>summary::after{
+content:"+";
+float:right;
+color:#d4af37;
+}
+
 .conversation[open]>summary::after{content:"−";}
 
-.conversation-body{padding:5px 15px 15px;}
+.conversation-body{
+padding:8px 17px 18px;
+}
 
-.message{background:#151515;border-left:2px solid #d4af37;padding:12px 15px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;}
+.message{
+margin:20px 0;
+padding:0 0 17px;
+border-bottom:1px solid #292929;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+line-height:2;
+font-size:15px;
+}
 
-.speaker{display:block;color:#d4af37;font-weight:bold;margin-bottom:4px;}
+.speaker{
+display:block;
+color:#d4af37;
+font-weight:bold;
+font-size:14px;
+margin-bottom:5px;
+}
 
-.choice{border:1px solid #8b7022;margin:12px 0;border-radius:3px;overflow:hidden;}
+.choice{
+border:1px solid #66521d;
+border-radius:4px;
+margin:16px 0;
+overflow:hidden;
+background:#151515;
+}
 
-.choice summary{background:#151515;padding:12px;color:#e4c75b;cursor:pointer;list-style:none;}
+.choice>summary{
+padding:13px 15px;
+color:#e4c75b;
+font-size:15px;
+line-height:1.7;
+cursor:pointer;
+list-style:none;
+}
 
-.choice summary::-webkit-details-marker{display:none;}
+.choice>summary::-webkit-details-marker{display:none;}
 
-.choice-body{padding:10px 15px;}
+.choice>summary::after{
+content:"+";
+float:right;
+margin-left:8px;
+}
 
-.condition{background:#151515;border-left:2px solid #777;margin:12px 0;padding:10px 14px;}
+.choice[open]>summary::after{content:"−";}
 
-.condition summary{color:#ccc;cursor:pointer;font-weight:bold;}
+.choice-body{
+padding:8px 15px 12px;
+border-top:1px solid #292929;
+}
 
-.system-note{color:#999;font-size:13px;font-style:italic;margin:10px 0;padding:8px 12px;border-left:2px solid #555;background:#111;}
+.choice-body .message{
+margin:15px 0;
+}
 
-.shared-link{color:#d4af37;text-decoration:underline;}
+.condition{
+background:#151515;
+border-left:2px solid #777;
+margin:16px 0;
+padding:12px 15px;
+border-radius:2px;
+}
 
-.empty{background:#111;border-left:2px solid #a33;padding:15px;margin:15px 0;color:#ccc;overflow-wrap:anywhere;}
+.condition>summary{
+color:#ccc;
+cursor:pointer;
+font-weight:bold;
+font-size:14px;
+line-height:1.7;
+}
 
-footer{text-align:center;padding:30px;color:#777;border-top:1px solid #333;margin-top:40px;}
+.condition .choice-body{
+padding:10px 0 0;
+border:0;
+}
+
+.system-note{
+color:#aaa;
+font-size:13px;
+font-style:italic;
+line-height:1.7;
+margin:12px 0;
+padding:9px 12px;
+border-left:2px solid #555;
+background:#151515;
+overflow-wrap:anywhere;
+}
+
+.shared-link{
+color:#d4af37;
+text-decoration:underline;
+}
+
+.empty{
+background:#111;
+border-left:2px solid #a33;
+padding:15px;
+margin:15px 0;
+color:#ccc;
+overflow-wrap:anywhere;
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:#777;
+border-top:1px solid #333;
+margin-top:40px;
+font-size:13px;
+}
+
+@media(max-width:600px){
+.container{margin:22px auto;padding:0 12px;}
+.conversation-body{padding:6px 12px 14px;}
+.conversation>summary{padding:13px;}
+.message{font-size:15px;line-height:1.9;margin:17px 0;}
+.choice-body{padding:8px 10px;}
+nav{gap:12px;padding:10px;}
+}
 </style>
 </head>
 
