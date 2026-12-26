@@ -4,267 +4,306 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arthur KIM Dialogues | The Lorak Codex</title>
-<meta name="description" content="Browse Arthur's KIM conversations and dialogue from Warframe: 1999.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://lorakcodex.github.io/kim/arthur.html">
+
+<title>Arthur — KIM Dialogues | The Lorak Codex</title>
+<meta name="description" content="Explore Arthur's KIM conversations from Warframe, archived by The Lorak Codex.">
+
 <link rel="icon" href="../lorak-codex-favicon-48x48.png">
 
 <style>
-*{box-sizing:border-box;}
-
-body{
-margin:0;
-background:#0b0b0b;
-color:#ddd;
-font-family:Arial,sans-serif;
-line-height:1.8;
+:root {
+    --gold: #d4af37;
+    --background: #0b0b0b;
+    --header: #111;
+    --panel: #151515;
+    --panel-light: #191919;
+    --text: #e5e5e5;
+    --muted: #aaa;
+    --border: #333;
 }
 
-header{
-background:#111;
-padding:25px;
-text-align:center;
-border-bottom:1px solid #333;
+* {
+    box-sizing: border-box;
 }
 
-header h1{
-margin:0;
-color:#d4af37;
-letter-spacing:3px;
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
 }
 
-nav{
-background:#151515;
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:14px;
-padding:10px 12px;
-border-bottom:1px solid #292929;
+header {
+    background: var(--header);
+    padding: 24px 15px;
+    text-align: center;
+    border-bottom: 1px solid #292929;
 }
 
-nav a{
-color:#ccc;
-text-decoration:none;
-font-size:12px;
+header h1 {
+    margin: 0;
+    color: var(--gold);
+    font-size: 27px;
+    letter-spacing: 3px;
 }
 
-nav a:hover{color:#d4af37;}
-
-.container{
-max-width:900px;
-margin:30px auto;
-padding:0 15px;
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 13px 12px;
+    background: #151515;
+    border-bottom: 1px solid #292929;
 }
 
-.back{
-display:block;
-color:#d4af37;
-text-decoration:none;
-font-weight:bold;
-margin-bottom:20px;
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
 }
 
-.back:hover{text-decoration:underline;}
-
-.page-title{
-color:#d4af37;
-font-size:26px;
-font-weight:bold;
-margin-bottom:10px;
-letter-spacing:1px;
+nav a:hover {
+    color: var(--gold);
 }
 
-.description{
-background:#111;
-border-left:2px solid #d4af37;
-padding:16px;
-margin-bottom:25px;
-line-height:1.8;
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 20px 45px;
 }
 
-#kim-status{
-color:#aaa;
-padding:12px 0;
-line-height:1.8;
-font-size:14px;
+.back-link {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 14px;
 }
 
-.section-title{
-color:#d4af37;
-font-size:20px;
-font-weight:bold;
-margin:32px 0 14px;
-padding-bottom:8px;
-border-bottom:1px solid #333;
+.back-link:hover {
+    text-decoration: underline;
 }
 
-.conversation{
-background:#111;
-border:1px solid #292929;
-border-left:2px solid #d4af37;
-border-radius:4px;
-margin:14px 0;
-overflow:hidden;
+.character-heading {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--gold);
 }
 
-.conversation>summary{
-padding:15px 17px;
-color:#d4af37;
-font-weight:bold;
-font-size:16px;
-cursor:pointer;
-list-style:none;
+.character-heading h2 {
+    margin: 0 0 8px;
+    color: var(--gold);
+    font-size: 25px;
+    letter-spacing: 1px;
 }
 
-.conversation>summary::-webkit-details-marker{display:none;}
-
-.conversation>summary::after{
-content:"+";
-float:right;
-color:#d4af37;
+.character-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
 }
 
-.conversation[open]>summary::after{content:"−";}
-
-.conversation-body{
-padding:8px 17px 18px;
+.description {
+    margin: 20px 0 25px;
+    padding: 15px 18px;
+    background: var(--panel);
+    border-left: 3px solid var(--gold);
+    color: #ccc;
+    font-size: 14px;
 }
 
-.message{
-margin:20px 0;
-padding:0 0 17px;
-border-bottom:1px solid #292929;
-white-space:pre-wrap;
-overflow-wrap:anywhere;
-line-height:2;
-font-size:15px;
+#kim-status {
+    margin: 20px 0;
+    padding: 12px 15px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
 }
 
-.speaker{
-display:block;
-color:#d4af37;
-font-weight:bold;
-font-size:14px;
-margin-bottom:5px;
+.section-title {
+    margin: 34px 0 16px;
+    padding: 0 0 9px;
+    color: var(--gold);
+    font-size: 19px;
+    font-weight: bold;
+    border-bottom: 1px solid #65531f;
+    letter-spacing: 0.5px;
 }
 
-.choice{
-border:1px solid #66521d;
-border-radius:4px;
-margin:16px 0;
-overflow:hidden;
-background:#151515;
+.conversation {
+    margin: 0 0 14px;
+    background: var(--panel);
+    border: 1px solid #303030;
+    border-left: 3px solid #806b2b;
+    border-radius: 3px;
+    overflow: hidden;
 }
 
-.choice>summary{
-padding:13px 15px;
-color:#e4c75b;
-font-size:15px;
-line-height:1.7;
-cursor:pointer;
-list-style:none;
+.conversation summary {
+    position: relative;
+    padding: 15px 48px 15px 17px;
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    list-style: none;
+    background: #151515;
 }
 
-.choice>summary::-webkit-details-marker{display:none;}
-
-.choice>summary::after{
-content:"+";
-float:right;
-margin-left:8px;
+.conversation summary::-webkit-details-marker {
+    display: none;
 }
 
-.choice[open]>summary::after{content:"−";}
-
-.choice-body{
-padding:8px 15px 12px;
-border-top:1px solid #292929;
+.conversation summary::after {
+    content: "+";
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: normal;
 }
 
-.choice-body .message{
-margin:15px 0;
+.conversation[open] summary {
+    background: #1b1b1b;
+    border-bottom: 1px solid #393939;
 }
 
-.condition{
-background:#151515;
-border-left:2px solid #777;
-margin:16px 0;
-padding:12px 15px;
-border-radius:2px;
+.conversation[open] summary::after {
+    content: "−";
 }
 
-.condition>summary{
-color:#ccc;
-cursor:pointer;
-font-weight:bold;
-font-size:14px;
-line-height:1.7;
+.conversation summary:hover {
+    background: #202020;
 }
 
-.condition .choice-body{
-padding:10px 0 0;
-border:0;
+.conversation-content {
+    padding: 10px 18px 16px;
 }
 
-.system-note{
-color:#aaa;
-font-size:13px;
-font-style:italic;
-line-height:1.7;
-margin:12px 0;
-padding:9px 12px;
-border-left:2px solid #555;
-background:#151515;
-overflow-wrap:anywhere;
+.message {
+    padding: 13px 0;
+    border-bottom: 1px solid #303030;
+    color: var(--text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
-.empty{
-background:#111;
-border-left:2px solid #a33;
-padding:15px;
-margin:15px 0;
-color:#ccc;
-overflow-wrap:anywhere;
+.message:last-child {
+    border-bottom: none;
 }
 
-footer{
-text-align:center;
-padding:30px;
-color:#777;
-border-top:1px solid #333;
-margin-top:40px;
-font-size:13px;
+.speaker {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 0.3px;
 }
 
-@media(max-width:600px){
-.container{
-margin:22px auto;
-padding:0 12px;
+.choice {
+    margin: 10px 0;
+    padding: 11px 13px;
+    background: #101010;
+    border: 1px solid #66551f;
+    border-radius: 3px;
+    color: var(--gold);
+    font-size: 14px;
 }
 
-.conversation-body{
-padding:6px 12px 14px;
+.choice-body {
+    margin-top: 8px;
+    padding-left: 12px;
+    border-left: 2px solid #66551f;
+    color: var(--text);
 }
 
-.conversation>summary{
-padding:13px;
+.condition {
+    margin: 9px 0;
+    padding: 7px 11px;
+    background: #121212;
+    border-left: 2px solid #777;
+    color: #aaa;
+    font-size: 12px;
 }
 
-.message{
-font-size:15px;
-line-height:1.9;
-margin:17px 0;
+.system-note {
+    margin: 9px 0;
+    padding: 8px 11px;
+    color: #999;
+    background: #111;
+    font-size: 12px;
+    font-style: italic;
 }
 
-.choice-body{
-padding:8px 10px;
+.empty {
+    padding: 15px;
+    color: var(--muted);
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
 }
 
-nav{
-gap:12px;
-padding:10px;
+footer {
+    margin-top: 35px;
+    padding: 20px 12px;
+    background: var(--header);
+    border-top: 1px solid #292929;
+    color: #888;
+    text-align: center;
+    font-size: 12px;
 }
+
+@media (max-width: 600px) {
+    header {
+        padding: 20px 10px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    nav {
+        gap: 10px 15px;
+        padding: 12px 8px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .container {
+        padding: 22px 13px 35px;
+    }
+
+    .character-heading h2 {
+        font-size: 22px;
+    }
+
+    .section-title {
+        margin-top: 28px;
+        font-size: 17px;
+    }
+
+    .conversation summary {
+        padding: 14px 42px 14px 13px;
+        font-size: 14px;
+    }
+
+    .conversation-content {
+        padding: 8px 13px 13px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
 }
 </style>
 </head>
@@ -272,40 +311,44 @@ padding:10px;
 <body>
 
 <header>
-<h1>The Lorak Codex</h1>
+    <h1>The Lorak Codex</h1>
 </header>
 
 <nav>
-<a href="../index.html">Home</a>
-<a href="../quests.html">Quests</a>
-<a href="../transcripts.html">Transcripts</a>
-<a href="../extra-lore.html">Extra Lore</a>
-<a href="../factions.html">Factions</a>
-<a href="../timeline.html">Timeline</a>
-<a href="../operations.html">Operations</a>
-<a href="../args.html">ARGs</a>
-<a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="../index.html">Home</a>
+    <a href="../quests.html">Quests</a>
+    <a href="../transcripts.html">Transcripts</a>
+    <a href="../extra-lore.html">Extra Lore</a>
+    <a href="../factions.html">Factions</a>
+    <a href="../timeline.html">Timeline</a>
+    <a href="../operations.html">Operations</a>
+    <a href="../args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
 </nav>
 
-<div class="container">
+<main class="container">
 
-<a href="../archives/kim.html" class="back">← Back to KIM Dialogues</a>
+    <a class="back-link" href="../archives/kim.html">← Back to KIM Dialogues</a>
 
-<h2 class="page-title">Arthur</h2>
+    <section class="character-heading">
+        <h2>Arthur</h2>
+        <p>The Hex — KIM Conversations</p>
+    </section>
 
-<div class="description">
-Explore Arthur's KIM conversations from Warframe: 1999, including his messages and relationship dialogue.
-</div>
+    <div class="description">
+        Browse Arthur's KIM conversations, organised by relationship rank.
+        Expand a conversation to read its dialogue and available responses.
+    </div>
 
-<div data-kim-file="Arthur" data-kim-name="Arthur">
-<div id="kim-status">Loading Arthur's conversations...</div>
-<div id="kim-conversations"></div>
-</div>
+    <div data-kim-file="Arthur" data-kim-name="Arthur">
+        <div id="kim-status">Loading Arthur's conversations...</div>
+        <div id="kim-conversations"></div>
+    </div>
 
-</div>
+</main>
 
 <footer>
-The Lorak Codex — Warframe Lore Archive
+    The Lorak Codex — Warframe Lore Archive
 </footer>
 
 <script src="../kim.js"></script>
