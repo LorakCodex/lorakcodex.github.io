@@ -118,6 +118,14 @@
       : "Special / other conversation";
   }
 
+  // Extract the actual conversation number from its source identifier.
+  function conversationNumber(start) {
+    const content = String(start.Content || "");
+    const match = content.match(/Convo(\d+)/i);
+
+    return match ? Number(match[1]) : Infinity;
+  }
+
   // Background-only audit. Results are sent to the browser console.
   function auditDialogue(nodes, starts, byId, dict) {
     const reachable = new Set();
@@ -443,7 +451,6 @@
         throw new Error("No conversation starting points were found.");
       }
 
-      // Run the audit silently in the page.
       const audit = auditDialogue(nodes, starts, byId, dict);
       reportAudit(audit, characterName);
 
@@ -459,13 +466,27 @@
         grouped.get(label).push(start);
       }
 
-      // Chemistry ranks in numerical order; special conversations last.
+      // Sort chemistry ranks numerically.
       const sortedGroups = [...grouped.entries()].sort(([a], [b]) => {
         const rankA = Number(a.match(/\d+/)?.[0] || Infinity);
         const rankB = Number(b.match(/\d+/)?.[0] || Infinity);
 
         return rankA - rankB;
       });
+
+      // Sort conversations inside each rank by their actual Convo number.
+      for (const [, conversations] of sortedGroups) {
+        conversations.sort((a, b) => {
+          const numberDifference =
+            conversationNumber(a) - conversationNumber(b);
+
+          if (numberDifference !== 0) {
+            return numberDifference;
+          }
+
+          return Number(a.Id) - Number(b.Id);
+        });
+      }
 
       list.innerHTML = sortedGroups.map(([group, conversations]) => `
         <h2 class="section-title">${esc(group)}</h2>
