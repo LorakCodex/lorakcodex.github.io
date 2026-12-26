@@ -118,7 +118,6 @@
       : "Special / other conversation";
   }
 
-  // Extract the actual conversation number from its source identifier.
   function conversationNumber(start) {
     const content = String(start.Content || "");
     const match = content.match(/Convo(\d+)/i);
@@ -126,7 +125,6 @@
     return match ? Number(match[1]) : Infinity;
   }
 
-  // Background-only audit. Results are sent to the browser console.
   function auditDialogue(nodes, starts, byId, dict) {
     const reachable = new Set();
     const missingReferences = [];
@@ -289,8 +287,8 @@
         } else if (branches.length > 1) {
           html += `
             <div class="condition">
-              <details open>
-                <summary>Dialogue paths (${branches.length})</summary>
+              <details>
+                <summary>Alternative dialogue paths (${branches.length})</summary>
                 <div class="choice-body">
                   ${branches.map(b => `
                     <div class="system-note">${esc(b.label || "Alternative path")}</div>
@@ -306,7 +304,7 @@
         const choice = decode(node, dict);
 
         html = `
-          <details class="choice" id="${anchor}" open>
+          <details class="choice" id="${anchor}">
             <summary>
               <span class="speaker">You</span>
               ${esc(choice || "[Player response]")}
@@ -466,7 +464,6 @@
         grouped.get(label).push(start);
       }
 
-      // Sort chemistry ranks numerically.
       const sortedGroups = [...grouped.entries()].sort(([a], [b]) => {
         const rankA = Number(a.match(/\d+/)?.[0] || Infinity);
         const rankB = Number(b.match(/\d+/)?.[0] || Infinity);
@@ -474,7 +471,6 @@
         return rankA - rankB;
       });
 
-      // Sort conversations inside each rank by their actual Convo number.
       for (const [, conversations] of sortedGroups) {
         conversations.sort((a, b) => {
           const numberDifference =
