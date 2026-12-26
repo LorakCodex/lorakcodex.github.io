@@ -182,15 +182,21 @@
         grouped.get(label).push(start);
       }
 
-      list.innerHTML = [...grouped.entries()].map(([group, conversations]) => `
-        <h2 class="section-title">${esc(group)}</h2>
-        ${conversations.map((start, index) => `
-          <details class="conversation">
-            <summary>${esc(start.Content || `Conversation ${index + 1}`)}</summary>
-            <div class="conversation-body">${renderGraph(start, byId, dict, characterName)}</div>
-          </details>
-        `).join("")}
-      `).join("");
+      list.innerHTML = [...grouped.entries()]
+        .sort(([a], [b]) => {
+          const rankA = Number(a.match(/\d+/)?.[0] || Infinity);
+          const rankB = Number(b.match(/\d+/)?.[0] || Infinity);
+          return rankA - rankB;
+        })
+        .map(([group, conversations]) => `
+          <h2 class="section-title">${esc(group)}</h2>
+          ${conversations.map((start, index) => `
+            <details class="conversation">
+              <summary>${esc(start.Content || `Conversation ${index + 1}`)}</summary>
+              <div class="conversation-body">${renderGraph(start, byId, dict, characterName)}</div>
+            </details>
+          `).join("")}
+        `).join("");
 
       const birthday = metadata?.Events?.filter(event => event.Tag === "Birthday").length || 0;
       status.textContent = `${starts.length} conversation starting points loaded · ${nodes.length.toLocaleString()} dialogue graph nodes${birthday ? ` · ${birthday} birthday event record(s)` : ""}.`;
