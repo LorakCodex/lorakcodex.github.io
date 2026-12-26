@@ -30,7 +30,7 @@
     }
 
     if (node?.LocTag || node?.Content) {
-      return "[English localisation unavailable for this source entry]";
+      return "[English localisation unavailable]";
     }
 
     return "";
@@ -45,11 +45,11 @@
 
     const key = node.LocTag || node.Content;
 
-    if (!key || !String(key).startsWith("/Lotus/Language/")) {
-      return false;
-    }
-
-    return !Object.prototype.hasOwnProperty.call(dict, key);
+    return Boolean(
+      key &&
+      String(key).startsWith("/Lotus/Language/") &&
+      !Object.prototype.hasOwnProperty.call(dict, key)
+    );
   }
 
   function getBranches(node) {
@@ -118,13 +118,12 @@
       : "Special / other conversation";
   }
 
-  // Checks every node reachable from every conversation start.
+  // Background-only audit. Results are sent to the browser console.
   function auditDialogue(nodes, starts, byId, dict) {
     const reachable = new Set();
     const missingReferences = [];
     const missingTranslations = [];
     const unknownTypes = [];
-    const incoming = new Map();
 
     const handledTypes = new Set([
       "StartDialogueNode",
@@ -142,10 +141,7 @@
       const type = shortType(node);
 
       if (!handledTypes.has(type) && !type.startsWith("Check")) {
-        unknownTypes.push({
-          id: node.Id,
-          type
-        });
+        unknownTypes.push({ id: node.Id, type });
       }
 
       if (hasMissingTranslation(node, dict)) {
@@ -161,11 +157,6 @@
             from: node.Id,
             to: branch.id
           });
-        } else {
-          incoming.set(
-            branch.id,
-            (incoming.get(branch.id) || 0) + 1
-          );
         }
       }
     }
@@ -197,9 +188,47 @@
       unlinked,
       missingReferences,
       missingTranslations,
-      unknownTypes,
-      incoming
+      unknownTypes
     };
+  }
+
+  function reportAudit(audit, characterName) {
+    const summary = {
+      "Source nodes": audit.total,
+      "Reachable nodes": audit.reachable,
+      "Unlinked nodes": audit.unlinked.length,
+      "Missing English translations": audit.missingTranslations.length,
+      "Broken references": audit.missingReferences.length,
+      "Unrecognised node types": audit.unknownTypes.length
+    };
+
+    console.groupCollapsed(
+      `[KIM audit] ${characterName}: ${audit.unlinked.length + audit.missingTranslations.length + audit.missingReferences.length + audit.unknownTypes.length} issue(s)`
+    );
+
+    console.table(summary);
+
+    if (audit.unlinked.length) {
+      console.warn("Unlinked source nodes:", audit.unlinked);
+    }
+
+    if (audit.missingTranslations.length) {
+      console.warn("Missing English translations:", audit.missingTranslations);
+    }
+
+    if (audit.missingReferences.length) {
+      console.error("Broken node references:", audit.missingReferences);
+    }
+
+    if (audit.unknownTypes.length) {
+      console.warn("Unrecognised node types:", audit.unknownTypes);
+    }
+
+    console.info(
+      "This audit checks the loaded source data. It cannot prove that the upstream source contains every dialogue line present in the game."
+    );
+
+    console.groupEnd();
   }
 
   function renderGraph(start, byId, dict, characterName) {
@@ -210,18 +239,18 @@
       const node = byId.get(id);
 
       if (!node) {
-        return `<div class="system-note">Missing node reference: ${esc(id)}</div>`;
+        return `<div class="system-note">A source connection could not be displayed.</div>`;
       }
 
       const type = shortType(node);
       const anchor = `node-${id}`;
 
       if (path.has(id)) {
-        return `<div class="system-note">Circular reference <a class="shared-link" href="#${anchor}">#${esc(id)}</a></div>`;
+        return `<div class="system-note">Circular dialogue reference.</div>`;
       }
 
       if (rendered.has(id)) {
-        return `<div class="system-note">Shared continuation: <a class="shared-link" href="#${anchor}">continue at message #${esc(id)}</a></div>`;
+        return `<div class="system-note">This dialogue continues elsewhere in this conversation.</div>`;
       }
 
       rendered.add(id);
@@ -253,9 +282,12 @@
           html += `
             <div class="condition">
               <details open>
-                <summary>Available responses / paths (${branches.length})</summary>
+                <summary>Dialogue paths (${branches.length})</summary>
                 <div class="choice-body">
-                  ${branches.map(b => renderNode(b.id)).join("")}
+                  ${branches.map(b => `
+                    <div class="system-note">${esc(b.label || "Alternative path")}</div>
+                    ${renderNode(b.id)}
+                  `).join("")}
                 </div>
               </details>
             </div>
@@ -291,7 +323,7 @@
         const label = node.Content || type.replace("DialogueNode", "");
 
         html = `
-          <details class="condition" id="${anchor}" open>
+          <details class="condition" id="${anchor}">
             <summary>Conditional dialogue: ${esc(label)}</summary>
             <div class="choice-body">
               ${branches.map(b => `
@@ -331,153 +363,6 @@
     return renderNode(start.Id);
   }
 
-  // Shows every source node that cannot be reached from a conversation start.
-  function renderUnlinkedNode(node, dict, characterName) {
-    const type = shortType(node);
-    const branches = getBranches(node);
-    const isDialogue =
-      type === "DialogueNode" ||
-      type === "PlayerChoiceDialogueNode";
-
-    const content = isDialogue
-      ? decode(node, dict)
-      : node.Content || "";
-
-    const speaker = type === "PlayerChoiceDialogueNode"
-      ? "You"
-      : inferSpeaker(node, characterName);
-
-    return `
-      <details class="conversation unlinked-entry">
-        <summary>
-          Source node #${esc(node.Id)} — ${esc(type)}
-        </summary>
-        <div class="conversation-body">
-          ${isDialogue ? `
-            <div class="message">
-              <span class="speaker">${esc(speaker)}</span>
-              ${esc(content)}
-            </div>
-          ` : `
-            <div class="system-note">
-              ${esc(content || "No dialogue text attached to this node.")}
-            </div>
-          `}
-
-          ${hasMissingTranslation(node, dict) ? `
-            <div class="audit-warning">
-              Missing English translation: ${esc(node.LocTag || node.Content)}
-            </div>
-          ` : ""}
-
-          <div class="system-note">
-            Outgoing connections:
-            ${branches.length
-              ? branches.map(b => `#${esc(b.id)}`).join(", ")
-              : "None"}
-          </div>
-        </div>
-      </details>
-    `;
-  }
-
-  function renderAudit(audit) {
-    const hasWarnings =
-      audit.unlinked.length ||
-      audit.missingReferences.length ||
-      audit.missingTranslations.length ||
-      audit.unknownTypes.length;
-
-    return `
-      <section class="kim-audit">
-        <h2 class="section-title">Dialogue Completeness Audit</h2>
-
-        <p class="audit-intro">
-          Automatic checks against the source dialogue data.
-          These results describe the data currently loaded from the source.
-        </p>
-
-        <div class="audit-grid">
-          <div class="audit-stat">
-            <strong>${audit.total.toLocaleString()}</strong>
-            <span>Source nodes</span>
-          </div>
-
-          <div class="audit-stat">
-            <strong>${audit.reachable.toLocaleString()}</strong>
-            <span>Reachable nodes</span>
-          </div>
-
-          <div class="audit-stat">
-            <strong>${audit.unlinked.length.toLocaleString()}</strong>
-            <span>Unlinked nodes</span>
-          </div>
-
-          <div class="audit-stat">
-            <strong>${audit.missingTranslations.length.toLocaleString()}</strong>
-            <span>Missing translations</span>
-          </div>
-
-          <div class="audit-stat">
-            <strong>${audit.missingReferences.length.toLocaleString()}</strong>
-            <span>Broken references</span>
-          </div>
-
-          <div class="audit-stat">
-            <strong>${audit.unknownTypes.length.toLocaleString()}</strong>
-            <span>Unrecognised node types</span>
-          </div>
-        </div>
-
-        <p class="${hasWarnings ? "audit-warning" : "audit-success"}">
-          ${hasWarnings
-            ? "The audit found entries that need attention. See the details below."
-            : "No issues were detected by these checks."}
-        </p>
-
-        ${audit.missingTranslations.length ? `
-          <details class="audit-details">
-            <summary>Missing English translations (${audit.missingTranslations.length})</summary>
-            ${audit.missingTranslations.map(item => `
-              <div class="audit-item">
-                Node #${esc(item.id)}<br>
-                <code>${esc(item.tag)}</code>
-              </div>
-            `).join("")}
-          </details>
-        ` : ""}
-
-        ${audit.missingReferences.length ? `
-          <details class="audit-details">
-            <summary>Broken node references (${audit.missingReferences.length})</summary>
-            ${audit.missingReferences.map(item => `
-              <div class="audit-item">
-                Node #${esc(item.from)} points to missing node #${esc(item.to)}
-              </div>
-            `).join("")}
-          </details>
-        ` : ""}
-
-        ${audit.unknownTypes.length ? `
-          <details class="audit-details">
-            <summary>Unrecognised node types (${audit.unknownTypes.length})</summary>
-            ${audit.unknownTypes.map(item => `
-              <div class="audit-item">
-                Node #${esc(item.id)} — ${esc(item.type)}
-              </div>
-            `).join("")}
-          </details>
-        ` : ""}
-
-        <p class="audit-disclaimer">
-          This audit checks graph connectivity, localisation keys and node types.
-          It cannot prove that the upstream source contains every dialogue line
-          present in the game.
-        </p>
-      </section>
-    `;
-  }
-
   async function loadCharacterPage() {
     const host = document.querySelector("[data-kim-file]");
     if (!host) return;
@@ -490,7 +375,7 @@
     if (!status || !list) return;
 
     try {
-      status.textContent = "Loading English KIM dialogue data from the source archive…";
+      status.textContent = "Loading conversations…";
 
       const dataUrl = `${DATA_ROOT}/data/${file}Dialogue_rom.dialogue.json`;
 
@@ -505,24 +390,20 @@
           });
         } catch (cause) {
           const error = new Error(
-            `Could not connect to the KIM source while requesting ${label}. This may be a network or cross-origin access problem. Source: ${url}`
+            `Could not connect to the KIM source while requesting ${label}.`
           );
-
           error.cause = cause;
           throw error;
         }
 
         if (!response.ok) {
-          throw new Error(`${label} request failed (HTTP ${response.status}). Source: ${url}`);
+          throw new Error(`${label} request failed (HTTP ${response.status}).`);
         }
 
         try {
           return await response.json();
         } catch (cause) {
-          const error = new Error(
-            `${label} was reached, but its response was not valid JSON. Source: ${url}`
-          );
-
+          const error = new Error(`${label} returned invalid JSON.`);
           error.cause = cause;
           throw error;
         }
@@ -534,11 +415,11 @@
       ]);
 
       if (!Array.isArray(nodes)) {
-        throw new Error(`Character dialogue data has an unexpected format. Source: ${dataUrl}`);
+        throw new Error("Character dialogue data has an unexpected format.");
       }
 
       if (!dict || typeof dict !== "object" || Array.isArray(dict)) {
-        throw new Error(`English localisation dictionary has an unexpected format. Source: ${DICT_URL}`);
+        throw new Error("English localisation dictionary has an unexpected format.");
       }
 
       let metadata = null;
@@ -559,13 +440,13 @@
       );
 
       if (!starts.length) {
-        throw new Error("No conversation starting points were found in this data file.");
+        throw new Error("No conversation starting points were found.");
       }
 
-      // Run the completeness audit before displaying the conversations.
+      // Run the audit silently in the page.
       const audit = auditDialogue(nodes, starts, byId, dict);
+      reportAudit(audit, characterName);
 
-      // Group conversations by chemistry rank.
       const grouped = new Map();
 
       for (const start of starts) {
@@ -578,7 +459,7 @@
         grouped.get(label).push(start);
       }
 
-      // Sort ranks numerically, with special conversations last.
+      // Chemistry ranks in numerical order; special conversations last.
       const sortedGroups = [...grouped.entries()].sort(([a], [b]) => {
         const rankA = Number(a.match(/\d+/)?.[0] || Infinity);
         const rankB = Number(b.match(/\d+/)?.[0] || Infinity);
@@ -586,7 +467,7 @@
         return rankA - rankB;
       });
 
-      const conversationHTML = sortedGroups.map(([group, conversations]) => `
+      list.innerHTML = sortedGroups.map(([group, conversations]) => `
         <h2 class="section-title">${esc(group)}</h2>
 
         ${conversations.map((start, index) => `
@@ -602,44 +483,23 @@
         `).join("")}
       `).join("");
 
-      const unlinkedHTML = audit.unlinked.length ? `
-        <section class="unlinked-section">
-          <h2 class="section-title">Unlinked Source Dialogue</h2>
-
-          <p class="audit-intro">
-            These source entries are not reachable from the normal conversation
-            starting points. They are shown separately so they are not silently
-            excluded from the archive.
-          </p>
-
-          ${audit.unlinked.map(node =>
-            renderUnlinkedNode(node, dict, characterName)
-          ).join("")}
-        </section>
-      ` : "";
-
       const birthday =
         metadata?.Events?.filter(event => event.Tag === "Birthday").length || 0;
 
       status.textContent =
-        `${starts.length} conversation starting points loaded · ` +
-        `${nodes.length.toLocaleString()} dialogue graph nodes` +
+        `${starts.length} conversations available` +
         `${birthday ? ` · ${birthday} birthday event record(s)` : ""}.`;
-
-      list.innerHTML =
-        renderAudit(audit) +
-        conversationHTML +
-        unlinkedHTML;
 
     } catch (error) {
       status.textContent = `KIM could not load: ${error.message}`;
 
       list.innerHTML = `
         <div class="empty">
-          The dialogue has not been displayed. The message above identifies
-          which source request failed. No dialogue has been removed or replaced.
+          The dialogue could not be loaded. Please try again later.
         </div>
       `;
+
+      console.error("[KIM] Loading error:", error);
     }
   }
 
