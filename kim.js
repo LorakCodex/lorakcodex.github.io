@@ -26,14 +26,6 @@
 
   const shortType = node => (node?.type || "").split("/").pop();
 
-  const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[ch]));
-
   function decode(node, dictionary) {
     const keys = [node?.LocTag, node?.Content];
 
@@ -57,9 +49,7 @@
   }
 
   function inferSpeaker(node, fallback) {
-    if (node?.Speaker) {
-      return node.Speaker;
-    }
+    if (node?.Speaker) return node.Speaker;
 
     const match = String(node?.LocTag || "").match(/(?:Txt|Message)([A-Za-z]+)_/);
 
@@ -180,6 +170,7 @@
       const button = createElement("button", "choice", `• ${label}`);
 
       button.type = "button";
+
       button.addEventListener("click", () => {
         if (busy || finished) return;
 
@@ -189,7 +180,10 @@
         try {
           callback();
         } catch (error) {
-          addSystemNote(history, `This conversation path could not continue: ${error.message}`);
+          addSystemNote(
+            history,
+            `This conversation path could not continue: ${error.message}`
+          );
           finished = true;
         } finally {
           busy = false;
@@ -204,7 +198,8 @@
 
       for (const branch of branches) {
         showChoice(branch.label, () => {
-          addMessage(history, "You", branch.label);
+          // Do not add the selected text here.
+          // The selected PlayerChoiceDialogueNode displays it once.
           follow(branch.ids);
         });
       }
@@ -215,38 +210,16 @@
       }
     }
 
-    function showNodeChoices(node) {
-      const outgoing = getOutgoing(node);
-
-      if (outgoing.length === 1) {
-        follow(outgoing);
-        return;
-      }
-
-      if (outgoing.length > 1) {
-        showChoices(outgoing.map(id => {
-          const target = byId.get(id);
-
-          return {
-            label: target ? decode(target, dictionary) : "Unavailable response",
-            ids: [id]
-          };
-        }));
-
-        return;
-      }
-
-      finished = true;
-      addSystemNote(history, "End of conversation.");
-    }
-
     function follow(ids) {
       let queue = [...ids];
       const visitedThisRun = new Set();
 
       while (queue.length && !finished) {
         if (++steps > MAX_STEPS) {
-          addSystemNote(history, "Conversation stopped to prevent an endless source loop.");
+          addSystemNote(
+            history,
+            "Conversation stopped to prevent an endless source loop."
+          );
           finished = true;
           return;
         }
@@ -256,7 +229,9 @@
             const target = byId.get(id);
 
             return {
-              label: target ? decode(target, dictionary) : "Unavailable response",
+              label: target
+                ? decode(target, dictionary)
+                : "Unavailable response",
               ids: [id]
             };
           }));
@@ -268,13 +243,19 @@
         const node = byId.get(id);
 
         if (!node) {
-          addSystemNote(history, "A referenced dialogue node is missing from the source.");
+          addSystemNote(
+            history,
+            "A referenced dialogue node is missing from the source."
+          );
           finished = true;
           return;
         }
 
         if (visitedThisRun.has(id)) {
-          addSystemNote(history, "A repeated dialogue connection was stopped.");
+          addSystemNote(
+            history,
+            "A repeated dialogue connection was stopped."
+          );
           finished = true;
           return;
         }
@@ -307,7 +288,11 @@
 
         if (type === TYPE.DIALOGUE) {
           const speaker = inferSpeaker(node, characterName);
-          const message = addMessage(history, speaker, decode(node, dictionary));
+          const message = addMessage(
+            history,
+            speaker,
+            decode(node, dictionary)
+          );
 
           if (chemistry) {
             const delta = createElement(
@@ -321,7 +306,10 @@
           }
 
           if (node.Transmission) {
-            addSystemNote(history, `Transmission record: ${node.Transmission}`);
+            addSystemNote(
+              history,
+              `Transmission record: ${node.Transmission}`
+            );
           }
 
           queue = getOutgoing(node);
@@ -362,25 +350,37 @@
             return;
           }
 
-          addSystemNote(history, `Conditional node ${node.Id} has no available paths.`);
+          addSystemNote(
+            history,
+            `Conditional node ${node.Id} has no available paths.`
+          );
           finished = true;
           return;
         }
 
         if (type === TYPE.SET_BOOLEAN) {
-          addSystemNote(history, `Boolean ${node.Content || ""} is now true.`);
+          addSystemNote(
+            history,
+            `Boolean ${node.Content || ""} is now true.`
+          );
           queue = getOutgoing(node);
           continue;
         }
 
         if (type === TYPE.RESET_BOOLEAN) {
-          addSystemNote(history, `Boolean ${node.Content || ""} is now false.`);
+          addSystemNote(
+            history,
+            `Boolean ${node.Content || ""} is now false.`
+          );
           queue = getOutgoing(node);
           continue;
         }
 
         if (type === TYPE.INC_COUNTER) {
-          addSystemNote(history, `Counter update: ${node.Content || "unknown counter"}.`);
+          addSystemNote(
+            history,
+            `Counter update: ${node.Content || "unknown counter"}.`
+          );
           queue = getOutgoing(node);
           continue;
         }
@@ -439,7 +439,9 @@
     }
 
     if (!response.ok) {
-      throw new Error(`${label} request failed (HTTP ${response.status}).`);
+      throw new Error(
+        `${label} request failed (HTTP ${response.status}).`
+      );
     }
 
     try {
@@ -472,11 +474,19 @@
       ]);
 
       if (!Array.isArray(nodes)) {
-        throw new Error("Character dialogue data has an unexpected format.");
+        throw new Error(
+          "Character dialogue data has an unexpected format."
+        );
       }
 
-      if (!dictionary || typeof dictionary !== "object" || Array.isArray(dictionary)) {
-        throw new Error("The English dictionary has an unexpected format.");
+      if (
+        !dictionary ||
+        typeof dictionary !== "object" ||
+        Array.isArray(dictionary)
+      ) {
+        throw new Error(
+          "The English dictionary has an unexpected format."
+        );
       }
 
       let metadata = null;
@@ -497,7 +507,9 @@
       );
 
       if (!starts.length) {
-        throw new Error("No conversation starting points were found.");
+        throw new Error(
+          "No conversation starting points were found."
+        );
       }
 
       const groups = new Map();
@@ -521,7 +533,9 @@
 
       for (const [, conversations] of sortedGroups) {
         conversations.sort((a, b) => {
-          const difference = conversationNumber(a) - conversationNumber(b);
+          const difference =
+            conversationNumber(a) - conversationNumber(b);
+
           return difference || Number(a.Id) - Number(b.Id);
         });
       }
@@ -535,6 +549,7 @@
 
         for (const [index, start] of conversations.entries()) {
           const details = createElement("details", "conversation");
+
           const summary = createElement(
             "summary",
             "",
@@ -558,11 +573,15 @@
       list.replaceChildren(fragment);
 
       const birthdayCount =
-        metadata?.Events?.filter(event => event.Tag === "Birthday").length || 0;
+        metadata?.Events?.filter(
+          event => event.Tag === "Birthday"
+        ).length || 0;
 
       status.textContent =
         `${starts.length} conversations available` +
-        (birthdayCount ? ` · ${birthdayCount} birthday event record(s)` : "") +
+        (birthdayCount
+          ? ` · ${birthdayCount} birthday event record(s)`
+          : "") +
         ".";
 
       console.info(
@@ -570,7 +589,8 @@
       );
 
     } catch (error) {
-      status.textContent = `KIM could not load: ${error.message}`;
+      status.textContent =
+        `KIM could not load: ${error.message}`;
 
       list.replaceChildren(
         createElement(
@@ -584,5 +604,8 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", loadCharacterPage);
+  document.addEventListener(
+    "DOMContentLoaded",
+    loadCharacterPage
+  );
 })();
