@@ -233,10 +233,10 @@ function checkRenderedMessages(
       );
     }
 
-    const expectedSpeaker = inferSpeaker(
-      node,
-      characterName
-    );
+    const expectedSpeaker =
+      type === "PlayerChoiceDialogueNode"
+        ? "You"
+        : inferSpeaker(node, characterName);
 
     if (
       normalise(expectedSpeaker) !==
@@ -746,7 +746,7 @@ async function main() {
         character
       };
 
-      const displayPage = await testPageDisplay(
+      await testPageDisplay(
         browser,
         file
       );
