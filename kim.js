@@ -256,7 +256,7 @@
       }
 
       if (rendered.has(id)) {
-        return `<div class="system-note">This dialogue continues elsewhere in this conversation.</div>`;
+        return `<div class="system-note">Shared dialogue: <a href="#${anchor}">jump to the continuation</a>.</div>`;
       }
 
       rendered.add(id);
