@@ -1,3 +1,4 @@
+
 "use strict";
 
 const fs = require("node:fs");
@@ -8,6 +9,7 @@ const DATA_ROOT =
 
 const DICT_URL = `${DATA_ROOT}/dicts/en.json`;
 const KIM_DIR = path.join(process.cwd(), "kim");
+const MAX_REPORTED_ITEMS = 100;
 
 const DIALOGUE_TYPES = new Set([
   "DialogueNode",
@@ -22,8 +24,6 @@ const CONDITION_TYPES = new Set([
 ]);
 
 const END_TYPE = "EndDialogueNode";
-
-const MAX_REPORTED_ITEMS = 100;
 
 function shortType(node) {
   return String(node?.type || "").split("/").pop();
@@ -79,8 +79,19 @@ function discoverPages() {
     });
 }
 
+/*
+ * Match the renderer's connection rules.
+ *
+ * Conditional nodes:
+ *   - Use Outputs when Outputs is a non-empty array.
+ *   - Otherwise use TrueNodes and FalseNodes.
+ *
+ * All other nodes:
+ *   - Use Outgoing only.
+ */
 function getEdges(node) {
   const edges = [];
+  const type = shortType(node);
 
   function add(ids, kind, label) {
     if (!Array.isArray(ids)) return;
@@ -94,51 +105,82 @@ function getEdges(node) {
     }
   }
 
-  add(node.Outgoing, "outgoing", "Ordinary connection");
-  add(node.TrueNodes, "true", "True condition");
-  add(node.FalseNodes, "false", "False condition");
-
-  if (Array.isArray(node.Outputs)) {
-    node.Outputs.forEach((output, index) => {
-      add(
-        output?.Outgoing,
-        "output",
-        output?.Expression || `Output ${index + 1}`
-      );
-    });
+  if (CONDITION_TYPES.has(type)) {
+    if (
+      Array.isArray(node.Outputs) &&
+      node.Outputs.length > 0
+    ) {
+      node.Outputs.forEach((output, index) => {
+        add(
+          output?.Outgoing,
+          "output",
+          output?.Expression || `Output ${index + 1}`
+        );
+      });
+    } else {
+      add(node.TrueNodes, "true", "True condition");
+      add(node.FalseNodes, "false", "False condition");
+    }
+  } else {
+    add(node.Outgoing, "outgoing", "Ordinary connection");
   }
 
   return edges;
 }
 
+/*
+ * Resolve text using the same general fallback as kim.js:
+ * dictionary LocTag, dictionary Content, then literal Content.
+ */
 function getText(node, dictionary) {
   for (const key of [node?.LocTag, node?.Content]) {
     if (
       key &&
       Object.prototype.hasOwnProperty.call(dictionary, key)
     ) {
-      return String(dictionary[key] || "").trim();
+      const value = String(dictionary[key] || "").trim();
+
+      if (value) return value;
     }
+  }
+
+  if (
+    typeof node?.Content === "string" &&
+    node.Content.trim() &&
+    node.Content !== node.LocTag
+  ) {
+    return node.Content.trim();
   }
 
   return "";
 }
 
-function addReport(list, item) {
-  list.push(item);
+function printList(title, items, formatter) {
+  console.log(`\n${title}: ${items.length}`);
+
+  for (const item of items.slice(0, MAX_REPORTED_ITEMS)) {
+    console.log(`  ${formatter(item)}`);
+  }
+
+  if (items.length > MAX_REPORTED_ITEMS) {
+    console.log(
+      `  ...and ${items.length - MAX_REPORTED_ITEMS} more.`
+    );
+  }
 }
 
 function auditCharacter(nodes, dictionary) {
   const byId = new Map();
+
   const duplicateIds = [];
   const brokenReferences = [];
   const emptyDialogue = [];
-  const mixedConnections = [];
   const emptyChoices = [];
   const oneSidedConditions = [];
   const emptyConditions = [];
   const unreachableNodes = [];
   const branchesWithoutEnding = [];
+  const mixedConnections = [];
   const cycles = [];
 
   let dialogueCount = 0;
@@ -146,10 +188,9 @@ function auditCharacter(nodes, dictionary) {
   let conditionCount = 0;
   let startCount = 0;
   let endCount = 0;
-  let mixedConnectionCount = 0;
   let totalBranches = 0;
 
-  // Build the complete source index.
+  // Index every source node and identify duplicate IDs.
   for (const node of nodes) {
     if (node?.Id === undefined || node?.Id === null) {
       throw new Error("A source node has no ID.");
@@ -190,7 +231,7 @@ function auditCharacter(nodes, dictionary) {
     if (type === END_TYPE) endCount++;
   }
 
-  // Validate every connection and classify branching.
+  // Validate connections using renderer-matching edge rules.
   for (const node of nodes) {
     const nodeId = id(node.Id);
     const type = shortType(node);
@@ -208,62 +249,68 @@ function auditCharacter(nodes, dictionary) {
       }
     }
 
-    if (type === "PlayerChoiceDialogueNode") {
-      if (!edges.length) {
-        emptyChoices.push({
-          id: nodeId,
-          text: getText(node, dictionary)
-        });
-      }
+    if (
+      type === "PlayerChoiceDialogueNode" &&
+      edges.length === 0
+    ) {
+      emptyChoices.push({
+        id: nodeId,
+        text: getText(node, dictionary)
+      });
     }
 
     if (CONDITION_TYPES.has(type)) {
-      const hasTrue =
-        Array.isArray(node.TrueNodes) &&
-        node.TrueNodes.length > 0;
-
-      const hasFalse =
-        Array.isArray(node.FalseNodes) &&
-        node.FalseNodes.length > 0;
-
       const hasOutputs =
         Array.isArray(node.Outputs) &&
-        node.Outputs.some(output =>
-          Array.isArray(output?.Outgoing) &&
-          output.Outgoing.length > 0
+        node.Outputs.length > 0;
+
+      if (hasOutputs) {
+        const hasOutputTargets = node.Outputs.some(
+          output =>
+            Array.isArray(output?.Outgoing) &&
+            output.Outgoing.length > 0
         );
 
-      if (!hasTrue && !hasFalse && !hasOutputs) {
-        emptyConditions.push({
-          id: nodeId,
-          type
-        });
-      } else if (
-        !hasOutputs &&
-        hasTrue !== hasFalse
-      ) {
-        oneSidedConditions.push({
-          id: nodeId,
-          type,
-          hasTrue,
-          hasFalse
-        });
+        if (!hasOutputTargets) {
+          emptyConditions.push({
+            id: nodeId,
+            type
+          });
+        }
+      } else {
+        const hasTrue =
+          Array.isArray(node.TrueNodes) &&
+          node.TrueNodes.length > 0;
+
+        const hasFalse =
+          Array.isArray(node.FalseNodes) &&
+          node.FalseNodes.length > 0;
+
+        if (!hasTrue && !hasFalse) {
+          emptyConditions.push({
+            id: nodeId,
+            type
+          });
+        } else if (hasTrue !== hasFalse) {
+          oneSidedConditions.push({
+            id: nodeId,
+            type,
+            hasTrue,
+            hasFalse
+          });
+        }
       }
     }
 
-    // Multiple connections are not automatically errors.
-    // Record them only when targets have different node types.
+    // Mixed target types are reported for review, not treated
+    // as automatic errors.
     if (edges.length > 1) {
       const targetTypes = edges.map(edge => {
         const target = byId.get(edge.target);
         return target ? shortType(target) : "MISSING";
       });
 
-      const uniqueTypes = [...new Set(targetTypes)];
-
-      if (uniqueTypes.length > 1) {
-        mixedConnectionCount++;
-
+      if (new Set(targetTypes).size > 1) {
         mixedConnections.push({
           id: nodeId,
           type,
@@ -277,7 +324,7 @@ function auditCharacter(nodes, dictionary) {
     }
   }
 
-  // Walk all source connections from every conversation start.
+  // Find all nodes reachable from conversation starts.
   const starts = nodes.filter(
     node => shortType(node) === "StartDialogueNode"
   );
@@ -316,8 +363,8 @@ function auditCharacter(nodes, dictionary) {
     }
   }
 
-  // Work backwards from all ending nodes.
-  // This identifies nodes that have no possible route to an ending.
+  // Work backwards from ending nodes to find nodes that
+  // cannot reach any ending.
   const reverse = new Map();
 
   for (const node of nodes) {
@@ -353,7 +400,7 @@ function auditCharacter(nodes, dictionary) {
     }
   }
 
-  // Check every individual branch target.
+  // Report every branch whose target cannot reach an ending.
   for (const node of nodes) {
     const nodeId = id(node.Id);
 
@@ -372,9 +419,8 @@ function auditCharacter(nodes, dictionary) {
     }
   }
 
-  // Detect cycles using depth-first traversal.
-  // Cycles are reported for investigation, not automatically treated
-  // as errors: some game dialogue may intentionally loop.
+  // Detect cycles. These are reported for investigation,
+  // not automatically classified as defects.
   const visiting = new Set();
   const visited = new Set();
   const cycleKeys = new Set();
@@ -440,24 +486,9 @@ function auditCharacter(nodes, dictionary) {
     emptyConditions,
     oneSidedConditions,
     mixedConnections,
-    mixedConnectionCount,
     branchesWithoutEnding,
     cycles
   };
-}
-
-function printList(title, items, formatter) {
-  console.log(`\n${title}: ${items.length}`);
-
-  for (const item of items.slice(0, MAX_REPORTED_ITEMS)) {
-    console.log(`  ${formatter(item)}`);
-  }
-
-  if (items.length > MAX_REPORTED_ITEMS) {
-    console.log(
-      `  ...and ${items.length - MAX_REPORTED_ITEMS} more.`
-    );
-  }
 }
 
 function printReport(character, result) {
@@ -494,14 +525,14 @@ function printReport(character, result) {
   );
 
   printList(
-    "Conditions with only one true/false side",
+    "Conditions with only one true/false side (review)",
     result.oneSidedConditions,
     item =>
       `${item.id} [${item.type}] true=${item.hasTrue}, false=${item.hasFalse}`
   );
 
   printList(
-    "Mixed outgoing connections",
+    "Mixed outgoing connections (review)",
     result.mixedConnections,
     item =>
       `${item.id} [${item.type}] -> ` +
@@ -575,7 +606,6 @@ async function main() {
   let totalDialogue = 0;
   let totalChoices = 0;
   let totalConditions = 0;
-  let totalMixed = 0;
   let totalBroken = 0;
   let totalDuplicates = 0;
   let totalMissingText = 0;
@@ -618,7 +648,6 @@ async function main() {
       totalDialogue += result.dialogueCount;
       totalChoices += result.playerChoiceCount;
       totalConditions += result.conditionCount;
-      totalMixed += result.mixedConnectionCount;
       totalBroken += result.brokenReferences.length;
       totalDuplicates += result.duplicateIds.length;
       totalMissingText += result.emptyDialogue.length;
@@ -652,13 +681,12 @@ async function main() {
   console.log(`Dialogue nodes: ${totalDialogue}`);
   console.log(`Player-choice nodes: ${totalChoices}`);
   console.log(`Conditional nodes: ${totalConditions}`);
-  console.log(`Mixed outgoing connections: ${totalMixed}`);
   console.log(`Broken references: ${totalBroken}`);
   console.log(`Duplicate IDs: ${totalDuplicates}`);
   console.log(`Dialogue nodes without resolved English text: ${totalMissingText}`);
   console.log(`Unreachable nodes: ${totalUnreachable}`);
   console.log(`Branches without a route to an ending: ${totalNoEnding}`);
-  console.log(`One-sided conditions: ${totalOneSided}`);
+  console.log(`One-sided conditions (review): ${totalOneSided}`);
 
   console.log("----------------------------------------");
 
@@ -670,7 +698,7 @@ async function main() {
   }
 
   console.log(
-    "\nIMPORTANT: This is a source-graph audit. It does not claim to have clicked every choice in the live browser renderer. Cycles, one-sided conditions, and mixed connections require review before being classified as defects."
+    "\nIMPORTANT: This is a source-graph audit. It does not claim to have clicked every choice in the browser renderer. Cycles, one-sided conditions, mixed connections, and unreachable nodes require review before being classified as defects."
   );
 }
 
