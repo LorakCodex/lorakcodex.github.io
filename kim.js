@@ -395,15 +395,29 @@
 
         event.preventDefault();
 
+        // Find every collapsed section needed to reveal the destination.
+        const ancestors = new Set();
         let current = target;
 
         while (current && current !== list) {
           if (current.tagName === "DETAILS") {
-            current.open = true;
+            ancestors.add(current);
           }
 
           current = current.parentElement;
         }
+
+        // Collapse unrelated sections to keep the dialogue compact.
+        list.querySelectorAll("details").forEach(details => {
+          if (!ancestors.has(details)) {
+            details.open = false;
+          }
+        });
+
+        // Open only the sections containing the destination.
+        ancestors.forEach(details => {
+          details.open = true;
+        });
 
         target.scrollIntoView({
           behavior: "smooth",
