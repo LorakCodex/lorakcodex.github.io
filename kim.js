@@ -1,3 +1,4 @@
+
 (() => {
   "use strict";
 
@@ -9,8 +10,7 @@
   const MAX_STEPS = 10000;
 
   /*
-   * All 13 KIM characters.
-   * These are the source filenames used by the individual pages.
+   * All 13 individual character pages.
    */
   const CHARACTERS = [
     { name: "Aoi", file: "Aoi" },
@@ -20,12 +20,12 @@
     { name: "Flare", file: "Flare" },
     { name: "Kaya", file: "Kaya" },
     { name: "Lettie", file: "Lettie" },
+    { name: "Loid", file: "Loid" },
     { name: "Lyon", file: "Lyon" },
     { name: "Marie", file: "Marie" },
     { name: "Minerva & Velimir", file: "MinervaVelemir" },
     { name: "Quincy", file: "Quincy" },
-    { name: "Roathe", file: "Roathe" },
-    { name: "Loid", file: "Loid" }
+    { name: "Roathe", file: "Roathe" }
   ];
 
   const TYPE = {
@@ -146,7 +146,6 @@
 
     const content = createElement("div", "message-text");
 
-    // Preserve the existing empty-message rendering.
     content.textContent = text || "\u200b";
 
     message.appendChild(content);
@@ -162,7 +161,7 @@
   }
 
   /*
-   * Source branch priority:
+   * Branch priority:
    * 1. Non-empty Outputs.
    * 2. TrueNodes and FalseNodes.
    * 3. Empty branches are not offered as choices.
@@ -622,22 +621,13 @@
   }
 
   /*
-   * INTEGRATED KIM SOURCE AUDIT
+   * INTEGRATED SOURCE AUDIT
    *
-   * This audits every character source, not just the
-   * character page currently being viewed.
+   * Runs only when the URL contains:
+   * ?kim-audit=1
    *
-   * Errors:
-   * - Missing or duplicate node IDs.
-   * - Broken node references.
-   * - Unknown node types.
-   *
-   * Review:
-   * - Unreachable nodes.
-   * - Missing English localisation.
-   * - Conditional nodes without usable branches.
-   *
-   * Review findings are not automatically treated as errors.
+   * Results are written to the browser console.
+   * Nothing is added to the visible character page.
    */
 
   function collectReferences(node) {
@@ -754,6 +744,7 @@
       }
 
       const references = collectReferences(node);
+
       adjacency.set(
         id,
         references.map(reference => reference.id)
@@ -808,8 +799,7 @@
     }
 
     /*
-     * Traverse all known graph connections from every
-     * conversation starting node.
+     * Check reachability from every conversation start.
      */
     const visited = new Set();
     const queue = starts.map(node => String(node.Id));
@@ -835,6 +825,7 @@
     }
 
     result.reachable = visited.size;
+
     result.unreachable = Math.max(
       0,
       nodes.length - visited.size
@@ -855,229 +846,6 @@
     return result;
   }
 
-  function createAuditPanel() {
-    let panel = document.getElementById(
-      "kim-integrated-audit"
-    );
-
-    if (panel) return panel;
-
-    panel = createElement(
-      "details",
-      "kim-integrated-audit"
-    );
-
-    panel.id = "kim-integrated-audit";
-
-    const summary = createElement(
-      "summary",
-      "",
-      "KIM Source Audit — all 13 characters"
-    );
-
-    const content = createElement(
-      "div",
-      "kim-audit-content"
-    );
-
-    panel.append(summary, content);
-
-    const style = createElement("style");
-
-    style.textContent = `
-      #kim-integrated-audit {
-        margin: 24px 0;
-        padding: 14px;
-        border: 1px solid #d4af37;
-        background: #111;
-        color: #eee;
-        border-radius: 5px;
-      }
-
-      #kim-integrated-audit > summary {
-        color: #d4af37;
-        font-weight: bold;
-        cursor: pointer;
-      }
-
-      #kim-integrated-audit .kim-audit-content {
-        margin-top: 14px;
-        line-height: 1.6;
-        overflow-wrap: anywhere;
-      }
-
-      #kim-integrated-audit .kim-audit-character {
-        padding: 10px 0;
-        border-top: 1px solid #333;
-      }
-
-      #kim-integrated-audit .kim-audit-character h3 {
-        margin: 0 0 6px;
-        color: #d4af37;
-        font-size: 1em;
-      }
-
-      #kim-integrated-audit .kim-audit-error {
-        color: #ff7777;
-      }
-
-      #kim-integrated-audit .kim-audit-review {
-        color: #e5c76b;
-      }
-
-      #kim-integrated-audit .kim-audit-pass {
-        color: #8bd49a;
-      }
-
-      #kim-integrated-audit .kim-audit-muted {
-        color: #aaa;
-        font-size: .9em;
-      }
-    `;
-
-    document.head.appendChild(style);
-
-    const list = document.getElementById(
-      "kim-conversations"
-    );
-
-    if (list?.parentNode) {
-      list.parentNode.insertBefore(
-        panel,
-        list.nextSibling
-      );
-    }
-
-    return panel;
-  }
-
-  function renderAudit(results, loadingErrors) {
-    const panel = createAuditPanel();
-    const content = panel.querySelector(
-      ".kim-audit-content"
-    );
-
-    if (!content) return;
-
-    content.replaceChildren();
-
-    const totalNodes = results.reduce(
-      (sum, result) => sum + result.nodeCount,
-      0
-    );
-
-    const totalStarts = results.reduce(
-      (sum, result) => sum + result.starts,
-      0
-    );
-
-    const totalErrors = results.reduce(
-      (sum, result) => sum + result.errors.length,
-      0
-    );
-
-    const totalReview = results.reduce(
-      (sum, result) => sum + result.review.length,
-      0
-    );
-
-    const heading = createElement(
-      "p",
-      "",
-      `${results.length}/${CHARACTERS.length} character sources checked · ${totalNodes.toLocaleString()} nodes · ${totalStarts.toLocaleString()} conversation starts`
-    );
-
-    content.appendChild(heading);
-
-    const overall = createElement(
-      "p",
-      totalErrors
-        ? "kim-audit-error"
-        : totalReview || loadingErrors.length
-          ? "kim-audit-review"
-          : "kim-audit-pass",
-      totalErrors
-        ? `${totalErrors} source error(s) found.`
-        : totalReview || loadingErrors.length
-          ? "No critical source errors found, but some items need review."
-          : "All checked source files passed."
-    );
-
-    content.appendChild(overall);
-
-    for (const error of loadingErrors) {
-      content.appendChild(
-        createElement(
-          "p",
-          "kim-audit-error",
-          error
-        )
-      );
-    }
-
-    for (const result of results) {
-      const section = createElement(
-        "section",
-        "kim-audit-character"
-      );
-
-      const title = createElement(
-        "h3",
-        "",
-        result.character
-      );
-
-      section.appendChild(title);
-
-      section.appendChild(
-        createElement(
-          "p",
-          "kim-audit-muted",
-          `${result.nodeCount.toLocaleString()} nodes · ${result.starts} conversation starts · ${result.reachable.toLocaleString()} reachable · ${result.unreachable.toLocaleString()} unreachable`
-        )
-      );
-
-      if (
-        !result.errors.length &&
-        !result.review.length
-      ) {
-        section.appendChild(
-          createElement(
-            "p",
-            "kim-audit-pass",
-            "No source issues detected."
-          )
-        );
-      }
-
-      for (const error of result.errors) {
-        section.appendChild(
-          createElement(
-            "p",
-            "kim-audit-error",
-            `ERROR: ${error}`
-          )
-        );
-      }
-
-      for (const item of result.review) {
-        section.appendChild(
-          createElement(
-            "p",
-            "kim-audit-review",
-            `REVIEW: ${item}`
-          )
-        );
-      }
-
-      content.appendChild(section);
-    }
-
-    panel.dataset.kimAuditComplete = "true";
-    panel.dataset.kimAuditErrors = String(totalErrors);
-    panel.dataset.kimAuditReview = String(totalReview);
-  }
-
   async function auditAllCharacters(
     dictionary,
     currentFile,
@@ -1086,20 +854,6 @@
     const results = [];
     const loadingErrors = [];
 
-    const panel = createAuditPanel();
-    const content = panel.querySelector(
-      ".kim-audit-content"
-    );
-
-    if (content) {
-      content.textContent =
-        "Checking all 13 character dialogue sources…";
-    }
-
-    /*
-     * Limit simultaneous source requests to avoid
-     * unnecessary load on the upstream repository.
-     */
     const concurrency = 3;
     let nextIndex = 0;
 
@@ -1132,7 +886,7 @@
 
         } catch (error) {
           loadingErrors.push(
-            `${character.name}: Could not audit source — ${error.message}`
+            `${character.name}: ${error.message}`
           );
         }
       }
@@ -1145,9 +899,6 @@
       )
     );
 
-    /*
-     * Keep the report in the original character order.
-     */
     results.sort(
       (a, b) =>
         CHARACTERS.findIndex(
@@ -1158,17 +909,73 @@
         )
     );
 
-    renderAudit(results, loadingErrors);
+    const totalNodes = results.reduce(
+      (sum, result) => sum + result.nodeCount,
+      0
+    );
+
+    const totalStarts = results.reduce(
+      (sum, result) => sum + result.starts,
+      0
+    );
+
+    const totalErrors = results.reduce(
+      (sum, result) => sum + result.errors.length,
+      0
+    );
+
+    const totalReview = results.reduce(
+      (sum, result) => sum + result.review.length,
+      0
+    );
+
+    console.group("[KIM AUDIT] All 13 characters");
 
     console.info(
-      "[KIM AUDIT]",
-      {
-        charactersChecked: results.length,
-        expectedCharacters: CHARACTERS.length,
-        loadingErrors,
-        results
-      }
+      `${results.length}/${CHARACTERS.length} character sources checked.`
     );
+
+    console.info(
+      `${totalNodes.toLocaleString()} nodes and ${totalStarts.toLocaleString()} conversation starts.`
+    );
+
+    console.info(
+      `${totalErrors} errors; ${totalReview} review findings.`
+    );
+
+    for (const result of results) {
+      console.group(result.character);
+
+      console.info(
+        `${result.nodeCount} nodes; ${result.starts} conversations; ${result.reachable} reachable; ${result.unreachable} unreachable.`
+      );
+
+      if (result.errors.length) {
+        console.error("Errors:", result.errors);
+      }
+
+      if (result.review.length) {
+        console.warn("Review:", result.review);
+      }
+
+      if (
+        !result.errors.length &&
+        !result.review.length
+      ) {
+        console.info("No issues detected.");
+      }
+
+      console.groupEnd();
+    }
+
+    if (loadingErrors.length) {
+      console.error(
+        "Character sources that could not be checked:",
+        loadingErrors
+      );
+    }
+
+    console.groupEnd();
 
     return {
       results,
@@ -1187,6 +994,7 @@
     if (!host) return;
 
     const file = host.dataset.kimFile;
+
     const characterName =
       host.dataset.kimName || "KIM";
 
@@ -1358,29 +1166,25 @@
       );
 
       /*
-       * Run the integrated audit after the current
-       * character's conversations have loaded.
+       * The audit is opt-in.
+       * Normal visitors do not run it or see it.
        */
-      auditAllCharacters(
-        dictionary,
-        file,
-        nodes
-      ).catch(error => {
-        console.error(
-          "[KIM AUDIT] Integrated audit failed:",
-          error
-        );
+      const auditRequested =
+        new URLSearchParams(window.location.search)
+          .get("kim-audit") === "1";
 
-        const panel = createAuditPanel();
-        const content = panel.querySelector(
-          ".kim-audit-content"
-        );
-
-        if (content) {
-          content.textContent =
-            `The integrated audit could not complete: ${error.message}`;
-        }
-      });
+      if (auditRequested) {
+        auditAllCharacters(
+          dictionary,
+          file,
+          nodes
+        ).catch(error => {
+          console.error(
+            "[KIM AUDIT] Integrated audit failed:",
+            error
+          );
+        });
+      }
 
     } catch (error) {
       status.textContent =
