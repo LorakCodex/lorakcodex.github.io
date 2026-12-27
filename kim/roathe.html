@@ -1,0 +1,29 @@
+/* Match Arthur's navigation sizing exactly */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    padding: 14px 12px;
+    background: #151515;
+    border-bottom: 1px solid #292929;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px !important;
+    padding: 0;
+}
+
+@media (max-width: 600px) {
+    nav {
+        gap: 11px 16px;
+        padding: 13px 10px;
+    }
+
+    nav a {
+        font-size: 13px !important;
+        padding: 3px 0;
+    }
+}
