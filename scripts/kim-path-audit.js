@@ -1,4 +1,3 @@
-
 "use strict";
 
 const fs = require("node:fs");
@@ -367,13 +366,19 @@ function auditCharacter(nodes, dictionary) {
   // cannot reach any ending.
   const reverse = new Map();
 
+  // First create an empty reverse-link list for EVERY node.
   for (const node of nodes) {
     reverse.set(id(node.Id), []);
+  }
+
+  // Then add incoming links after all map entries exist.
+  for (const node of nodes) {
+    const previousId = id(node.Id);
 
     for (const edge of getEdges(node)) {
       if (!byId.has(edge.target)) continue;
 
-      reverse.get(edge.target).push(id(node.Id));
+      reverse.get(edge.target).push(previousId);
     }
   }
 
