@@ -626,8 +626,8 @@
    * Runs only when the URL contains:
    * ?kim-audit=1
    *
-   * Results are written to the browser console.
-   * Nothing is added to the visible character page.
+   * Results are displayed on the page.
+   * Normal visitors do not see or run the audit.
    */
 
   function collectReferences(node) {
@@ -846,11 +846,172 @@
     return result;
   }
 
+  /*
+   * Display a private, opt-in audit report.
+   */
+  function createAuditReport() {
+    const report = createElement(
+      "section",
+      "kim-private-audit"
+    );
+
+    report.style.cssText = [
+      "margin:24px auto",
+      "padding:20px",
+      "max-width:900px",
+      "background:#111",
+      "border:1px solid #d4af37",
+      "border-radius:6px",
+      "color:#eee",
+      "font-family:Arial,sans-serif",
+      "line-height:1.7"
+    ].join(";");
+
+    const heading = createElement(
+      "h2",
+      "",
+      "KIM Dialogue Audit"
+    );
+
+    heading.style.color = "#d4af37";
+    report.appendChild(heading);
+
+    const explanation = createElement(
+      "p",
+      "",
+      "Private audit report. This report appears only when the audit link is opened."
+    );
+
+    report.appendChild(explanation);
+
+    const progress = createElement(
+      "p",
+      "",
+      "Preparing audit…"
+    );
+
+    progress.style.fontWeight = "bold";
+    report.appendChild(progress);
+
+    const summary = createElement("div", "");
+    report.appendChild(summary);
+
+    const resultsContainer = createElement("div", "");
+    report.appendChild(resultsContainer);
+
+    const footer = createElement(
+      "p",
+      "",
+      "This is a source-graph audit. It does not simulate every possible in-game dialogue path or replace the previous browser-based path testing."
+    );
+
+    footer.style.cssText =
+      "margin-top:18px;color:#aaa;font-size:13px";
+
+    report.appendChild(footer);
+
+    return {
+      report,
+      progress,
+      summary,
+      resultsContainer
+    };
+  }
+
+  function displayAuditResult(container, result) {
+    const details = createElement("details", "");
+
+    details.style.cssText =
+      "padding:10px 0;border-top:1px solid #444";
+
+    const hasErrors = result.errors.length > 0;
+    const needsReview = result.review.length > 0;
+
+    const status = hasErrors
+      ? "ERRORS FOUND"
+      : needsReview
+        ? "REVIEW NEEDED"
+        : "NO ISSUES DETECTED";
+
+    const title = createElement(
+      "summary",
+      "",
+      `${result.character} — ${status}`
+    );
+
+    title.style.cursor = "pointer";
+    title.style.fontWeight = "bold";
+    title.style.color = hasErrors
+      ? "#ff7777"
+      : needsReview
+        ? "#e6c36a"
+        : "#9bd49b";
+
+    details.appendChild(title);
+
+    const info = createElement(
+      "p",
+      "",
+      `${result.nodeCount.toLocaleString()} nodes · ` +
+      `${result.starts.toLocaleString()} conversations · ` +
+      `${result.reachable.toLocaleString()} reachable · ` +
+      `${result.unreachable.toLocaleString()} unreachable`
+    );
+
+    details.appendChild(info);
+
+    for (const error of result.errors) {
+      const line = createElement(
+        "p",
+        "",
+        `ERROR: ${error}`
+      );
+
+      line.style.color = "#ff7777";
+      details.appendChild(line);
+    }
+
+    for (const item of result.review) {
+      const line = createElement(
+        "p",
+        "",
+        `REVIEW: ${item}`
+      );
+
+      line.style.color = "#e6c36a";
+      details.appendChild(line);
+    }
+
+    if (!hasErrors && !needsReview) {
+      details.appendChild(
+        createElement(
+          "p",
+          "",
+          "No issues detected by this source audit."
+        )
+      );
+    }
+
+    container.appendChild(details);
+  }
+
   async function auditAllCharacters(
     dictionary,
     currentFile,
     currentNodes
   ) {
+    const ui = createAuditReport();
+
+    const host = document.querySelector(
+      "[data-kim-file]"
+    );
+
+    if (host) {
+      host.prepend(ui.report);
+    } else {
+      document.body.prepend(ui.report);
+    }
+
     const results = [];
     const loadingErrors = [];
 
@@ -885,10 +1046,14 @@
           );
 
         } catch (error) {
-          loadingErrors.push(
-            `${character.name}: ${error.message}`
-          );
+          loadingErrors.push({
+            character: character.name,
+            message: error.message
+          });
         }
+
+        ui.progress.textContent =
+          `Checked ${results.length + loadingErrors.length} of ${CHARACTERS.length} characters…`;
       }
     }
 
@@ -929,53 +1094,79 @@
       0
     );
 
-    console.group("[KIM AUDIT] All 13 characters");
+    ui.progress.textContent =
+      `Audit completed: ${results.length} of ${CHARACTERS.length} character sources checked.`;
 
-    console.info(
-      `${results.length}/${CHARACTERS.length} character sources checked.`
+    const summary = createElement(
+      "div",
+      "",
+      `${results.length}/${CHARACTERS.length} character sources checked · ` +
+      `${totalNodes.toLocaleString()} dialogue nodes · ` +
+      `${totalStarts.toLocaleString()} conversation starts · ` +
+      `${totalErrors} errors · ${totalReview} review findings · ` +
+      `${loadingErrors.length} loading failures.`
     );
 
-    console.info(
-      `${totalNodes.toLocaleString()} nodes and ${totalStarts.toLocaleString()} conversation starts.`
-    );
+    summary.style.cssText =
+      "margin:14px 0;padding:12px;border:1px solid #555;font-weight:bold";
 
-    console.info(
-      `${totalErrors} errors; ${totalReview} review findings.`
-    );
+    ui.summary.appendChild(summary);
 
     for (const result of results) {
-      console.group(result.character);
-
-      console.info(
-        `${result.nodeCount} nodes; ${result.starts} conversations; ${result.reachable} reachable; ${result.unreachable} unreachable.`
-      );
-
-      if (result.errors.length) {
-        console.error("Errors:", result.errors);
-      }
-
-      if (result.review.length) {
-        console.warn("Review:", result.review);
-      }
-
-      if (
-        !result.errors.length &&
-        !result.review.length
-      ) {
-        console.info("No issues detected.");
-      }
-
-      console.groupEnd();
-    }
-
-    if (loadingErrors.length) {
-      console.error(
-        "Character sources that could not be checked:",
-        loadingErrors
+      displayAuditResult(
+        ui.resultsContainer,
+        result
       );
     }
 
-    console.groupEnd();
+    for (const error of loadingErrors) {
+      const details = createElement("details", "");
+
+      details.style.cssText =
+        "padding:10px 0;border-top:1px solid #444";
+
+      const title = createElement(
+        "summary",
+        "",
+        `${error.character} — FAILED TO LOAD`
+      );
+
+      title.style.color = "#ff7777";
+      title.style.cursor = "pointer";
+
+      details.appendChild(title);
+
+      const message = createElement(
+        "p",
+        "",
+        error.message
+      );
+
+      message.style.color = "#ff7777";
+      details.appendChild(message);
+
+      ui.resultsContainer.appendChild(details);
+    }
+
+    const finalStatus = createElement(
+      "p",
+      "",
+      loadingErrors.length || totalErrors
+        ? "Audit finished with errors or loading failures. Expand the character results above to inspect them."
+        : totalReview
+          ? "Audit finished. Some findings need manual review; these are not necessarily dialogue errors."
+          : "Audit finished with no source errors or review findings detected."
+    );
+
+    finalStatus.style.cssText =
+      "margin-top:16px;font-weight:bold;color:" +
+      (loadingErrors.length || totalErrors
+        ? "#ff7777"
+        : totalReview
+          ? "#e6c36a"
+          : "#9bd49b");
+
+    ui.resultsContainer.appendChild(finalStatus);
 
     return {
       results,
@@ -1167,23 +1358,18 @@
 
       /*
        * The audit is opt-in.
-       * Normal visitors do not run it or see it.
+       * Normal visitors do not run it.
        */
       const auditRequested =
         new URLSearchParams(window.location.search)
           .get("kim-audit") === "1";
 
       if (auditRequested) {
-        auditAllCharacters(
+        await auditAllCharacters(
           dictionary,
           file,
           nodes
-        ).catch(error => {
-          console.error(
-            "[KIM AUDIT] Integrated audit failed:",
-            error
-          );
-        });
+        );
       }
 
     } catch (error) {
