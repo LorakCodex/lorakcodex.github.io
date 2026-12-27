@@ -33,7 +33,6 @@
     <url><loc>https://lorakcodex.github.io/archives/prime-trailers.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/radio-transmissions.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/rhino-prime.html</loc></url>
-    <url><loc>https://lorakcodex.github.io/archives/roathe-vms.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/seven-crimes-of-kullervo.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/shadow-stalker.html</loc></url>
     <url><loc>https://lorakcodex.github.io/archives/syndicate-rank-ups.html</loc></url>
@@ -81,13 +80,51 @@
     <url><loc>https://lorakcodex.github.io/leverian/styanax.html</loc></url>
     <url><loc>https://lorakcodex.github.io/leverian/voruna.html</loc></url>
 
-    <!-- OPERATIONS -->
+    <!-- CELESTIAL BODIES ARCHIVE -->
+    <url><loc>https://lorakcodex.github.io/archives/celestial-bodies.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/celestial-bodies/earth.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/celestial-bodies/eris.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/celestial-bodies/europa.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/celestial-bodies/fornax.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/celestial-bodies/lua.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/celestial-bodies/mars.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/celestial-bodies/perita.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/celestial-bodies/the-void.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/celestial-bodies/venus.html</loc></url>
+
+    <!-- KIM ARCHIVE -->
+    <url><loc>https://lorakcodex.github.io/archives/kim.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/kim/amir.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/kim/aoi.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/kim/arthur.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/kim/eleanor.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/kim/flare.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/kim/kaya.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/kim/lettie.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/kim/loid.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/kim/lyon.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/kim/marie.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/kim/minerva-velimir.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/kim/quincy.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/kim/roathe.html</loc></url>
+
+    <!-- OPERATIONS AND EVENTS -->
     <url><loc>https://lorakcodex.github.io/operations/epoch-operation-taubound.html</loc></url>
     <url><loc>https://lorakcodex.github.io/operations/fusion-moa-event.html</loc></url>
     <url><loc>https://lorakcodex.github.io/operations/operation-blood-of-perita.html</loc></url>
     <url><loc>https://lorakcodex.github.io/operations/operation-eight-claw.html</loc></url>
     <url><loc>https://lorakcodex.github.io/operations/operation-gargoyles-cry.html</loc></url>
     <url><loc>https://lorakcodex.github.io/operations/operation-gradivus-dilemma.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/operations/avalanche-offensive.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/operations/dog-days.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/operations/lunar-renewal.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/operations/nights-of-naberus.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/operations/operation-atramentum.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/operations/operation-belly-of-the-beast.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/operations/operation-plague-star.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/operations/prime-resurgence.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/operations/star-days.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/operations/tennobaum.html</loc></url>
 
     <!-- QUEST SUMMARIES -->
     <url><loc>https://lorakcodex.github.io/summaries/a-man-of-few-words.html</loc></url>
@@ -183,5 +220,28 @@
     <url><loc>https://lorakcodex.github.io/transcripts/vors-prize.html</loc></url>
     <url><loc>https://lorakcodex.github.io/transcripts/vox-solaris.html</loc></url>
     <url><loc>https://lorakcodex.github.io/transcripts/whispers-in-the-walls.html</loc></url>
+
+    <!-- ADDITIONAL ARCHIVES -->
+    <url><loc>https://lorakcodex.github.io/archives/orokin-text-transmission.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/archives/the-philanthropist.html</loc></url>
+
+    <!-- ADDITIONAL TRANSCRIPTS -->
+    <url><loc>https://lorakcodex.github.io/transcripts/call-of-the-tempestarii.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/chains-of-harrow.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/mask-of-the-revenant.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/octavias-anthem.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/old-peace.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/patient-zero.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/sands-of-inaros.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/stolen-dreams.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/the-duviri-paradox.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/the-glast-gambit.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/the-hex.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/the-jordas-precept.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/the-limbo-theorem.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/the-new-strange.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/the-sacrifice.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/the-silver-grove.html</loc></url>
+    <url><loc>https://lorakcodex.github.io/transcripts/the-war-within.html</loc></url>
 
 </urlset>
