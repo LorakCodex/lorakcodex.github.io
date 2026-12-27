@@ -43,10 +43,7 @@ async function testArthurChoice(browser) {
   console.log("\nTesting Arthur's interactive dialogue choice...");
 
   const page = await browser.newPage({
-    viewport: {
-      width: 390,
-      height: 844
-    }
+    viewport: { width: 390, height: 844 }
   });
 
   const errors = [];
@@ -71,7 +68,7 @@ async function testArthurChoice(browser) {
     await waitForCharacterPage(page);
 
     const conversation = page.locator("details.conversation").filter({
-      has: page.locator("> summary", {
+      has: page.locator(":scope > summary", {
         hasText: ARTHUR_TEST.conversation
       })
     });
@@ -84,13 +81,11 @@ async function testArthurChoice(browser) {
       );
     }
 
-    await conversation.locator("> summary").click();
+    await conversation.locator(":scope > summary").click();
 
     const selectedChoice = conversation
       .locator(".conversation-choices button.choice")
-      .filter({
-        hasText: ARTHUR_TEST.selected
-      });
+      .filter({ hasText: ARTHUR_TEST.selected });
 
     if (await selectedChoice.count() !== 1) {
       throw new Error(
@@ -102,23 +97,28 @@ async function testArthurChoice(browser) {
 
     await page.waitForFunction(
       expected => {
-        const conversation = [...document.querySelectorAll(
+        const normaliseText = value => String(value || "")
+          .replace(/^•\s*/, "")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        const item = [...document.querySelectorAll(
           "details.conversation"
-        )].find(item =>
-          item.querySelector(":scope > summary")
+        )].find(element =>
+          element.querySelector(":scope > summary")
             ?.textContent.trim() === "ArthurRank1Convo1"
         );
 
-        if (!conversation) return false;
+        if (!item) return false;
 
-        return [...conversation.querySelectorAll(
+        return [...item.querySelectorAll(
           ".conversation-history .message"
         )].some(message => {
           const speaker = message.querySelector(".speaker");
           const text = message.querySelector(".message-text");
 
           return speaker?.textContent.trim() === "You" &&
-            normalise(text?.textContent) === expected;
+            normaliseText(text?.textContent) === expected;
         });
       },
       ARTHUR_TEST.selected,
@@ -126,6 +126,11 @@ async function testArthurChoice(browser) {
     );
 
     const result = await conversation.evaluate(element => {
+      const normaliseText = value => String(value || "")
+        .replace(/^•\s*/, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
       const messages = [
         ...element.querySelectorAll(
           ".conversation-history .message"
@@ -135,8 +140,8 @@ async function testArthurChoice(browser) {
       const playerMessages = messages.map(message => ({
         speaker: message.querySelector(".speaker")
           ?.textContent.trim() || "",
-        text: normalise(
-          message.querySelector(".message-text")?.textContent || ""
+        text: normaliseText(
+          message.querySelector(".message-text")?.textContent
         )
       })).filter(message => message.speaker === "You");
 
@@ -144,7 +149,7 @@ async function testArthurChoice(browser) {
         ...element.querySelectorAll(
           ".conversation-choices button.choice"
         )
-      ].map(button => normalise(button.textContent));
+      ].map(button => normaliseText(button.textContent));
 
       return {
         playerMessages,
@@ -207,10 +212,7 @@ async function main() {
   try {
     for (const file of pages) {
       const characterPage = await browser.newPage({
-        viewport: {
-          width: 390,
-          height: 844
-        }
+        viewport: { width: 390, height: 844 }
       });
 
       const errors = [];
@@ -311,7 +313,9 @@ async function main() {
       await testArthurChoice(browser);
     } catch (error) {
       failures++;
-      console.error(`  FAIL: Arthur interaction test: ${error.message}`);
+      console.error(
+        `  FAIL: Arthur interaction test: ${error.message}`
+      );
     }
 
   } finally {
