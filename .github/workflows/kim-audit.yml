@@ -14,6 +14,7 @@ on:
       - "kim/**"
       - "scripts/kim-audit.js"
       - "scripts/kim-browser-audit.js"
+      - "scripts/kim-path-audit.js"
       - ".github/workflows/kim-audit.yml"
 
 permissions:
@@ -34,7 +35,14 @@ jobs:
           node-version: 20
 
       - name: Run KIM dialogue source audit
+        id: source
+        continue-on-error: true
         run: node scripts/kim-audit.js
+
+      - name: Run KIM dialogue path audit
+        id: path
+        continue-on-error: true
+        run: node scripts/kim-path-audit.js
 
       - name: Install Playwright
         run: |
@@ -54,4 +62,27 @@ jobs:
           curl --fail http://127.0.0.1:4173/ > /dev/null
 
       - name: Run KIM browser display audit
+        id: browser
+        continue-on-error: true
         run: node scripts/kim-browser-audit.js
+
+      - name: Report combined audit result
+        if: always()
+        env:
+          SOURCE_RESULT: ${{ steps.source.outcome }}
+          PATH_RESULT: ${{ steps.path.outcome }}
+          BROWSER_RESULT: ${{ steps.browser.outcome }}
+        run: |
+          echo "KIM AUDIT RESULTS"
+          echo "Source audit: $SOURCE_RESULT"
+          echo "Path audit: $PATH_RESULT"
+          echo "Browser audit: $BROWSER_RESULT"
+
+          if [ "$SOURCE_RESULT" != "success" ] || \
+             [ "$PATH_RESULT" != "success" ] || \
+             [ "$BROWSER_RESULT" != "success" ]; then
+            echo "One or more KIM audits failed."
+            exit 1
+          fi
+
+          echo "All KIM audits passed."
