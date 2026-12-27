@@ -1,3 +1,4 @@
+
 "use strict";
 
 const fs = require("node:fs");
@@ -82,8 +83,11 @@ function discoverPages() {
       /data-kim-name=["']([^"']+)["']/
     );
 
-    const loadsRenderer =
-      /<script[^>]+src=["']\.\.\/kim\.js["']/i.test(html);
+    const rendererScripts = [
+      ...html.matchAll(
+        /<script\b[^>]*\bsrc=["']\.\.\/kim\.js["'][^>]*>/gi
+      )
+    ];
 
     if (!dataFile || !dataName) {
       throw new Error(
@@ -91,9 +95,9 @@ function discoverPages() {
       );
     }
 
-    if (!loadsRenderer) {
+    if (rendererScripts.length !== 1) {
       throw new Error(
-        `${file} does not load ../kim.js.`
+        `${file} must load ../kim.js exactly once; found ${rendererScripts.length}.`
       );
     }
 
@@ -117,31 +121,140 @@ function auditRenderer() {
   }
 
   const code = fs.readFileSync(RENDERER_FILE, "utf8");
-
-  const checks = [
-    ["Branch discovery", /function getBranches\s*\(/],
-    ["Dialogue renderer", /function renderGraph\s*\(/],
-    ["Start node handling", /type === ["']StartDialogueNode["']/],
-    ["End node handling", /type === ["']EndDialogueNode["']/],
-    ["Character dialogue handling", /type === ["']DialogueNode["']/],
-    ["Player choice handling", /type === ["']PlayerChoiceDialogueNode["']/],
-    ["Chemistry handling", /type === ["']ChemistryDialogueNode["']/],
-    ["Script handling", /type === ["']ScriptDialogueNode["']/],
-    ["Conditional handling", /type\.startsWith\(["']Check["']\)/],
-    ["Generic fallback handling", /const note = type\.replace/],
-    ["Branch recursion", /renderNode\(b\.id\)/],
-    ["Cycle protection", /path\.has\(id\)/],
-    ["Cycle tracking", /path\.add\(id\)/],
-    ["Cycle cleanup", /path\.delete\(id\)/],
-    ["Conversation start discovery", /shortType\(node\)\s*===\s*["']StartDialogueNode["']/],
-    ["Conversation output", /sortedGroups\.map/],
-    ["Individual conversation output", /conversations\.map\(\(start/],
-    ["Renderer called for each start", /renderGraph\(start,\s*byId,\s*dict,\s*characterName\)/]
-  ];
-
   const failures = [];
 
-  console.log("\nChecking kim.js renderer:");
+  const checks = [
+    [
+      "Renderer is wrapped safely",
+      /^\s*\(\(\)\s*=>\s*\{/m
+    ],
+    [
+      "Dialogue node types are defined",
+      /const TYPE\s*=\s*\{/
+    ],
+    [
+      "Start node handling",
+      /START:\s*["']StartDialogueNode["']/
+    ],
+    [
+      "End node handling",
+      /END:\s*["']EndDialogueNode["']/
+    ],
+    [
+      "Character dialogue handling",
+      /DIALOGUE:\s*["']DialogueNode["']/
+    ],
+    [
+      "Player choice handling",
+      /PLAYER:\s*["']PlayerChoiceDialogueNode["']/
+    ],
+    [
+      "Chemistry handling",
+      /CHEMISTRY:\s*["']ChemistryDialogueNode["']/
+    ],
+    [
+      "Conditional dialogue handling",
+      /CHECK_BOOLEAN:\s*["']CheckBooleanDialogueNode["']/
+    ],
+    [
+      "Script condition handling",
+      /CHECK_SCRIPT:\s*["']CheckBooleanScriptDialogueNode["']/
+    ],
+    [
+      "Counter condition handling",
+      /CHECK_COUNTER:\s*["']CheckCounterDialogueNode["']/
+    ],
+    [
+      "Boolean state handling",
+      /SET_BOOLEAN:\s*["']SetBooleanDialogueNode["']/
+    ],
+    [
+      "Boolean reset handling",
+      /RESET_BOOLEAN:\s*["']ResetBooleanDialogueNode["']/
+    ],
+    [
+      "Special completion handling",
+      /SPECIAL:\s*["']SpecialCompletionDialogueNode["']/
+    ],
+    [
+      "Counter update handling",
+      /INC_COUNTER:\s*["']IncCounterDialogueNode["']/
+    ],
+    [
+      "Branch discovery",
+      /function getNodeBranches\s*\(/
+    ],
+    [
+      "Ordinary outgoing connection handling",
+      /function getOutgoing\s*\(/
+    ],
+    [
+      "Interactive conversation renderer",
+      /function buildConversation\s*\(/
+    ],
+    [
+      "Conversation traversal",
+      /function follow\s*\(ids\)/
+    ],
+    [
+      "Choice button creation",
+      /createElement\(["']button["']\s*,\s*["']choice["']/
+    ],
+    [
+      "Choice click interaction",
+      /button\.addEventListener\(["']click["']/
+    ],
+    [
+      "Choice clearing",
+      /function clearChoices\s*\(\)/
+    ],
+    [
+      "Selected choice follows its branch",
+      /follow\(branch\.ids\)/
+    ],
+    [
+      "Player response is displayed once by the player-node handler",
+      /addMessage\(history,\s*["']You["']\s*,\s*decode\(node,\s*dictionary\)\)/
+    ],
+    [
+      "Conversation step limit",
+      /MAX_STEPS/
+    ],
+    [
+      "Missing-node protection",
+      /A referenced dialogue node is missing/
+    ],
+    [
+      "Conversation start discovery",
+      /shortType\(node\)\s*===\s*TYPE\.START/
+    ],
+    [
+      "Conversation groups are displayed",
+      /for\s*\(const \[groupName,\s*conversations\] of sortedGroups\)/
+    ],
+    [
+      "Conversation details are created",
+      /createElement\(["']details["']\s*,\s*["']conversation["']/
+    ],
+    [
+      "Character page loader",
+      /async function loadCharacterPage\s*\(/
+    ],
+    [
+      "Dialogue data and dictionary are loaded",
+      /Promise\.all\s*\(/
+    ],
+    [
+      "Character data is checked before rendering",
+      /if\s*\(!Array\.isArray\(nodes\)\)/
+    ],
+    [
+      "Page waits for DOM readiness",
+      /DOMContentLoaded/
+    ]
+  ];
+
+  console.log("\nChecking current kim.js renderer:");
 
   for (const [label, pattern] of checks) {
     if (pattern.test(code)) {
@@ -156,10 +269,46 @@ function auditRenderer() {
     ["Output branches", /node\.Outputs/],
     ["True condition branches", /node\.TrueNodes/],
     ["False condition branches", /node\.FalseNodes/],
-    ["Ordinary outgoing branches", /node\.Outgoing/]
+    ["Ordinary outgoing branches", /node\?\.Outgoing/]
   ];
 
+  console.log("\nChecking dialogue path support:");
+
   for (const [label, pattern] of branchChecks) {
+    if (pattern.test(code)) {
+      console.log(`  PASS: ${label}`);
+    } else {
+      console.error(`  FAIL: ${label}`);
+      failures.push(label);
+    }
+  }
+
+  const interactionChecks = [
+    [
+      "Choices are cleared before the selected path runs",
+      /busy\s*=\s*true;[\s\S]*?clearChoices\(\);[\s\S]*?callback\(\)/
+    ],
+    [
+      "Selected player text is not separately added by the choice button",
+      /Do not add the selected text here/
+    ],
+    [
+      "Selected path is followed through its source node",
+      /follow\(branch\.ids\)/
+    ],
+    [
+      "Repeated nodes are protected within a traversal",
+      /visitedThisRun\.has\(id\)/
+    ],
+    [
+      "Traversal records visited nodes",
+      /visitedThisRun\.add\(id\)/
+    ]
+  ];
+
+  console.log("\nChecking interactive behaviour safeguards:");
+
+  for (const [label, pattern] of interactionChecks) {
     if (pattern.test(code)) {
       console.log(`  PASS: ${label}`);
     } else {
@@ -274,8 +423,6 @@ function auditDialogue(nodes, dictionary) {
     ) {
       explicitTypes.add(type);
     } else {
-      // kim.js displays other node types using its generic system-note
-      // fallback, and continues following their outgoing branches.
       genericTypes.add(type || "(missing type)");
     }
   }
@@ -371,34 +518,34 @@ async function main() {
       totalDuplicates += result.duplicateIds.length;
       totalTranslations += result.missingTranslations.length;
 
-      for (const type of result.reachableByType.keys()) {
+      for (const [type, count] of result.reachableByType) {
         if (
           EXPLICIT_TYPES.has(type) ||
           type.startsWith("Check")
         ) {
-          totalExplicit += result.reachableByType.get(type);
+          totalExplicit += count;
         } else {
-          totalGeneric += result.reachableByType.get(type);
+          totalGeneric += count;
         }
       }
 
       console.log(`  Source nodes: ${result.total}`);
       console.log(`  Conversation starts: ${result.starts}`);
       console.log(`  Reachable nodes: ${result.reachable}`);
-      console.log(
-        `  Explicitly handled dialogue nodes: ${[...result.reachableByType.entries()]
+      console.log(`  Explicitly handled nodes: ${
+        [...result.reachableByType.entries()]
           .filter(([type]) =>
             EXPLICIT_TYPES.has(type) || type.startsWith("Check")
           )
-          .reduce((sum, [, count]) => sum + count, 0)}`
-      );
-      console.log(
-        `  Nodes displayed by generic fallback: ${[...result.reachableByType.entries()]
+          .reduce((sum, [, count]) => sum + count, 0)
+      }`);
+      console.log(`  Generic fallback nodes: ${
+        [...result.reachableByType.entries()]
           .filter(([type]) =>
             !EXPLICIT_TYPES.has(type) && !type.startsWith("Check")
           )
-          .reduce((sum, [, count]) => sum + count, 0)}`
-      );
+          .reduce((sum, [, count]) => sum + count, 0)
+      }`);
 
       if (result.genericTypes.size) {
         console.warn(
@@ -439,7 +586,6 @@ async function main() {
     }
   }
 
-  // Check that each discovered character page is linked from the archive.
   if (fs.existsSync(INDEX_FILE)) {
     const indexHtml = fs.readFileSync(INDEX_FILE, "utf8");
 
@@ -483,7 +629,7 @@ async function main() {
   } else {
     console.log("\nKIM DIALOGUE COVERAGE CHECKS PASSED.");
     console.log(
-      "Every discovered published page was checked against its source, and every reachable node was accounted for by the renderer's explicit handling or generic fallback."
+      "Every discovered published page was checked against its source, and every reachable node was accounted for by explicit handling or generic fallback."
     );
   }
 
