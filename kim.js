@@ -24,6 +24,13 @@
     SCRIPT: "ScriptDialogueNode"
   };
 
+  const CONDITION_TYPES = new Set([
+    TYPE.CHECK_BOOLEAN,
+    TYPE.CHECK_SCRIPT,
+    TYPE.CHECK_MULTI,
+    TYPE.CHECK_COUNTER
+  ]);
+
   const shortType = node => (node?.type || "").split("/").pop();
 
   function decode(node, dictionary) {
@@ -87,10 +94,14 @@
     return element;
   }
 
-  function addMessage(history, speaker, text, className = "") {
+  function addMessage(history, speaker, text, className = "", nodeId = null) {
     const message = createElement("div", `message ${className}`.trim());
-    const name = createElement("span", "speaker", speaker);
 
+    if (nodeId !== null && nodeId !== undefined) {
+      message.dataset.kimNodeId = String(nodeId);
+    }
+
+    const name = createElement("span", "speaker", speaker);
     message.appendChild(name);
 
     const content = createElement("div", "message-text");
@@ -106,31 +117,40 @@
     history.appendChild(createElement("div", "system-note", text));
   }
 
+  /*
+   * Match the source graph's branch priority:
+   * 1. Non-empty Outputs take priority.
+   * 2. Otherwise use TrueNodes and FalseNodes.
+   * 3. Empty branches are not offered as clickable choices.
+   */
   function getNodeBranches(node) {
-    if (Array.isArray(node.Outputs) && node.Outputs.length) {
-      return node.Outputs.map((output, index) => ({
-        label: output.Expression || `Path ${index + 1}`,
-        ids: output.Outgoing || []
-      }));
-    }
+    let branches = [];
 
-    if (
+    if (Array.isArray(node.Outputs) && node.Outputs.length) {
+      branches = node.Outputs.map((output, index) => ({
+        label: output.Expression || `Path ${index + 1}`,
+        ids: Array.isArray(output.Outgoing) ? output.Outgoing : [],
+        kind: "output"
+      }));
+    } else if (
       Array.isArray(node.TrueNodes) ||
       Array.isArray(node.FalseNodes)
     ) {
-      return [
+      branches = [
         {
           label: "Condition is true",
-          ids: node.TrueNodes || []
+          ids: Array.isArray(node.TrueNodes) ? node.TrueNodes : [],
+          kind: "true"
         },
         {
           label: "Condition is false",
-          ids: node.FalseNodes || []
+          ids: Array.isArray(node.FalseNodes) ? node.FalseNodes : [],
+          kind: "false"
         }
       ];
     }
 
-    return [];
+    return branches.filter(branch => branch.ids.length > 0);
   }
 
   function getOutgoing(node) {
@@ -157,6 +177,8 @@
 
     conversation.append(history, choices);
 
+    conversation.dataset.kimStartNodeId = String(start.Id);
+
     let chemistry = 0;
     let steps = 0;
     let finished = false;
@@ -166,10 +188,22 @@
       choices.replaceChildren();
     }
 
-    function showChoice(label, callback) {
+    function showChoice(label, callback, metadata = {}) {
       const button = createElement("button", "choice", `• ${label}`);
 
       button.type = "button";
+
+      button.dataset.kimChoiceKind = metadata.kind || "unknown";
+
+      if (metadata.sourceId !== undefined && metadata.sourceId !== null) {
+        button.dataset.kimChoiceSourceId = String(metadata.sourceId);
+      }
+
+      if (Array.isArray(metadata.targets)) {
+        button.dataset.kimChoiceTargets = JSON.stringify(
+          metadata.targets.map(String)
+        );
+      }
 
       button.addEventListener("click", () => {
         if (busy || finished) return;
@@ -193,15 +227,22 @@
       choices.appendChild(button);
     }
 
-    function showChoices(branches) {
+    function showChoices(branches, sourceNodeId = null) {
       clearChoices();
 
       for (const branch of branches) {
-        showChoice(branch.label, () => {
-          // Do not add the selected text here.
-          // The selected PlayerChoiceDialogueNode displays it once.
-          follow(branch.ids);
-        });
+        showChoice(
+          branch.label,
+          () => {
+            // The selected response is displayed by its own source node.
+            follow(branch.ids);
+          },
+          {
+            kind: branch.kind || "branch",
+            sourceId: sourceNodeId,
+            targets: branch.ids
+          }
+        );
       }
 
       if (!branches.length) {
@@ -225,16 +266,25 @@
         }
 
         if (queue.length > 1) {
-          showChoices(queue.map(id => {
-            const target = byId.get(id);
+          showChoices(
+            queue.map(id => {
+              const target = byId.get(id);
 
-            return {
-              label: target
-                ? decode(target, dictionary)
-                : "Unavailable response",
-              ids: [id]
-            };
-          }));
+              return {
+                label: target
+                  ? decode(target, dictionary)
+                  : "Unavailable response",
+                ids: [id],
+                kind: "outgoing"
+              };
+            })
+          );
+
+          // Record that these buttons came from a multi-target
+          // ordinary connection rather than a conditional node.
+          for (const button of choices.querySelectorAll("button.choice")) {
+            button.dataset.kimChoiceKind = "outgoing";
+          }
 
           return;
         }
@@ -291,7 +341,9 @@
           const message = addMessage(
             history,
             speaker,
-            decode(node, dictionary)
+            decode(node, dictionary),
+            "",
+            node.Id
           );
 
           if (chemistry) {
@@ -317,7 +369,14 @@
         }
 
         if (type === TYPE.PLAYER) {
-          addMessage(history, "You", decode(node, dictionary));
+          addMessage(
+            history,
+            "You",
+            decode(node, dictionary),
+            "",
+            node.Id
+          );
+
           queue = getOutgoing(node);
           continue;
         }
@@ -328,12 +387,7 @@
           continue;
         }
 
-        if (
-          type === TYPE.CHECK_BOOLEAN ||
-          type === TYPE.CHECK_SCRIPT ||
-          type === TYPE.CHECK_MULTI ||
-          type === TYPE.CHECK_COUNTER
-        ) {
+        if (CONDITION_TYPES.has(type)) {
           const branches = getNodeBranches(node);
 
           if (branches.length) {
@@ -346,7 +400,7 @@
                   : "Conditional dialogue";
 
             addSystemNote(history, label);
-            showChoices(branches);
+            showChoices(branches, node.Id);
             return;
           }
 
