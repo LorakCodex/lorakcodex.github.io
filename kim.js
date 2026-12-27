@@ -395,33 +395,25 @@
 
         event.preventDefault();
 
-        // Find every collapsed section needed to reveal the destination.
-        const ancestors = new Set();
+        // Open the collapsed sections containing the destination.
         let current = target;
 
         while (current && current !== list) {
           if (current.tagName === "DETAILS") {
-            ancestors.add(current);
+            current.open = true;
           }
 
           current = current.parentElement;
         }
 
-        // Collapse unrelated sections to keep the dialogue compact.
-        list.querySelectorAll("details").forEach(details => {
-          if (!ancestors.has(details)) {
-            details.open = false;
-          }
-        });
-
-        // Open only the sections containing the destination.
-        ancestors.forEach(details => {
-          details.open = true;
-        });
-
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
+        // Wait for the browser to finish updating the layout before scrolling.
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "center"
+            });
+          });
         });
       });
 
