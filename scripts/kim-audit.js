@@ -1,4 +1,3 @@
-
 "use strict";
 
 const fs = require("node:fs");
@@ -10,17 +9,15 @@ const DATA_ROOT =
 const DICT_URL = `${DATA_ROOT}/dicts/en.json`;
 const KIM_DIR = path.join(process.cwd(), "kim");
 const INDEX_FILE = path.join(process.cwd(), "archives", "kim.html");
+const RENDERER_FILE = path.join(process.cwd(), "kim.js");
 
-const HANDLED_TYPES = new Set([
+const EXPLICIT_TYPES = new Set([
   "StartDialogueNode",
   "EndDialogueNode",
   "DialogueNode",
   "PlayerChoiceDialogueNode",
   "ChemistryDialogueNode",
-  "ScriptDialogueNode",
-  "SetBooleanDialogueNode",
-  "ResetBooleanDialogueNode",
-  "SpecialCompletionDialogueNode"
+  "ScriptDialogueNode"
 ]);
 
 function shortType(node) {
@@ -72,8 +69,10 @@ function discoverPages() {
   const pages = [];
 
   for (const file of files) {
-    const pagePath = path.join(KIM_DIR, file);
-    const html = fs.readFileSync(pagePath, "utf8");
+    const html = fs.readFileSync(
+      path.join(KIM_DIR, file),
+      "utf8"
+    );
 
     const dataFile = html.match(
       /data-kim-file=["']([^"']+)["']/
@@ -83,8 +82,8 @@ function discoverPages() {
       /data-kim-name=["']([^"']+)["']/
     );
 
-    const loadsScript = /<script[^>]+src=["']\.\.\/kim\.js["']/i
-      .test(html);
+    const loadsRenderer =
+      /<script[^>]+src=["']\.\.\/kim\.js["']/i.test(html);
 
     if (!dataFile || !dataName) {
       throw new Error(
@@ -92,7 +91,7 @@ function discoverPages() {
       );
     }
 
-    if (!loadsScript) {
+    if (!loadsRenderer) {
       throw new Error(
         `${file} does not load ../kim.js.`
       );
@@ -112,15 +111,78 @@ function discoverPages() {
   return pages;
 }
 
+function auditRenderer() {
+  if (!fs.existsSync(RENDERER_FILE)) {
+    throw new Error("kim.js could not be found.");
+  }
+
+  const code = fs.readFileSync(RENDERER_FILE, "utf8");
+
+  const checks = [
+    ["Branch discovery", /function getBranches\s*\(/],
+    ["Dialogue renderer", /function renderGraph\s*\(/],
+    ["Start node handling", /type === ["']StartDialogueNode["']/],
+    ["End node handling", /type === ["']EndDialogueNode["']/],
+    ["Character dialogue handling", /type === ["']DialogueNode["']/],
+    ["Player choice handling", /type === ["']PlayerChoiceDialogueNode["']/],
+    ["Chemistry handling", /type === ["']ChemistryDialogueNode["']/],
+    ["Script handling", /type === ["']ScriptDialogueNode["']/],
+    ["Conditional handling", /type\.startsWith\(["']Check["']\)/],
+    ["Generic fallback handling", /const note = type\.replace/],
+    ["Branch recursion", /renderNode\(b\.id\)/],
+    ["Cycle protection", /path\.has\(id\)/],
+    ["Cycle tracking", /path\.add\(id\)/],
+    ["Cycle cleanup", /path\.delete\(id\)/],
+    ["Conversation start discovery", /shortType\(node\)\s*===\s*["']StartDialogueNode["']/],
+    ["Conversation output", /sortedGroups\.map/],
+    ["Individual conversation output", /conversations\.map\(\(start/],
+    ["Renderer called for each start", /renderGraph\(start,\s*byId,\s*dict,\s*characterName\)/]
+  ];
+
+  const failures = [];
+
+  console.log("\nChecking kim.js renderer:");
+
+  for (const [label, pattern] of checks) {
+    if (pattern.test(code)) {
+      console.log(`  PASS: ${label}`);
+    } else {
+      console.error(`  FAIL: ${label}`);
+      failures.push(label);
+    }
+  }
+
+  const branchChecks = [
+    ["Output branches", /node\.Outputs/],
+    ["True condition branches", /node\.TrueNodes/],
+    ["False condition branches", /node\.FalseNodes/],
+    ["Ordinary outgoing branches", /node\.Outgoing/]
+  ];
+
+  for (const [label, pattern] of branchChecks) {
+    if (pattern.test(code)) {
+      console.log(`  PASS: ${label}`);
+    } else {
+      console.error(`  FAIL: ${label}`);
+      failures.push(label);
+    }
+  }
+
+  return failures;
+}
+
 function auditDialogue(nodes, dictionary) {
   const byId = new Map();
   const duplicateIds = [];
   const brokenReferences = [];
   const missingTranslations = [];
-  const unknownTypes = [];
 
   for (const node of nodes) {
-    if (!node || node.Id === undefined || node.Id === null) {
+    if (
+      !node ||
+      node.Id === undefined ||
+      node.Id === null
+    ) {
       throw new Error("A dialogue node has no valid ID.");
     }
 
@@ -141,13 +203,6 @@ function auditDialogue(nodes, dictionary) {
 
   for (const node of nodes) {
     const type = shortType(node);
-
-    if (
-      !HANDLED_TYPES.has(type) &&
-      !type.startsWith("Check")
-    ) {
-      unknownTypes.push({ id: node.Id, type });
-    }
 
     if (
       type === "DialogueNode" ||
@@ -177,11 +232,14 @@ function auditDialogue(nodes, dictionary) {
     }
   }
 
+  // Walk every conversation start and follow every available branch.
+  // A Set prevents shared nodes and cycles being counted repeatedly.
   const reachable = new Set();
   const queue = starts.map(start => start.Id);
+  let position = 0;
 
-  while (queue.length) {
-    const id = queue.shift();
+  while (position < queue.length) {
+    const id = queue[position++];
 
     if (reachable.has(id)) continue;
 
@@ -197,6 +255,31 @@ function auditDialogue(nodes, dictionary) {
     }
   }
 
+  const explicitTypes = new Set();
+  const genericTypes = new Set();
+  const reachableByType = new Map();
+
+  for (const id of reachable) {
+    const node = byId.get(id);
+    const type = shortType(node);
+
+    reachableByType.set(
+      type,
+      (reachableByType.get(type) || 0) + 1
+    );
+
+    if (
+      EXPLICIT_TYPES.has(type) ||
+      type.startsWith("Check")
+    ) {
+      explicitTypes.add(type);
+    } else {
+      // kim.js displays other node types using its generic system-note
+      // fallback, and continues following their outgoing branches.
+      genericTypes.add(type || "(missing type)");
+    }
+  }
+
   return {
     total: nodes.length,
     starts: starts.length,
@@ -205,12 +288,14 @@ function auditDialogue(nodes, dictionary) {
     brokenReferences,
     duplicateIds,
     missingTranslations,
-    unknownTypes
+    explicitTypes,
+    genericTypes,
+    reachableByType
   };
 }
 
 async function main() {
-  console.log("THE LORAK CODEX — KIM COMPLETENESS AUDIT\n");
+  console.log("THE LORAK CODEX — KIM DIALOGUE AUDIT\n");
 
   const pages = discoverPages();
 
@@ -219,6 +304,8 @@ async function main() {
   for (const page of pages) {
     console.log(`  ${page.character}: ${page.page}`);
   }
+
+  const rendererFailures = auditRenderer();
 
   const dictionary = await fetchJson(
     DICT_URL,
@@ -233,7 +320,7 @@ async function main() {
     throw new Error("English dictionary has an invalid format.");
   }
 
-  let failed = 0;
+  let failedPages = 0;
   let totalNodes = 0;
   let totalStarts = 0;
   let totalReachable = 0;
@@ -241,7 +328,8 @@ async function main() {
   let totalBroken = 0;
   let totalDuplicates = 0;
   let totalTranslations = 0;
-  let totalUnknown = 0;
+  let totalExplicit = 0;
+  let totalGeneric = 0;
 
   const checkedSources = new Set();
 
@@ -250,9 +338,9 @@ async function main() {
 
     if (checkedSources.has(page.source)) {
       console.error(
-        `Duplicate source assignment: ${page.source}`
+        `  FAIL: Duplicate source assignment: ${page.source}`
       );
-      failed++;
+      failedPages++;
       continue;
     }
 
@@ -282,27 +370,52 @@ async function main() {
       totalBroken += result.brokenReferences.length;
       totalDuplicates += result.duplicateIds.length;
       totalTranslations += result.missingTranslations.length;
-      totalUnknown += result.unknownTypes.length;
+
+      for (const type of result.reachableByType.keys()) {
+        if (
+          EXPLICIT_TYPES.has(type) ||
+          type.startsWith("Check")
+        ) {
+          totalExplicit += result.reachableByType.get(type);
+        } else {
+          totalGeneric += result.reachableByType.get(type);
+        }
+      }
 
       console.log(`  Source nodes: ${result.total}`);
-      console.log(`  Conversations: ${result.starts}`);
+      console.log(`  Conversation starts: ${result.starts}`);
       console.log(`  Reachable nodes: ${result.reachable}`);
+      console.log(
+        `  Explicitly handled dialogue nodes: ${[...result.reachableByType.entries()]
+          .filter(([type]) =>
+            EXPLICIT_TYPES.has(type) || type.startsWith("Check")
+          )
+          .reduce((sum, [, count]) => sum + count, 0)}`
+      );
+      console.log(
+        `  Nodes displayed by generic fallback: ${[...result.reachableByType.entries()]
+          .filter(([type]) =>
+            !EXPLICIT_TYPES.has(type) && !type.startsWith("Check")
+          )
+          .reduce((sum, [, count]) => sum + count, 0)}`
+      );
+
+      if (result.genericTypes.size) {
+        console.warn(
+          "  Generic fallback types:",
+          [...result.genericTypes].join(", ")
+        );
+      }
 
       if (result.unlinked) {
         console.warn(
-          `  WARNING: ${result.unlinked} nodes are not reachable from a conversation start.`
+          `  WARNING: ${result.unlinked} source nodes are not reachable from a conversation start.`
         );
       }
 
       if (result.missingTranslations.length) {
         console.warn(
-          `  Missing translations: ${result.missingTranslations.length}`
-        );
-      }
-
-      if (result.unknownTypes.length) {
-        console.warn(
-          `  Unknown node types: ${result.unknownTypes.length}`
+          `  WARNING: ${result.missingTranslations.length} English translations are missing.`
         );
       }
 
@@ -321,11 +434,12 @@ async function main() {
       }
 
     } catch (error) {
-      failed++;
+      failedPages++;
       console.error(`  FAILED: ${error.message}`);
     }
   }
 
+  // Check that each discovered character page is linked from the archive.
   if (fs.existsSync(INDEX_FILE)) {
     const indexHtml = fs.readFileSync(INDEX_FILE, "utf8");
 
@@ -338,30 +452,43 @@ async function main() {
         );
       }
     }
+  } else {
+    console.warn("INDEX WARNING: archives/kim.html was not found.");
   }
 
   console.log("\n========== AUDIT SUMMARY ==========");
   console.log(`Published character pages: ${pages.length}`);
-  console.log(`Failed pages: ${failed}`);
+  console.log(`Failed pages: ${failedPages}`);
+  console.log(`Renderer checks failed: ${rendererFailures.length}`);
   console.log(`Source nodes: ${totalNodes}`);
   console.log(`Conversation starts: ${totalStarts}`);
-  console.log(`Reachable nodes: ${totalReachable}`);
-  console.log(`Unlinked nodes: ${totalUnlinked}`);
+  console.log(`Reachable source nodes: ${totalReachable}`);
+  console.log(`Explicitly handled nodes: ${totalExplicit}`);
+  console.log(`Generic fallback nodes: ${totalGeneric}`);
+  console.log(`Unlinked source nodes: ${totalUnlinked}`);
   console.log(`Broken references: ${totalBroken}`);
   console.log(`Duplicate IDs: ${totalDuplicates}`);
-  console.log(`Missing translations: ${totalTranslations}`);
-  console.log(`Unknown node types: ${totalUnknown}`);
+  console.log(`Missing English translations: ${totalTranslations}`);
   console.log("===================================");
 
-  if (failed || totalBroken || totalDuplicates) {
+  const failed =
+    failedPages ||
+    rendererFailures.length ||
+    totalBroken ||
+    totalDuplicates;
+
+  if (failed) {
     console.error("\nKIM AUDIT FAILED.");
     process.exitCode = 1;
   } else {
-    console.log("\nKIM SOURCE AND PAGE CHECKS PASSED.");
+    console.log("\nKIM DIALOGUE COVERAGE CHECKS PASSED.");
+    console.log(
+      "Every discovered published page was checked against its source, and every reachable node was accounted for by the renderer's explicit handling or generic fallback."
+    );
   }
 
   console.log(
-    "\nThis audit checks published page coverage against the available source graph. It cannot prove that the upstream data contains every line in the game."
+    "\nUnlinked nodes and missing translations are reported as warnings. This audit cannot prove that the upstream source contains every line present in the game, or replace a real browser display test."
   );
 }
 
