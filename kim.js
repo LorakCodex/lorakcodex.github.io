@@ -238,8 +238,8 @@
   }
 
   function renderGraph(start, byId, dict, characterName) {
-    const rendered = new Set();
     const path = new Set();
+    let renderOccurrence = 0;
 
     function renderNode(id) {
       const node = byId.get(id);
@@ -249,17 +249,14 @@
       }
 
       const type = shortType(node);
-      const anchor = `node-${start.Id}-${id}`;
+      const anchor = `node-${start.Id}-${id}-${++renderOccurrence}`;
 
       if (path.has(id)) {
         return `<div class="system-note">Circular dialogue reference.</div>`;
       }
 
-      if (rendered.has(id)) {
-        return `<div class="system-note">Shared dialogue: <a class="shared-dialogue-link" href="#${anchor}">jump to the continuation</a>.</div>`;
-      }
-
-      rendered.add(id);
+      // Render shared nodes in each branch instead of linking elsewhere.
+      // This keeps paths readable in place and prevents scroll jumps.
       path.add(id);
 
       const branches = getBranches(node);
@@ -379,46 +376,6 @@
     const list = document.getElementById("kim-conversations");
 
     if (!status || !list) return;
-
-    if (list.dataset.sharedDialogueHandler !== "true") {
-      list.addEventListener("click", event => {
-        const clicked = event.target instanceof Element
-          ? event.target.closest("a.shared-dialogue-link")
-          : null;
-
-        if (!clicked || !list.contains(clicked)) return;
-
-        const targetId = clicked.getAttribute("href")?.slice(1);
-        const target = targetId ? document.getElementById(targetId) : null;
-
-        if (!target || !list.contains(target)) return;
-
-        event.preventDefault();
-
-        // Open the collapsed sections containing the destination.
-        let current = target;
-
-        while (current && current !== list) {
-          if (current.tagName === "DETAILS") {
-            current.open = true;
-          }
-
-          current = current.parentElement;
-        }
-
-        // Wait for the browser to finish updating the layout before scrolling.
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            target.scrollIntoView({
-              behavior: "smooth",
-              block: "center"
-            });
-          });
-        });
-      });
-
-      list.dataset.sharedDialogueHandler = "true";
-    }
 
     try {
       status.textContent = "Loading conversations…";
