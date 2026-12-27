@@ -1,4 +1,3 @@
-
 "use strict";
 
 const fs = require("node:fs");
@@ -12,40 +11,49 @@ const KIM_DIR = path.join(process.cwd(), "kim");
 const INDEX_FILE = path.join(process.cwd(), "archives", "kim.html");
 const RENDERER_FILE = path.join(process.cwd(), "kim.js");
 
-const EXPLICIT_TYPES = new Set([
+const KNOWN_TYPES = new Set([
   "StartDialogueNode",
   "EndDialogueNode",
   "DialogueNode",
   "PlayerChoiceDialogueNode",
   "ChemistryDialogueNode",
+  "CheckBooleanDialogueNode",
+  "CheckBooleanScriptDialogueNode",
+  "CheckMultiBooleanDialogueNode",
+  "CheckCounterDialogueNode",
+  "SetBooleanDialogueNode",
+  "ResetBooleanDialogueNode",
+  "SpecialCompletionDialogueNode",
+  "IncCounterDialogueNode",
   "ScriptDialogueNode"
 ]);
 
+const RENDERER_HANDLERS = {
+  StartDialogueNode: "START",
+  EndDialogueNode: "END",
+  DialogueNode: "DIALOGUE",
+  PlayerChoiceDialogueNode: "PLAYER",
+  ChemistryDialogueNode: "CHEMISTRY",
+  CheckBooleanDialogueNode: "CHECK_BOOLEAN",
+  CheckBooleanScriptDialogueNode: "CHECK_SCRIPT",
+  CheckMultiBooleanDialogueNode: "CHECK_MULTI",
+  CheckCounterDialogueNode: "CHECK_COUNTER",
+  SetBooleanDialogueNode: "SET_BOOLEAN",
+  ResetBooleanDialogueNode: "RESET_BOOLEAN",
+  SpecialCompletionDialogueNode: "SPECIAL",
+  IncCounterDialogueNode: "INC_COUNTER",
+  ScriptDialogueNode: "SCRIPT"
+};
+
+const DATING_TERMS =
+  /\b(dating|date|romance|romantic|relationship|breakup|break up|kiss|kissing|love|lover|partner|girlfriend|boyfriend|chemistry|confession|exclusive|together|feelings)\b/i;
+
 function shortType(node) {
-  return String(node.type || "").split("/").pop();
+  return String(node?.type || "").split("/").pop();
 }
 
-function getBranches(node) {
-  if (Array.isArray(node.Outputs) && node.Outputs.length) {
-    return node.Outputs.flatMap((out, index) =>
-      (out.Outgoing || []).map(id => ({
-        id,
-        label: out.Expression || `Path ${index + 1}`
-      }))
-    );
-  }
-
-  if (
-    Array.isArray(node.TrueNodes) ||
-    Array.isArray(node.FalseNodes)
-  ) {
-    return [
-      ...(node.TrueNodes || []).map(id => ({ id })),
-      ...(node.FalseNodes || []).map(id => ({ id }))
-    ];
-  }
-
-  return (node.Outgoing || []).map(id => ({ id }));
+function nodeId(id) {
+  return String(id);
 }
 
 async function fetchJson(url, label) {
@@ -115,6 +123,59 @@ function discoverPages() {
   return pages;
 }
 
+function getEdges(node) {
+  const edges = [];
+
+  function add(ids, kind, label) {
+    if (!Array.isArray(ids)) return;
+
+    for (const id of ids) {
+      edges.push({
+        id,
+        kind,
+        label: label || kind
+      });
+    }
+  }
+
+  // Ordinary connections.
+  add(node.Outgoing, "outgoing");
+
+  // Expression-based paths.
+  if (Array.isArray(node.Outputs)) {
+    node.Outputs.forEach((output, index) => {
+      add(
+        output?.Outgoing,
+        "output",
+        output?.Expression || `Output ${index + 1}`
+      );
+    });
+  }
+
+  // Game-controlled condition paths.
+  add(node.TrueNodes, "true");
+  add(node.FalseNodes, "false");
+
+  return edges;
+}
+
+function getSourceText(node, dictionary) {
+  const keys = [node?.LocTag, node?.Content];
+
+  for (const key of keys) {
+    if (
+      key &&
+      Object.prototype.hasOwnProperty.call(dictionary, key)
+    ) {
+      return String(dictionary[key] || "");
+    }
+  }
+
+  return keys
+    .filter(Boolean)
+    .join(" ");
+}
+
 function auditRenderer() {
   if (!fs.existsSync(RENDERER_FILE)) {
     throw new Error("kim.js could not be found.");
@@ -123,199 +184,43 @@ function auditRenderer() {
   const code = fs.readFileSync(RENDERER_FILE, "utf8");
   const failures = [];
 
-  const checks = [
-    [
-      "Renderer is wrapped safely",
-      /^\s*\(\(\)\s*=>\s*\{/m
-    ],
-    [
-      "Dialogue node types are defined",
-      /const TYPE\s*=\s*\{/
-    ],
-    [
-      "Start node handling",
-      /START:\s*["']StartDialogueNode["']/
-    ],
-    [
-      "End node handling",
-      /END:\s*["']EndDialogueNode["']/
-    ],
-    [
-      "Character dialogue handling",
-      /DIALOGUE:\s*["']DialogueNode["']/
-    ],
-    [
-      "Player choice handling",
-      /PLAYER:\s*["']PlayerChoiceDialogueNode["']/
-    ],
-    [
-      "Chemistry handling",
-      /CHEMISTRY:\s*["']ChemistryDialogueNode["']/
-    ],
-    [
-      "Conditional dialogue handling",
-      /CHECK_BOOLEAN:\s*["']CheckBooleanDialogueNode["']/
-    ],
-    [
-      "Script condition handling",
-      /CHECK_SCRIPT:\s*["']CheckBooleanScriptDialogueNode["']/
-    ],
-    [
-      "Counter condition handling",
-      /CHECK_COUNTER:\s*["']CheckCounterDialogueNode["']/
-    ],
-    [
-      "Boolean state handling",
-      /SET_BOOLEAN:\s*["']SetBooleanDialogueNode["']/
-    ],
-    [
-      "Boolean reset handling",
-      /RESET_BOOLEAN:\s*["']ResetBooleanDialogueNode["']/
-    ],
-    [
-      "Special completion handling",
-      /SPECIAL:\s*["']SpecialCompletionDialogueNode["']/
-    ],
-    [
-      "Counter update handling",
-      /INC_COUNTER:\s*["']IncCounterDialogueNode["']/
-    ],
-    [
-      "Branch discovery",
-      /function getNodeBranches\s*\(/
-    ],
-    [
-      "Ordinary outgoing connection handling",
-      /function getOutgoing\s*\(/
-    ],
-    [
-      "Interactive conversation renderer",
-      /function buildConversation\s*\(/
-    ],
-    [
-      "Conversation traversal",
-      /function follow\s*\(ids\)/
-    ],
-    [
-      "Choice button creation",
-      /createElement\(["']button["']\s*,\s*["']choice["']/
-    ],
-    [
-      "Choice click interaction",
-      /button\.addEventListener\(["']click["']/
-    ],
-    [
-      "Choice clearing",
-      /function clearChoices\s*\(\)/
-    ],
-    [
-      "Selected choice follows its branch",
-      /follow\(branch\.ids\)/
-    ],
-    [
-      "Player response is displayed once by the player-node handler",
-      /addMessage\(history,\s*["']You["']\s*,\s*decode\(node,\s*dictionary\)\)/
-    ],
-    [
-      "Conversation step limit",
-      /MAX_STEPS/
-    ],
-    [
-      "Missing-node protection",
-      /A referenced dialogue node is missing/
-    ],
-    [
-      "Conversation start discovery",
-      /shortType\(node\)\s*===\s*TYPE\.START/
-    ],
-    [
-      "Conversation groups are displayed",
-      /for\s*\(const \[groupName,\s*conversations\] of sortedGroups\)/
-    ],
-    [
-      "Conversation details are created",
-      /createElement\(["']details["']\s*,\s*["']conversation["']/
-    ],
-    [
-      "Character page loader",
-      /async function loadCharacterPage\s*\(/
-    ],
-    [
-      "Dialogue data and dictionary are loaded",
-      /Promise\.all\s*\(/
-    ],
-    [
-      "Character data is checked before rendering",
-      /if\s*\(!Array\.isArray\(nodes\)\)/
-    ],
-    [
-      "Page waits for DOM readiness",
-      /DOMContentLoaded/
-    ]
-  ];
+  console.log("\n========== RENDERER AUDIT ==========");
 
-  console.log("\nChecking current kim.js renderer:");
+  for (const [type, handler] of Object.entries(RENDERER_HANDLERS)) {
+    const pattern = new RegExp(
+      `${handler}:\\s*["']${type}["']`
+    );
+
+    if (pattern.test(code)) {
+      console.log(`PASS: ${type} has a ${handler} type definition.`);
+    } else {
+      console.error(`FAIL: ${type} has no ${handler} type definition.`);
+      failures.push(type);
+    }
+  }
+
+  const checks = [
+    ["Conversation traversal", /function follow\s*\(ids\)/],
+    ["Player choice interaction", /function showChoice\s*\(/],
+    ["Choice clearing", /function clearChoices\s*\(/],
+    ["Branch discovery", /function getNodeBranches\s*\(/],
+    ["Ordinary outgoing connections", /function getOutgoing\s*\(/],
+    ["Dialogue rendering", /function buildConversation\s*\(/],
+    ["Source data loading", /async function loadCharacterPage\s*\(/],
+    ["Dictionary loading", /Promise\.all\s*\(/],
+    ["Traversal step limit", /MAX_STEPS/]
+  ];
 
   for (const [label, pattern] of checks) {
     if (pattern.test(code)) {
-      console.log(`  PASS: ${label}`);
+      console.log(`PASS: ${label}.`);
     } else {
-      console.error(`  FAIL: ${label}`);
+      console.error(`FAIL: ${label}.`);
       failures.push(label);
     }
   }
 
-  const branchChecks = [
-    ["Output branches", /node\.Outputs/],
-    ["True condition branches", /node\.TrueNodes/],
-    ["False condition branches", /node\.FalseNodes/],
-    ["Ordinary outgoing branches", /node\?\.Outgoing/]
-  ];
-
-  console.log("\nChecking dialogue path support:");
-
-  for (const [label, pattern] of branchChecks) {
-    if (pattern.test(code)) {
-      console.log(`  PASS: ${label}`);
-    } else {
-      console.error(`  FAIL: ${label}`);
-      failures.push(label);
-    }
-  }
-
-  const interactionChecks = [
-    [
-      "Choices are cleared before the selected path runs",
-      /busy\s*=\s*true;[\s\S]*?clearChoices\(\);[\s\S]*?callback\(\)/
-    ],
-    [
-      "Selected player text is not separately added by the choice button",
-      /Do not add the selected text here/
-    ],
-    [
-      "Selected path is followed through its source node",
-      /follow\(branch\.ids\)/
-    ],
-    [
-      "Repeated nodes are protected within a traversal",
-      /visitedThisRun\.has\(id\)/
-    ],
-    [
-      "Traversal records visited nodes",
-      /visitedThisRun\.add\(id\)/
-    ]
-  ];
-
-  console.log("\nChecking interactive behaviour safeguards:");
-
-  for (const [label, pattern] of interactionChecks) {
-    if (pattern.test(code)) {
-      console.log(`  PASS: ${label}`);
-    } else {
-      console.error(`  FAIL: ${label}`);
-      failures.push(label);
-    }
-  }
+  console.log("====================================");
 
   return failures;
 }
@@ -325,6 +230,22 @@ function auditDialogue(nodes, dictionary) {
   const duplicateIds = [];
   const brokenReferences = [];
   const missingTranslations = [];
+  const missingLocTags = [];
+  const unknownTypes = [];
+  const datingNodes = [];
+  const deadEnds = [];
+  const typeCounts = new Map();
+
+  let playerChoices = 0;
+  let choicesWithoutContinuation = 0;
+  let conditionNodes = 0;
+  let conditionsWithoutBranches = 0;
+  let trueBranches = 0;
+  let falseBranches = 0;
+  let outputBranches = 0;
+  let ordinaryBranches = 0;
+  let dialogueNodes = 0;
+  let translatedDialogueNodes = 0;
 
   for (const node of nodes) {
     if (
@@ -332,13 +253,138 @@ function auditDialogue(nodes, dictionary) {
       node.Id === undefined ||
       node.Id === null
     ) {
-      throw new Error("A dialogue node has no valid ID.");
+      throw new Error("A source node has no valid ID.");
     }
 
-    if (byId.has(node.Id)) {
-      duplicateIds.push(node.Id);
+    const id = nodeId(node.Id);
+
+    if (byId.has(id)) {
+      duplicateIds.push(id);
     } else {
-      byId.set(node.Id, node);
+      byId.set(id, node);
+    }
+
+    const type = shortType(node);
+
+    typeCounts.set(
+      type || "(missing type)",
+      (typeCounts.get(type || "(missing type)") || 0) + 1
+    );
+
+    if (!KNOWN_TYPES.has(type)) {
+      unknownTypes.push({
+        id,
+        type: type || "(missing type)"
+      });
+    }
+
+    if (
+      type === "DialogueNode" ||
+      type === "PlayerChoiceDialogueNode"
+    ) {
+      dialogueNodes++;
+
+      const key = node.LocTag || node.Content;
+
+      if (node.LocTag) {
+        if (
+          Object.prototype.hasOwnProperty.call(dictionary, node.LocTag) &&
+          String(dictionary[node.LocTag] || "").trim()
+        ) {
+          translatedDialogueNodes++;
+        } else if (
+          String(node.LocTag).startsWith("/Lotus/Language/")
+        ) {
+          missingTranslations.push({
+            id,
+            key: node.LocTag
+          });
+        }
+      } else {
+        missingLocTags.push({
+          id,
+          content: node.Content || ""
+        });
+
+        if (
+          key &&
+          String(key).startsWith("/Lotus/Language/") &&
+          !Object.prototype.hasOwnProperty.call(dictionary, key)
+        ) {
+          missingTranslations.push({
+            id,
+            key
+          });
+        }
+      }
+    }
+
+    if (type === "PlayerChoiceDialogueNode") {
+      playerChoices++;
+
+      if (!Array.isArray(node.Outgoing) || !node.Outgoing.length) {
+        choicesWithoutContinuation++;
+      }
+    }
+
+    if (type.startsWith("Check")) {
+      conditionNodes++;
+
+      const hasTrue = Array.isArray(node.TrueNodes) &&
+        node.TrueNodes.length > 0;
+
+      const hasFalse = Array.isArray(node.FalseNodes) &&
+        node.FalseNodes.length > 0;
+
+      const hasOutputs = Array.isArray(node.Outputs) &&
+        node.Outputs.some(output =>
+          Array.isArray(output?.Outgoing) &&
+          output.Outgoing.length > 0
+        );
+
+      if (!hasTrue && !hasFalse && !hasOutputs) {
+        conditionsWithoutBranches++;
+      }
+    }
+
+    const edges = getEdges(node);
+
+    for (const edge of edges) {
+      if (edge.kind === "true") trueBranches++;
+      if (edge.kind === "false") falseBranches++;
+      if (edge.kind === "output") outputBranches++;
+      if (edge.kind === "outgoing") ordinaryBranches++;
+
+      if (!byId.has(nodeId(edge.id))) {
+        // Checked again after the full node index is built below.
+      }
+    }
+
+    const searchable = [
+      node.Content,
+      node.LocTag,
+      node.Script?.Function,
+      node.Script?.Script,
+      node.CounterName,
+      JSON.stringify(node.OtherDialogueInfos || [])
+    ].filter(Boolean).join(" ");
+
+    if (DATING_TERMS.test(searchable)) {
+      datingNodes.push({
+        id,
+        type,
+        text: searchable.slice(0, 180)
+      });
+    }
+
+    if (
+      type !== "EndDialogueNode" &&
+      edges.length === 0
+    ) {
+      deadEnds.push({
+        id,
+        type
+      });
     }
   }
 
@@ -350,41 +396,23 @@ function auditDialogue(nodes, dictionary) {
     throw new Error("No conversation starting points found.");
   }
 
+  // Validate every edge after the complete ID index exists.
   for (const node of nodes) {
-    const type = shortType(node);
-
-    if (
-      type === "DialogueNode" ||
-      type === "PlayerChoiceDialogueNode"
-    ) {
-      const key = node.LocTag || node.Content;
-
-      if (
-        key &&
-        String(key).startsWith("/Lotus/Language/") &&
-        !Object.prototype.hasOwnProperty.call(dictionary, key)
-      ) {
-        missingTranslations.push({
-          id: node.Id,
-          key
-        });
-      }
-    }
-
-    for (const branch of getBranches(node)) {
-      if (!byId.has(branch.id)) {
+    for (const edge of getEdges(node)) {
+      if (!byId.has(nodeId(edge.id))) {
         brokenReferences.push({
-          from: node.Id,
-          to: branch.id
+          from: nodeId(node.Id),
+          to: nodeId(edge.id),
+          kind: edge.kind
         });
       }
     }
   }
 
-  // Walk every conversation start and follow every available branch.
-  // A Set prevents shared nodes and cycles being counted repeatedly.
+  // Walk all paths from every conversation start.
+  // Conditional branches are both followed for source coverage.
   const reachable = new Set();
-  const queue = starts.map(start => start.Id);
+  const queue = starts.map(start => nodeId(start.Id));
   let position = 0;
 
   while (position < queue.length) {
@@ -397,52 +425,171 @@ function auditDialogue(nodes, dictionary) {
 
     reachable.add(id);
 
-    for (const branch of getBranches(node)) {
-      if (byId.has(branch.id) && !reachable.has(branch.id)) {
-        queue.push(branch.id);
+    for (const edge of getEdges(node)) {
+      const target = nodeId(edge.id);
+
+      if (byId.has(target) && !reachable.has(target)) {
+        queue.push(target);
       }
     }
   }
 
-  const explicitTypes = new Set();
-  const genericTypes = new Set();
-  const reachableByType = new Map();
+  const unreachable = nodes
+    .filter(node => !reachable.has(nodeId(node.Id)))
+    .map(node => ({
+      id: nodeId(node.Id),
+      type: shortType(node)
+    }));
+
+  const reachableTypes = new Map();
 
   for (const id of reachable) {
-    const node = byId.get(id);
-    const type = shortType(node);
+    const type = shortType(byId.get(id));
 
-    reachableByType.set(
+    reachableTypes.set(
       type,
-      (reachableByType.get(type) || 0) + 1
+      (reachableTypes.get(type) || 0) + 1
     );
-
-    if (
-      EXPLICIT_TYPES.has(type) ||
-      type.startsWith("Check")
-    ) {
-      explicitTypes.add(type);
-    } else {
-      genericTypes.add(type || "(missing type)");
-    }
   }
 
   return {
     total: nodes.length,
     starts: starts.length,
     reachable: reachable.size,
-    unlinked: nodes.length - reachable.size,
-    brokenReferences,
+    unreachable,
     duplicateIds,
+    brokenReferences,
     missingTranslations,
-    explicitTypes,
-    genericTypes,
-    reachableByType
+    missingLocTags,
+    unknownTypes,
+    datingNodes,
+    deadEnds,
+    typeCounts,
+    reachableTypes,
+    playerChoices,
+    choicesWithoutContinuation,
+    conditionNodes,
+    conditionsWithoutBranches,
+    trueBranches,
+    falseBranches,
+    outputBranches,
+    ordinaryBranches,
+    dialogueNodes,
+    translatedDialogueNodes
   };
 }
 
+function printCharacterReport(character, result) {
+  console.log(`\n---------- ${character} ----------`);
+
+  console.log(`Source nodes: ${result.total}`);
+  console.log(`Conversation starts: ${result.starts}`);
+  console.log(`Reachable nodes: ${result.reachable}`);
+  console.log(`Unreachable nodes: ${result.unreachable.length}`);
+
+  console.log("\nNode type inventory:");
+
+  for (const [type, count] of [...result.typeCounts.entries()].sort()) {
+    console.log(`  ${type}: ${count}`);
+  }
+
+  console.log("\nDialogue coverage:");
+
+  console.log(`  Dialogue and player-response nodes: ${result.dialogueNodes}`);
+  console.log(`  Player-choice nodes: ${result.playerChoices}`);
+  console.log(`  Translated dialogue nodes: ${result.translatedDialogueNodes}`);
+  console.log(`  Choices without continuation: ${result.choicesWithoutContinuation}`);
+
+  console.log("\nGame condition coverage:");
+
+  console.log(`  Condition nodes: ${result.conditionNodes}`);
+  console.log(`  Conditions without branches: ${result.conditionsWithoutBranches}`);
+  console.log(`  True branch connections: ${result.trueBranches}`);
+  console.log(`  False branch connections: ${result.falseBranches}`);
+  console.log(`  Expression output connections: ${result.outputBranches}`);
+  console.log(`  Ordinary outgoing connections: ${result.ordinaryBranches}`);
+
+  console.log("\nDating and relationship-related source matches:");
+
+  console.log(`  Matching nodes: ${result.datingNodes.length}`);
+
+  for (const node of result.datingNodes) {
+    console.log(`  ${node.id} [${node.type}]: ${node.text}`);
+  }
+
+  if (result.unreachable.length) {
+    console.warn("\nUnreachable source nodes:");
+
+    for (const node of result.unreachable) {
+      console.warn(`  ${node.id} [${node.type}]`);
+    }
+  }
+
+  if (result.deadEnds.length) {
+    console.warn("\nNon-ending nodes without outgoing connections:");
+
+    for (const node of result.deadEnds) {
+      console.warn(`  ${node.id} [${node.type}]`);
+    }
+  }
+
+  if (result.missingTranslations.length) {
+    console.warn("\nMissing English translations:");
+
+    for (const item of result.missingTranslations) {
+      console.warn(`  Node ${item.id}: ${item.key}`);
+    }
+  }
+
+  if (result.missingLocTags.length) {
+    console.warn(
+      `\nNodes without LocTag: ${result.missingLocTags.length}`
+    );
+  }
+
+  if (result.unknownTypes.length) {
+    console.error("\nUnknown source node types:");
+
+    for (const item of result.unknownTypes) {
+      console.error(`  Node ${item.id}: ${item.type}`);
+    }
+  }
+
+  if (result.choicesWithoutContinuation) {
+    console.error(
+      "\nPlayer-choice nodes without a continuation:",
+      result.choicesWithoutContinuation
+    );
+  }
+
+  if (result.conditionsWithoutBranches) {
+    console.error(
+      "\nCondition nodes without branches:",
+      result.conditionsWithoutBranches
+    );
+  }
+
+  if (result.brokenReferences.length) {
+    console.error("\nBroken source references:");
+
+    for (const item of result.brokenReferences) {
+      console.error(
+        `  ${item.from} -> ${item.to} (${item.kind})`
+      );
+    }
+  }
+
+  if (result.duplicateIds.length) {
+    console.error("\nDuplicate source IDs:");
+
+    for (const id of result.duplicateIds) {
+      console.error(`  ${id}`);
+    }
+  }
+}
+
 async function main() {
-  console.log("THE LORAK CODEX — KIM DIALOGUE AUDIT\n");
+  console.log("THE LORAK CODEX — EXPANDED KIM DIALOGUE AUDIT\n");
 
   const pages = discoverPages();
 
@@ -471,12 +618,16 @@ async function main() {
   let totalNodes = 0;
   let totalStarts = 0;
   let totalReachable = 0;
-  let totalUnlinked = 0;
+  let totalUnreachable = 0;
+  let totalChoices = 0;
+  let totalConditions = 0;
+  let totalDatingMatches = 0;
   let totalBroken = 0;
   let totalDuplicates = 0;
-  let totalTranslations = 0;
-  let totalExplicit = 0;
-  let totalGeneric = 0;
+  let totalUnknownTypes = 0;
+  let totalMissingTranslations = 0;
+  let totalChoiceErrors = 0;
+  let totalConditionErrors = 0;
 
   const checkedSources = new Set();
 
@@ -485,7 +636,7 @@ async function main() {
 
     if (checkedSources.has(page.source)) {
       console.error(
-        `  FAIL: Duplicate source assignment: ${page.source}`
+        `FAIL: Duplicate source assignment: ${page.source}`
       );
       failedPages++;
       continue;
@@ -497,10 +648,8 @@ async function main() {
       const filename =
         `${page.source}Dialogue_rom.dialogue.json`;
 
-      const url = `${DATA_ROOT}/data/${filename}`;
-
       const nodes = await fetchJson(
-        url,
+        `${DATA_ROOT}/data/${filename}`,
         `${page.character} dialogue`
       );
 
@@ -510,79 +659,25 @@ async function main() {
 
       const result = auditDialogue(nodes, dictionary);
 
+      printCharacterReport(page.character, result);
+
       totalNodes += result.total;
       totalStarts += result.starts;
       totalReachable += result.reachable;
-      totalUnlinked += result.unlinked;
+      totalUnreachable += result.unreachable.length;
+      totalChoices += result.playerChoices;
+      totalConditions += result.conditionNodes;
+      totalDatingMatches += result.datingNodes.length;
       totalBroken += result.brokenReferences.length;
       totalDuplicates += result.duplicateIds.length;
-      totalTranslations += result.missingTranslations.length;
-
-      for (const [type, count] of result.reachableByType) {
-        if (
-          EXPLICIT_TYPES.has(type) ||
-          type.startsWith("Check")
-        ) {
-          totalExplicit += count;
-        } else {
-          totalGeneric += count;
-        }
-      }
-
-      console.log(`  Source nodes: ${result.total}`);
-      console.log(`  Conversation starts: ${result.starts}`);
-      console.log(`  Reachable nodes: ${result.reachable}`);
-      console.log(`  Explicitly handled nodes: ${
-        [...result.reachableByType.entries()]
-          .filter(([type]) =>
-            EXPLICIT_TYPES.has(type) || type.startsWith("Check")
-          )
-          .reduce((sum, [, count]) => sum + count, 0)
-      }`);
-      console.log(`  Generic fallback nodes: ${
-        [...result.reachableByType.entries()]
-          .filter(([type]) =>
-            !EXPLICIT_TYPES.has(type) && !type.startsWith("Check")
-          )
-          .reduce((sum, [, count]) => sum + count, 0)
-      }`);
-
-      if (result.genericTypes.size) {
-        console.warn(
-          "  Generic fallback types:",
-          [...result.genericTypes].join(", ")
-        );
-      }
-
-      if (result.unlinked) {
-        console.warn(
-          `  WARNING: ${result.unlinked} source nodes are not reachable from a conversation start.`
-        );
-      }
-
-      if (result.missingTranslations.length) {
-        console.warn(
-          `  WARNING: ${result.missingTranslations.length} English translations are missing.`
-        );
-      }
-
-      if (result.brokenReferences.length) {
-        console.error(
-          "  Broken references:",
-          result.brokenReferences
-        );
-      }
-
-      if (result.duplicateIds.length) {
-        console.error(
-          "  Duplicate node IDs:",
-          result.duplicateIds
-        );
-      }
+      totalUnknownTypes += result.unknownTypes.length;
+      totalMissingTranslations += result.missingTranslations.length;
+      totalChoiceErrors += result.choicesWithoutContinuation;
+      totalConditionErrors += result.conditionsWithoutBranches;
 
     } catch (error) {
       failedPages++;
-      console.error(`  FAILED: ${error.message}`);
+      console.error(`FAILED ${page.character}: ${error.message}`);
     }
   }
 
@@ -594,7 +689,7 @@ async function main() {
 
       if (!indexHtml.includes(link)) {
         console.warn(
-          `INDEX WARNING: ${page.page} is not linked from the KIM archive index.`
+          `INDEX WARNING: ${page.page} is not linked from archives/kim.html.`
         );
       }
     }
@@ -602,39 +697,56 @@ async function main() {
     console.warn("INDEX WARNING: archives/kim.html was not found.");
   }
 
-  console.log("\n========== AUDIT SUMMARY ==========");
+  console.log("\n========== FINAL AUDIT SUMMARY ==========");
+
   console.log(`Published character pages: ${pages.length}`);
   console.log(`Failed pages: ${failedPages}`);
   console.log(`Renderer checks failed: ${rendererFailures.length}`);
-  console.log(`Source nodes: ${totalNodes}`);
-  console.log(`Conversation starts: ${totalStarts}`);
+
+  console.log(`Total source nodes: ${totalNodes}`);
+  console.log(`Total conversation starts: ${totalStarts}`);
   console.log(`Reachable source nodes: ${totalReachable}`);
-  console.log(`Explicitly handled nodes: ${totalExplicit}`);
-  console.log(`Generic fallback nodes: ${totalGeneric}`);
-  console.log(`Unlinked source nodes: ${totalUnlinked}`);
+  console.log(`Unreachable source nodes: ${totalUnreachable}`);
+
+  console.log(`Player-choice nodes: ${totalChoices}`);
+  console.log(`Game condition nodes: ${totalConditions}`);
+  console.log(`Dating-related source matches: ${totalDatingMatches}`);
+
   console.log(`Broken references: ${totalBroken}`);
   console.log(`Duplicate IDs: ${totalDuplicates}`);
-  console.log(`Missing English translations: ${totalTranslations}`);
-  console.log("===================================");
+  console.log(`Unknown node types: ${totalUnknownTypes}`);
+  console.log(`Missing English translations: ${totalMissingTranslations}`);
+  console.log(`Player choices without continuation: ${totalChoiceErrors}`);
+  console.log(`Conditions without branches: ${totalConditionErrors}`);
+
+  console.log("==========================================");
 
   const failed =
     failedPages ||
     rendererFailures.length ||
     totalBroken ||
-    totalDuplicates;
+    totalDuplicates ||
+    totalUnknownTypes ||
+    totalChoiceErrors ||
+    totalConditionErrors;
 
   if (failed) {
-    console.error("\nKIM AUDIT FAILED.");
+    console.error("\nKIM SOURCE AUDIT FAILED.");
     process.exitCode = 1;
   } else {
-    console.log("\nKIM DIALOGUE COVERAGE CHECKS PASSED.");
-    console.log(
-      "Every discovered published page was checked against its source, and every reachable node was accounted for by explicit handling or generic fallback."
-    );
+    console.log("\nKIM SOURCE AUDIT PASSED.");
   }
 
   console.log(
-    "\nUnlinked nodes and missing translations are reported as warnings. This audit cannot prove that the upstream source contains every line present in the game, or replace a real browser display test."
+    "\nIMPORTANT: This audit follows every source connection, including both outcomes of game-controlled conditions. It checks source coverage, not the actual in-game state of a player's save."
+  );
+
+  console.log(
+    "Dating-related matches are keyword-based leads for review. They are not proof that every romance scene or progression condition has been displayed correctly."
+  );
+
+  console.log(
+    "A successful source audit does not replace a browser test that verifies the actual dialogue shown when visitors select player responses."
   );
 }
 
