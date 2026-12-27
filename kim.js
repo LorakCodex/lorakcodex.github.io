@@ -5,8 +5,28 @@
   const DATA_ROOT = "https://raw.githubusercontent.com/Sainan/warframe-kim-dialogues/senpai";
   const DICT_URL = `${DATA_ROOT}/dicts/en.json`;
   const META_ROOT = `${DATA_ROOT}/metadata`;
+  const MAX_STEPS = 10000;
 
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+  const TYPE = {
+    START: "StartDialogueNode",
+    END: "EndDialogueNode",
+    DIALOGUE: "DialogueNode",
+    PLAYER: "PlayerChoiceDialogueNode",
+    CHEMISTRY: "ChemistryDialogueNode",
+    CHECK_BOOLEAN: "CheckBooleanDialogueNode",
+    CHECK_SCRIPT: "CheckBooleanScriptDialogueNode",
+    CHECK_MULTI: "CheckMultiBooleanDialogueNode",
+    CHECK_COUNTER: "CheckCounterDialogueNode",
+    SET_BOOLEAN: "SetBooleanDialogueNode",
+    RESET_BOOLEAN: "ResetBooleanDialogueNode",
+    SPECIAL: "SpecialCompletionDialogueNode",
+    INC_COUNTER: "IncCounterDialogueNode",
+    SCRIPT: "ScriptDialogueNode"
+  };
+
+  const shortType = node => (node?.type || "").split("/").pop();
+
+  const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -14,19 +34,19 @@
     "'": "&#39;"
   }[ch]));
 
-  const shortType = node => (node.type || "").split("/").pop();
+  function decode(node, dictionary) {
+    const keys = [node?.LocTag, node?.Content];
 
-  const decode = (node, dict) => {
-    if (node?.LocTag && Object.prototype.hasOwnProperty.call(dict, node.LocTag)) {
-      return dict[node.LocTag];
+    for (const key of keys) {
+      if (key && Object.prototype.hasOwnProperty.call(dictionary, key)) {
+        return dictionary[key];
+      }
     }
 
-    if (node?.Content && Object.prototype.hasOwnProperty.call(dict, node.Content)) {
-      return dict[node.Content];
-    }
-
-    if (node?.Content && !String(node.Content).startsWith("/Lotus/Language/")) {
-      return node.Content;
+    for (const key of keys) {
+      if (key && !String(key).startsWith("/Lotus/Language/")) {
+        return key;
+      }
     }
 
     if (node?.LocTag || node?.Content) {
@@ -34,56 +54,14 @@
     }
 
     return "";
-  };
-
-  function hasMissingTranslation(node, dict) {
-    const type = shortType(node);
-
-    if (type !== "DialogueNode" && type !== "PlayerChoiceDialogueNode") {
-      return false;
-    }
-
-    const key = node.LocTag || node.Content;
-
-    return Boolean(
-      key &&
-      String(key).startsWith("/Lotus/Language/") &&
-      !Object.prototype.hasOwnProperty.call(dict, key)
-    );
-  }
-
-  function getBranches(node) {
-    if (Array.isArray(node.Outputs) && node.Outputs.length) {
-      return node.Outputs.flatMap((out, i) =>
-        (out.Outgoing || []).map(id => ({
-          id,
-          label: out.Expression || `Path ${i + 1}`
-        }))
-      );
-    }
-
-    if (Array.isArray(node.TrueNodes) || Array.isArray(node.FalseNodes)) {
-      return [
-        ...(node.TrueNodes || []).map(id => ({
-          id,
-          label: "Condition is true"
-        })),
-        ...(node.FalseNodes || []).map(id => ({
-          id,
-          label: "Condition is false"
-        }))
-      ];
-    }
-
-    return (node.Outgoing || []).map(id => ({
-      id,
-      label: ""
-    }));
   }
 
   function inferSpeaker(node, fallback) {
-    const tag = node?.LocTag || "";
-    const match = tag.match(/(?:Txt|Message)([A-Za-z]+)_/);
+    if (node?.Speaker) {
+      return node.Speaker;
+    }
+
+    const match = String(node?.LocTag || "").match(/(?:Txt|Message)([A-Za-z]+)_/);
 
     if (!match) return fallback;
 
@@ -110,8 +88,67 @@
     return names[match[1]] || fallback;
   }
 
+  function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+
+    return element;
+  }
+
+  function addMessage(history, speaker, text, className = "") {
+    const message = createElement("div", `message ${className}`.trim());
+    const name = createElement("span", "speaker", speaker);
+
+    message.appendChild(name);
+
+    const content = createElement("div", "message-text");
+    content.textContent = text || "\u200b";
+    message.appendChild(content);
+
+    history.appendChild(message);
+
+    return message;
+  }
+
+  function addSystemNote(history, text) {
+    history.appendChild(createElement("div", "system-note", text));
+  }
+
+  function getNodeBranches(node) {
+    if (Array.isArray(node.Outputs) && node.Outputs.length) {
+      return node.Outputs.map((output, index) => ({
+        label: output.Expression || `Path ${index + 1}`,
+        ids: output.Outgoing || []
+      }));
+    }
+
+    if (
+      Array.isArray(node.TrueNodes) ||
+      Array.isArray(node.FalseNodes)
+    ) {
+      return [
+        {
+          label: "Condition is true",
+          ids: node.TrueNodes || []
+        },
+        {
+          label: "Condition is false",
+          ids: node.FalseNodes || []
+        }
+      ];
+    }
+
+    return [];
+  }
+
+  function getOutgoing(node) {
+    return Array.isArray(node?.Outgoing) ? node.Outgoing : [];
+  }
+
   function rankLabel(id) {
-    const match = String(id).match(/Rank(\d+)/i);
+    const match = String(id || "").match(/Rank(\d+)/i);
 
     return match
       ? `Chemistry Rank ${match[1]}`
@@ -119,251 +156,297 @@
   }
 
   function conversationNumber(start) {
-    const content = String(start.Content || "");
-    const match = content.match(/Convo(\d+)/i);
-
+    const match = String(start.Content || "").match(/Convo(\d+)/i);
     return match ? Number(match[1]) : Infinity;
   }
 
-  function auditDialogue(nodes, starts, byId, dict) {
-    const reachable = new Set();
-    const missingReferences = [];
-    const missingTranslations = [];
-    const unknownTypes = [];
+  function buildConversation(start, byId, dictionary, characterName) {
+    const conversation = createElement("div", "conversation-body");
+    const history = createElement("div", "conversation-history");
+    const choices = createElement("div", "conversation-choices");
 
-    const handledTypes = new Set([
-      "StartDialogueNode",
-      "EndDialogueNode",
-      "DialogueNode",
-      "PlayerChoiceDialogueNode",
-      "ChemistryDialogueNode",
-      "ScriptDialogueNode",
-      "SetBooleanDialogueNode",
-      "ResetBooleanDialogueNode",
-      "SpecialCompletionDialogueNode"
-    ]);
+    conversation.append(history, choices);
 
-    for (const node of nodes) {
-      const type = shortType(node);
+    let chemistry = 0;
+    let steps = 0;
+    let finished = false;
+    let busy = false;
 
-      if (!handledTypes.has(type) && !type.startsWith("Check")) {
-        unknownTypes.push({ id: node.Id, type });
-      }
+    function clearChoices() {
+      choices.replaceChildren();
+    }
 
-      if (hasMissingTranslation(node, dict)) {
-        missingTranslations.push({
-          id: node.Id,
-          tag: node.LocTag || node.Content
+    function showChoice(label, callback) {
+      const button = createElement("button", "choice", `• ${label}`);
+
+      button.type = "button";
+      button.addEventListener("click", () => {
+        if (busy || finished) return;
+
+        busy = true;
+        clearChoices();
+
+        try {
+          callback();
+        } catch (error) {
+          addSystemNote(history, `This conversation path could not continue: ${error.message}`);
+          finished = true;
+        } finally {
+          busy = false;
+        }
+      });
+
+      choices.appendChild(button);
+    }
+
+    function showChoices(branches) {
+      clearChoices();
+
+      for (const branch of branches) {
+        showChoice(branch.label, () => {
+          addMessage(history, "You", branch.label);
+          follow(branch.ids);
         });
       }
 
-      for (const branch of getBranches(node)) {
-        if (!byId.has(branch.id)) {
-          missingReferences.push({
-            from: node.Id,
-            to: branch.id
-          });
-        }
+      if (!branches.length) {
+        finished = true;
+        addSystemNote(history, "No further conversation paths are available.");
       }
     }
 
-    const queue = starts.map(start => start.Id);
+    function showNodeChoices(node) {
+      const outgoing = getOutgoing(node);
 
-    while (queue.length) {
-      const id = queue.shift();
+      if (outgoing.length === 1) {
+        follow(outgoing);
+        return;
+      }
 
-      if (reachable.has(id)) continue;
+      if (outgoing.length > 1) {
+        showChoices(outgoing.map(id => {
+          const target = byId.get(id);
 
-      const node = byId.get(id);
-      if (!node) continue;
+          return {
+            label: target ? decode(target, dictionary) : "Unavailable response",
+            ids: [id]
+          };
+        }));
 
-      reachable.add(id);
+        return;
+      }
 
-      for (const branch of getBranches(node)) {
-        if (byId.has(branch.id) && !reachable.has(branch.id)) {
-          queue.push(branch.id);
+      finished = true;
+      addSystemNote(history, "End of conversation.");
+    }
+
+    function follow(ids) {
+      let queue = [...ids];
+      const visitedThisRun = new Set();
+
+      while (queue.length && !finished) {
+        if (++steps > MAX_STEPS) {
+          addSystemNote(history, "Conversation stopped to prevent an endless source loop.");
+          finished = true;
+          return;
         }
+
+        if (queue.length > 1) {
+          showChoices(queue.map(id => {
+            const target = byId.get(id);
+
+            return {
+              label: target ? decode(target, dictionary) : "Unavailable response",
+              ids: [id]
+            };
+          }));
+
+          return;
+        }
+
+        const id = queue.shift();
+        const node = byId.get(id);
+
+        if (!node) {
+          addSystemNote(history, "A referenced dialogue node is missing from the source.");
+          finished = true;
+          return;
+        }
+
+        if (visitedThisRun.has(id)) {
+          addSystemNote(history, "A repeated dialogue connection was stopped.");
+          finished = true;
+          return;
+        }
+
+        visitedThisRun.add(id);
+
+        const type = shortType(node);
+
+        if (type === TYPE.END) {
+          let message = "Chat finished.";
+
+          if (chemistry) {
+            message += ` Chemistry change: ${chemistry > 0 ? "+" : ""}${chemistry}.`;
+            chemistry = 0;
+          }
+
+          if (node.Content) {
+            message += ` The next chat after this would be ${node.Content}.`;
+          }
+
+          addSystemNote(history, message);
+          finished = true;
+          return;
+        }
+
+        if (type === TYPE.START) {
+          queue = getOutgoing(node);
+          continue;
+        }
+
+        if (type === TYPE.DIALOGUE) {
+          const speaker = inferSpeaker(node, characterName);
+          const message = addMessage(history, speaker, decode(node, dictionary));
+
+          if (chemistry) {
+            const delta = createElement(
+              "span",
+              "system-note",
+              `+${chemistry} Chemistry`
+            );
+
+            message.appendChild(delta);
+            chemistry = 0;
+          }
+
+          if (node.Transmission) {
+            addSystemNote(history, `Transmission record: ${node.Transmission}`);
+          }
+
+          queue = getOutgoing(node);
+          continue;
+        }
+
+        if (type === TYPE.PLAYER) {
+          addMessage(history, "You", decode(node, dictionary));
+          queue = getOutgoing(node);
+          continue;
+        }
+
+        if (type === TYPE.CHEMISTRY) {
+          chemistry += Number(node.ChemistryDelta || 0);
+          queue = getOutgoing(node);
+          continue;
+        }
+
+        if (
+          type === TYPE.CHECK_BOOLEAN ||
+          type === TYPE.CHECK_SCRIPT ||
+          type === TYPE.CHECK_MULTI ||
+          type === TYPE.CHECK_COUNTER
+        ) {
+          const branches = getNodeBranches(node);
+
+          if (branches.length) {
+            const label = type === TYPE.CHECK_COUNTER
+              ? `${node.CounterName || "Counter"} condition`
+              : type === TYPE.CHECK_SCRIPT
+                ? `${node.Script?.Script || "Game"}: ${node.Script?.Function || "condition"}`
+                : type === TYPE.CHECK_BOOLEAN
+                  ? `Boolean ${node.Content || "condition"}`
+                  : "Conditional dialogue";
+
+            addSystemNote(history, label);
+            showChoices(branches);
+            return;
+          }
+
+          addSystemNote(history, `Conditional node ${node.Id} has no available paths.`);
+          finished = true;
+          return;
+        }
+
+        if (type === TYPE.SET_BOOLEAN) {
+          addSystemNote(history, `Boolean ${node.Content || ""} is now true.`);
+          queue = getOutgoing(node);
+          continue;
+        }
+
+        if (type === TYPE.RESET_BOOLEAN) {
+          addSystemNote(history, `Boolean ${node.Content || ""} is now false.`);
+          queue = getOutgoing(node);
+          continue;
+        }
+
+        if (type === TYPE.INC_COUNTER) {
+          addSystemNote(history, `Counter update: ${node.Content || "unknown counter"}.`);
+          queue = getOutgoing(node);
+          continue;
+        }
+
+        if (type === TYPE.SPECIAL) {
+          if (node.OtherDialogueInfos?.length) {
+            for (const info of node.OtherDialogueInfos) {
+              addSystemNote(
+                history,
+                `${info.Tag || "Special dialogue"} would be queued in ${info.Dialogue || "another conversation"}.`
+              );
+            }
+          } else {
+            addSystemNote(history, "Special completion event.");
+          }
+
+          queue = getOutgoing(node);
+          continue;
+        }
+
+        if (type === TYPE.SCRIPT) {
+          addSystemNote(
+            history,
+            `Game script condition: ${node.Script?.Function || "unknown function"}.`
+          );
+
+          queue = getOutgoing(node);
+          continue;
+        }
+
+        addSystemNote(history, `Source event: ${type}.`);
+        queue = getOutgoing(node);
+      }
+
+      if (!finished && !choices.children.length) {
+        finished = true;
+        addSystemNote(history, "End of conversation.");
       }
     }
 
-    const unlinked = nodes.filter(node => !reachable.has(node.Id));
+    follow(getOutgoing(start));
 
-    return {
-      total: nodes.length,
-      reachable: reachable.size,
-      unlinked,
-      missingReferences,
-      missingTranslations,
-      unknownTypes
-    };
+    return conversation;
   }
 
-  function reportAudit(audit, characterName) {
-    const summary = {
-      "Source nodes": audit.total,
-      "Reachable nodes": audit.reachable,
-      "Unlinked nodes": audit.unlinked.length,
-      "Missing English translations": audit.missingTranslations.length,
-      "Broken references": audit.missingReferences.length,
-      "Unrecognised node types": audit.unknownTypes.length
-    };
+  async function fetchJson(url, label) {
+    let response;
 
-    console.groupCollapsed(
-      `[KIM audit] ${characterName}: ${audit.unlinked.length + audit.missingTranslations.length + audit.missingReferences.length + audit.unknownTypes.length} issue(s)`
-    );
-
-    console.table(summary);
-
-    if (audit.unlinked.length) {
-      console.warn("Unlinked source nodes:", audit.unlinked);
+    try {
+      response = await fetch(url, {
+        mode: "cors",
+        credentials: "omit"
+      });
+    } catch (error) {
+      throw new Error(`Could not connect to ${label}.`);
     }
 
-    if (audit.missingTranslations.length) {
-      console.warn("Missing English translations:", audit.missingTranslations);
+    if (!response.ok) {
+      throw new Error(`${label} request failed (HTTP ${response.status}).`);
     }
 
-    if (audit.missingReferences.length) {
-      console.error("Broken node references:", audit.missingReferences);
+    try {
+      return await response.json();
+    } catch (error) {
+      throw new Error(`${label} returned invalid JSON.`);
     }
-
-    if (audit.unknownTypes.length) {
-      console.warn("Unrecognised node types:", audit.unknownTypes);
-    }
-
-    console.info(
-      "This audit checks the loaded source data. It cannot prove that the upstream source contains every dialogue line present in the game."
-    );
-
-    console.groupEnd();
-  }
-
-  function renderGraph(start, byId, dict, characterName) {
-    const path = new Set();
-    let renderOccurrence = 0;
-
-    function renderNode(id) {
-      const node = byId.get(id);
-
-      if (!node) {
-        return `<div class="system-note">A source connection could not be displayed.</div>`;
-      }
-
-      const type = shortType(node);
-      const anchor = `node-${start.Id}-${id}-${++renderOccurrence}`;
-
-      if (path.has(id)) {
-        return `<div class="system-note">Circular dialogue reference.</div>`;
-      }
-
-      // Render shared nodes in each branch instead of linking elsewhere.
-      // This keeps paths readable in place and prevents scroll jumps.
-      path.add(id);
-
-      const branches = getBranches(node);
-      let html = "";
-
-      if (type === "EndDialogueNode") {
-        html = `<div class="system-note" id="${anchor}">End of conversation</div>`;
-
-      } else if (type === "StartDialogueNode") {
-        html = `<div id="${anchor}">${branches.map(b => renderNode(b.id)).join("")}</div>`;
-
-      } else if (type === "DialogueNode") {
-        const message = decode(node, dict);
-        const speaker = inferSpeaker(node, characterName);
-
-        html = `
-          <div class="message" id="${anchor}">
-            <span class="speaker">${esc(speaker)}</span>
-            ${esc(message)}
-          </div>
-        `;
-
-        if (branches.length === 1) {
-          html += renderNode(branches[0].id);
-        } else if (branches.length > 1) {
-          html += `
-            <div class="condition">
-              <details>
-                <summary>Alternative dialogue paths (${branches.length})</summary>
-                <div class="choice-body">
-                  ${branches.map(b => `
-                    <div class="system-note">${esc(b.label || "Alternative path")}</div>
-                    ${renderNode(b.id)}
-                  `).join("")}
-                </div>
-              </details>
-            </div>
-          `;
-        }
-
-      } else if (type === "PlayerChoiceDialogueNode") {
-        const choice = decode(node, dict);
-
-        html = `
-          <details class="choice" id="${anchor}">
-            <summary>
-              <span class="speaker">You</span>
-              ${esc(choice || "[Player response]")}
-            </summary>
-            <div class="choice-body">
-              ${branches.map(b => renderNode(b.id)).join("")}
-            </div>
-          </details>
-        `;
-
-      } else if (type === "ChemistryDialogueNode") {
-        const delta = Number(node.ChemistryDelta || 0);
-
-        html = `
-          <div class="system-note" id="${anchor}">
-            Chemistry change: ${delta > 0 ? "+" : ""}${delta}
-          </div>
-          ${branches.map(b => renderNode(b.id)).join("")}
-        `;
-
-      } else if (type.startsWith("Check")) {
-        const label = node.Content || type.replace("DialogueNode", "");
-
-        html = `
-          <details class="condition" id="${anchor}">
-            <summary>Conditional dialogue: ${esc(label)}</summary>
-            <div class="choice-body">
-              ${branches.map(b => `
-                <div class="system-note">${esc(b.label || "Conditional path")}</div>
-                ${renderNode(b.id)}
-              `).join("")}
-            </div>
-          </details>
-        `;
-
-      } else if (type === "ScriptDialogueNode") {
-        const fn = node.Script?.Function || "script condition";
-
-        html = `
-          <div class="system-note" id="${anchor}">
-            Game script condition: ${esc(fn)}
-          </div>
-          ${branches.map(b => renderNode(b.id)).join("")}
-        `;
-
-      } else {
-        const note = type.replace("DialogueNode", "") +
-          (node.Content ? `: ${node.Content}` : "");
-
-        html = `
-          <div class="system-note" id="${anchor}">
-            ${esc(note)}
-          </div>
-          ${branches.map(b => renderNode(b.id)).join("")}
-        `;
-      }
-
-      path.delete(id);
-      return html;
-    }
-
-    return renderNode(start.Id);
   }
 
   async function loadCharacterPage() {
@@ -380,40 +463,11 @@
     try {
       status.textContent = "Loading conversations…";
 
-      const dataUrl = `${DATA_ROOT}/data/${file}Dialogue_rom.dialogue.json`;
-
-      const fetchJson = async (url, label) => {
-        let response;
-
-        try {
-          response = await fetch(url, {
-            mode: "cors",
-            credentials: "omit",
-            cache: "default"
-          });
-        } catch (cause) {
-          const error = new Error(
-            `Could not connect to the KIM source while requesting ${label}.`
-          );
-          error.cause = cause;
-          throw error;
-        }
-
-        if (!response.ok) {
-          throw new Error(`${label} request failed (HTTP ${response.status}).`);
-        }
-
-        try {
-          return await response.json();
-        } catch (cause) {
-          const error = new Error(`${label} returned invalid JSON.`);
-          error.cause = cause;
-          throw error;
-        }
-      };
-
-      const [nodes, dict] = await Promise.all([
-        fetchJson(dataUrl, "Character dialogue data"),
+      const [nodes, dictionary] = await Promise.all([
+        fetchJson(
+          `${DATA_ROOT}/data/${file}Dialogue_rom.dialogue.json`,
+          "character dialogue data"
+        ),
         fetchJson(DICT_URL, "English localisation dictionary")
       ]);
 
@@ -421,8 +475,8 @@
         throw new Error("Character dialogue data has an unexpected format.");
       }
 
-      if (!dict || typeof dict !== "object" || Array.isArray(dict)) {
-        throw new Error("English localisation dictionary has an unexpected format.");
+      if (!dictionary || typeof dictionary !== "object" || Array.isArray(dictionary)) {
+        throw new Error("The English dictionary has an unexpected format.");
       }
 
       let metadata = null;
@@ -430,7 +484,7 @@
       try {
         metadata = await fetchJson(
           `${META_ROOT}/${file}Dialogue_rom.dialogue.json`,
-          "Optional conversation metadata"
+          "optional conversation metadata"
         );
       } catch (_) {
         metadata = null;
@@ -439,29 +493,26 @@
       const byId = new Map(nodes.map(node => [node.Id, node]));
 
       const starts = nodes.filter(
-        node => shortType(node) === "StartDialogueNode"
+        node => shortType(node) === TYPE.START
       );
 
       if (!starts.length) {
         throw new Error("No conversation starting points were found.");
       }
 
-      const audit = auditDialogue(nodes, starts, byId, dict);
-      reportAudit(audit, characterName);
-
-      const grouped = new Map();
+      const groups = new Map();
 
       for (const start of starts) {
         const label = rankLabel(start.Content);
 
-        if (!grouped.has(label)) {
-          grouped.set(label, []);
+        if (!groups.has(label)) {
+          groups.set(label, []);
         }
 
-        grouped.get(label).push(start);
+        groups.get(label).push(start);
       }
 
-      const sortedGroups = [...grouped.entries()].sort(([a], [b]) => {
+      const sortedGroups = [...groups.entries()].sort(([a], [b]) => {
         const rankA = Number(a.match(/\d+/)?.[0] || Infinity);
         const rankB = Number(b.match(/\d+/)?.[0] || Infinity);
 
@@ -470,48 +521,64 @@
 
       for (const [, conversations] of sortedGroups) {
         conversations.sort((a, b) => {
-          const numberDifference =
-            conversationNumber(a) - conversationNumber(b);
-
-          if (numberDifference !== 0) {
-            return numberDifference;
-          }
-
-          return Number(a.Id) - Number(b.Id);
+          const difference = conversationNumber(a) - conversationNumber(b);
+          return difference || Number(a.Id) - Number(b.Id);
         });
       }
 
-      list.innerHTML = sortedGroups.map(([group, conversations]) => `
-        <h2 class="section-title">${esc(group)}</h2>
+      const fragment = document.createDocumentFragment();
 
-        ${conversations.map((start, index) => `
-          <details class="conversation">
-            <summary>
-              ${esc(start.Content || `Conversation ${index + 1}`)}
-            </summary>
+      for (const [groupName, conversations] of sortedGroups) {
+        fragment.appendChild(
+          createElement("h2", "section-title", groupName)
+        );
 
-            <div class="conversation-body">
-              ${renderGraph(start, byId, dict, characterName)}
-            </div>
-          </details>
-        `).join("")}
-      `).join("");
+        for (const [index, start] of conversations.entries()) {
+          const details = createElement("details", "conversation");
+          const summary = createElement(
+            "summary",
+            "",
+            start.Content || `Conversation ${index + 1}`
+          );
 
-      const birthday =
+          details.appendChild(summary);
+
+          const body = buildConversation(
+            start,
+            byId,
+            dictionary,
+            characterName
+          );
+
+          details.appendChild(body);
+          fragment.appendChild(details);
+        }
+      }
+
+      list.replaceChildren(fragment);
+
+      const birthdayCount =
         metadata?.Events?.filter(event => event.Tag === "Birthday").length || 0;
 
       status.textContent =
         `${starts.length} conversations available` +
-        `${birthday ? ` · ${birthday} birthday event record(s)` : ""}.`;
+        (birthdayCount ? ` · ${birthdayCount} birthday event record(s)` : "") +
+        ".";
+
+      console.info(
+        `[KIM] ${characterName}: ${nodes.length} source nodes, ${starts.length} conversations loaded.`
+      );
 
     } catch (error) {
       status.textContent = `KIM could not load: ${error.message}`;
 
-      list.innerHTML = `
-        <div class="empty">
-          The dialogue could not be loaded. Please try again later.
-        </div>
-      `;
+      list.replaceChildren(
+        createElement(
+          "div",
+          "empty",
+          "The dialogue could not be loaded. Please try again later."
+        )
+      );
 
       console.error("[KIM] Loading error:", error);
     }
