@@ -329,7 +329,7 @@ async function waitForCharacterPage(page) {
     const message = status.textContent.trim();
 
     return message.length > 0 &&
-      !/^Loading conversations/i.test(message);
+      !/^Loading\b/i.test(message);
   }, null, { timeout: LOAD_TIMEOUT });
 
   const status = await page.locator("#kim-status").textContent();
@@ -660,7 +660,7 @@ async function main() {
     typeof dictionary !== "object" ||
     Array.isArray(dictionary)
   ) {
-    throw new Error("English dictionary has an invalid format.");
+    throw new Error("The English dictionary has an invalid format.");
   }
 
   const browser = await chromium.launch({
