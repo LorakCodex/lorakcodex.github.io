@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Once Awake Quest Transcript | Warframe Lore | The Lorak Codex</title>
 <meta name="description" content="Read the full Once Awake quest transcript from Warframe, as the Tenno investigate Doctor Tengus' experiments, uncover the Infestation outbreak and fight to contain the bioweapon.">
 <meta name="robots" content="index, follow">
@@ -17,36 +19,46 @@ body {
     margin: 0;
     background: #0b0b0b;
     color: #ddd;
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Homepage header design */
 header {
     background: #111;
-    padding: 25px;
-    text-align: center;
     border-bottom: 1px solid #333;
+    padding: 30px 20px;
+    text-align: center;
 }
 
 header h1 {
     margin: 0;
     color: #d4af37;
+    font-size: 32px;
     letter-spacing: 3px;
 }
 
+/* Homepage navigation design */
 nav {
-    margin-top: 15px;
+    background: #151515;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px;
+    border-bottom: 1px solid #292929;
 }
 
 nav a {
-    color: #d4af37;
+    color: #ccc;
     text-decoration: none;
-    margin: 0 10px;
+    font-size: 14px;
 }
 
 nav a:hover {
-    text-decoration: underline;
+    color: #d4af37;
 }
 
+/* Transcript layout */
 .container {
     max-width: 900px;
     margin: 30px auto;
@@ -81,6 +93,7 @@ nav a:hover {
     line-height: 1.8;
 }
 
+/* Expandable mission buttons */
 .mission-button {
     width: 100%;
     background: #d4af37;
@@ -110,6 +123,7 @@ nav a:hover {
     display: block;
 }
 
+/* Gold section headings */
 .label {
     color: #d4af37;
     font-weight: bold;
@@ -117,6 +131,7 @@ nav a:hover {
     margin: 18px 0 8px;
 }
 
+/* Existing dialogue box design */
 .text {
     background: #111;
     border-left: 2px solid #d4af37;
@@ -127,12 +142,48 @@ nav a:hover {
     overflow-wrap: anywhere;
 }
 
+/* Speaker spacing within shared dialogue boxes */
+.dialogue-line {
+    margin-bottom: 14px;
+}
+
+.dialogue-line:last-child {
+    margin-bottom: 0;
+}
+
+/* Paragraph spacing for longer transmissions */
+.transmission p {
+    margin: 0 0 14px;
+}
+
+.transmission p:last-child {
+    margin-bottom: 0;
+}
+
+/* Footer */
 footer {
     text-align: center;
-    padding: 30px;
+    padding: 30px 20px;
     color: #777;
     border-top: 1px solid #333;
     margin-top: 40px;
+}
+
+/* Homepage mobile navigation spacing */
+@media (max-width: 600px) {
+    nav {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 26px;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
 }
 </style>
 </head>
@@ -140,20 +191,20 @@ footer {
 <body>
 
 <header>
-    <h1>The Lorak Codex</h1>
-
-    <nav>
-        <a href="../index.html">Home</a>
-        <a href="../quests.html">Quests</a>
-        <a href="../transcripts.html">Transcripts</a>
-        <a href="../extra-lore.html">Extra Lore</a>
-        <a href="../factions.html">Factions</a>
-        <a href="../timeline.html">Timeline</a>
-        <a href="../operations.html">Operations</a>
-        <a href="../args.html">ARGs</a>
-        <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
-    </nav>
+    <h1>THE LORAK CODEX — WARFRAME LORE ARCHIVE</h1>
 </header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../quests.html">Quests</a>
+    <a href="../transcripts.html">Transcripts</a>
+    <a href="../extra-lore.html">Extra Lore</a>
+    <a href="../factions.html">Factions</a>
+    <a href="../timeline.html">Timeline</a>
+    <a href="../operations.html">Operations</a>
+    <a href="../args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4" target="_blank" rel="noopener noreferrer">Discord</a>
+</nav>
 
 <div class="container">
 
@@ -165,131 +216,153 @@ footer {
         Intercepted Grineer communications reveal that Grineer have been experimenting with some sort of bio weapon. You must investigate.
     </div>
 
+    <!-- 1. Introduction -->
     <button class="mission-button">1. Introduction</button>
 
     <div class="content">
 
         <div class="label">Disturbing Intel</div>
 
-        <div class="text">Tenno,
-We have intercepted and partially decrypted a disturbing Grineer communication. A Grineer doctor by the name of Tengus claims to have uncovered some sort of new bio weapon. We have few details but the message originated out of M Prime.
-You need to go there and investigate.</div>
+        <div class="text transmission">
+            <p>Tenno,</p>
+            <p>We have intercepted and partially decrypted a disturbing Grineer communication. A Grineer doctor by the name of Tengus claims to have uncovered some sort of new bio weapon. We have few details but the message originated out of M Prime.</p>
+            <p>You need to go there and investigate.</p>
+            <p>—The Lotus</p>
+        </div>
 
     </div>
 
+    <!-- 2. Investigate the Bio Weapon -->
     <button class="mission-button">2. Investigate the Bio Weapon (M Prime, Mercury)</button>
 
     <div class="content">
 
-        <div class="text">Lotus: "I've identified several vulnerable data consoles on this base. Find them and hack in. We need to know the nature of their new bioweapon."
-
-Male Grineer: "The Tenno! Keep them away from the specimens.
-
-Female Grineer: "Destroy them. Doctor Tengus demands absolute secrecy."
-
-Lotus: "My scans are not detecting any known bio-chemical agents. What are they doing down here?"</div>
+        <div class="text">
+            <div class="dialogue-line">Lotus: "I've identified several vulnerable data consoles on this base. Find them and hack in. We need to know the nature of their new bioweapon."</div>
+            <div class="dialogue-line">Male Grineer: "The Tenno! Keep them away from the specimens."</div>
+            <div class="dialogue-line">Female Grineer: "Destroy them. Doctor Tengus demands absolute secrecy."</div>
+            <div class="dialogue-line">Lotus: "My scans are not detecting any known bio-chemical agents. What are they doing down here?"</div>
+        </div>
 
         <div class="label">After Hacking Second Data Vault</div>
 
-        <div class="text">Male Grineer: "Who released the specimens?"
-
-Female Grineer: "They're out! What's going on?"
-
-Male Grineer: "Stop the Infested. Forget the Tenno!"
-
-Lotus: "Infested? This shouldn't be possible. Tenno, it is more important than ever that you finish your mission. We need to know what is going on here."</div>
+        <div class="text">
+            <div class="dialogue-line">Male Grineer: "Who released the specimens?"</div>
+            <div class="dialogue-line">Female Grineer: "They're out! What's going on?"</div>
+            <div class="dialogue-line">Male Grineer: "Stop the Infested. Forget the Tenno!"</div>
+            <div class="dialogue-line">Lotus: "Infested? This shouldn't be possible. Tenno, it is more important than ever that you finish your mission. We need to know what is going on here."</div>
+        </div>
 
         <div class="label">(Infested units appear and start attacking Grineer and Tenno)</div>
 
         <div class="label">After Hacking Third Data Vault</div>
 
-        <div class="text">Female Grineer: "Who let them out? Was it Tengus?"
+        <div class="text">
+            <div class="dialogue-line">Female Grineer: "Who let them out? Was it Tengus?"</div>
+            <div class="dialogue-line">Male Grineer: "Tengus did this, I know he did!"</div>
+            <div class="dialogue-line">Lotus: "Someone released these creatures on purpose. They want them to destroy you."</div>
+        </div>
 
-Male Grineer: "Tengus did this, I know he did!"
+        <div class="label">On Orbiter</div>
 
-Lotus: "Someone released these creatures on purpose. They want them to destroy you."</div>
-
-    </div>
-
-    <button class="mission-button">3. On Orbiter</button>
-
-    <div class="content">
-
-        <div class="text">Lotus: "Tenno, we have an emergency situation developing. It's more Infested. Get to the node I've marked on your navigation console."</div>
+        <div class="text">
+            <div class="dialogue-line">Lotus: "Tenno, we have an emergency situation developing. It's more Infested. Get to the node I've marked on your navigation console."</div>
+        </div>
 
     </div>
 
-    <button class="mission-button">4. Exterminate an Infestation (Terminus, Mercury)</button>
+    <!-- 3. Exterminate an Infestation -->
+    <button class="mission-button">3. Exterminate an Infestation (Terminus, Mercury)</button>
 
     <div class="content">
 
-        <div class="text">Lotus: "This Grineer ship tried to flee the Infestation but was quickly overrun. Exterminate everything onboard before it reaches a more populated sector."
+        <div class="text">
+            <div class="dialogue-line">Lotus: "This Grineer ship tried to flee the Infestation but was quickly overrun. Exterminate everything onboard before it reaches a more populated sector."</div>
+            <div class="dialogue-line">Lotus: "The Grineer may have thought they could toy around with the Infested, but they are quickly learning how wrong they were."</div>
+            <div class="dialogue-line">Lotus: "The Infestation predates the Orokin Era, with records of outbreaks dating back to before the Radiation Wars. We must prevent a new outbreak."</div>
+        </div>
 
-Lotus: "The Grineer may have thought they could toy around with the Infested, but they are quickly learning how wrong they were."
-
-Lotus: "The Infestation predates the Orokin Era, with records of outbreaks dating back to before the Radiation Wars. We must prevent a new outbreak."</div>
-
-    </div>
-
-    <button class="mission-button">5. On Orbiter</button>
-
-    <div class="content">
+        <div class="label">On Orbiter</div>
 
         <div class="label">We will use this to our advantage</div>
 
-        <div class="text">Tenno,
-This is from one of Doctor Tengus' reports:
-"The additional test Marines have arrived. The specimens tore through the previous batch much faster than expected. It should be noted that Marines who survived the longest were using fire-based weapons."
-The Infested are vulnerable to fire. I have sent a fire damage mod for you to install on your melee weapon. It should aid you in your coming mission.</div>
+        <div class="text transmission">
+            <p>Tenno,</p>
+            <p>This is from one of Doctor Tengus' reports:</p>
+            <p>"The additional test Marines have arrived. The specimens tore through the previous batch much faster than expected. It should be noted that Marines who survived the longest were using fire-based weapons."</p>
+            <p>The Infested are vulnerable to fire. I have sent a fire damage mod for you to install on your melee weapon. It should aid you in your coming mission.</p>
+            <p>—The Lotus</p>
+        </div>
 
-        <div class="label">Attachment: (Molten Impact Mod)</div>
+        <div class="label">Attachment: Molten Impact</div>
 
-        <div class="text">Ordis: "I must say, these Infested --scare the-- are very worrisome."
-
-Ordis: "The Lotus would like you to install that mod as soon as --NOW!--"
-
-Ordis: "You must install that new mod before you can attempt your next objective. Proceed to the arsenal at once."</div>
-
-        <div class="label">Cascade Bomb (Lares, Mercury)</div>
-
-        <div class="text">Lotus: "We are going to attempt to use a Cascade Bomb to destroy all traces of Infested here. The bomb will take time to arm. Protect it until it's ready for detonation."</div>
-
-        <div class="label">After Wave 1</div>
-
-        <div class="text">Lotus: "These creatures appear to be mindless monsters, but they know we're up to something and they're trying to stop it."</div>
-
-        <div class="label">After Wave 3</div>
-
-        <div class="text">Lotus: "When this Cascade Bomb goes off, a wave of Void energy will tear through the complex, ripping the life force from all organic matter but leaving the structure intact. It's our only chance to stop this scourge before it starts."</div>
-
-        <div class="label">After Wave 6</div>
-
-        <div class="text">Lotus: "The bomb is almost armed. You just have to hold out a little bit longer."</div>
-
-        <div class="label">After Wave 8</div>
-
-        <div class="text">Lotus: "The bomb is armed. I'm extracting you now. Good job, Tenno."</div>
+        <div class="text">
+            <div class="dialogue-line">Ordis: "I must say, these Infested --scare the-- are very worrisome."</div>
+            <div class="dialogue-line">Ordis: "The Lotus would like you to install that mod as soon as --NOW!--"</div>
+            <div class="dialogue-line">Ordis: "You must install that new mod before you can attempt your next objective. Proceed to the arsenal at once."</div>
+        </div>
 
     </div>
 
-    <button class="mission-button">6. Conclusion</button>
+    <!-- 4. Cascade Bomb -->
+    <button class="mission-button">4. Cascade Bomb (Lares, Mercury)</button>
+
+    <div class="content">
+
+        <div class="text">
+            <div class="dialogue-line">Lotus: "We are going to attempt to use a Cascade Bomb to destroy all traces of Infested here. The bomb will take time to arm. Protect it until it's ready for detonation."</div>
+        </div>
+
+        <div class="label">After Wave 1</div>
+
+        <div class="text">
+            <div class="dialogue-line">Lotus: "These creatures appear to be mindless monsters, but they know we're up to something and they're trying to stop it."</div>
+        </div>
+
+        <div class="label">After Wave 3</div>
+
+        <div class="text">
+            <div class="dialogue-line">Lotus: "When this Cascade Bomb goes off, a wave of Void energy will tear through the complex, ripping the life force from all organic matter but leaving the structure intact. It's our only chance to stop this scourge before it starts."</div>
+        </div>
+
+        <div class="label">After Wave 6</div>
+
+        <div class="text">
+            <div class="dialogue-line">Lotus: "The bomb is almost armed. You just have to hold out a little bit longer."</div>
+        </div>
+
+        <div class="label">After Wave 8</div>
+
+        <div class="text">
+            <div class="dialogue-line">Lotus: "The bomb is armed. I'm extracting you now. Good job, Tenno."</div>
+        </div>
+
+    </div>
+
+    <!-- 5. Aftermath -->
+    <button class="mission-button">5. Aftermath</button>
 
     <div class="content">
 
         <div class="label">Infestation Eradicated</div>
 
-        <div class="text">Tenno,
-The Cascade explosion worked and the asteroid has been purged of infestation, but I'm afraid this new threat cannot be so easily contained. Doctor Tengus' experiments with this plague are grossly irresponsible and have threatened the entire system. All that is needed is an infected ship to reach a populated area and we'll be unable to contain its spread. There's no controlling it; the Grineer will be in just as much peril as we are.
-To prepare you for this new fight, I have sent you something that should prove effective against this menace. Let us hope you will not need to use it.</div>
+        <div class="text transmission">
+            <p>Tenno,</p>
+            <p>The Cascade explosion worked and the asteroid has been purged of infestation, but I'm afraid this new threat cannot be so easily contained. Doctor Tengus' experiments with this plague are grossly irresponsible and have threatened the entire system. All that is needed is an infected ship to reach a populated area and we'll be unable to contain its spread. There's no controlling it; the Grineer will be in just as much peril as we are.</p>
+            <p>To prepare you for this new fight, I have sent you something that should prove effective against this menace. Let us hope you will not need to use it.</p>
+            <p>—The Lotus</p>
+        </div>
 
-        <div class="label">Attachment: (Heat Sword Blueprint)</div>
+        <div class="label">Attachment: Heat Sword Blueprint</div>
 
-        <div class="text">INTERCEPTED MESSAGE: Quarantine Disrupted
-My Queens,
-It is my shame to report that Tenno interference has caused a breach of our Infested testing lab on M Prime. Acting immediately, I ordered the destruction of the facility, which has contained the outbreak. Tragically, I believe the Tenno have stolen spores with the intent to use the plague against us.
-I will act at once to develop a countermeasure, I will not allow this unethical behavior by the Tenno to threaten our glorious cause.
-For the Queens,
-Doctor Tengus</div>
+        <div class="text transmission">
+            <p>INTERCEPTED MESSAGE: Quarantine Disrupted</p>
+            <p>My Queens,</p>
+            <p>It is my shame to report that Tenno interference has caused a breach of our Infested testing lab on M Prime. Acting immediately, I ordered the destruction of the facility, which has contained the outbreak. Tragically, I believe the Tenno have stolen spores with the intent to use the plague against us.</p>
+            <p>I will act at once to develop a countermeasure, I will not allow this unethical behavior by the Tenno to threaten our glorious cause.</p>
+            <p>For the Queens,</p>
+            <p>Doctor Tengus</p>
+        </div>
 
     </div>
 
