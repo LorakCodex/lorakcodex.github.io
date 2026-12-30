@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,18 +37,30 @@ header{
     font-weight:bold;
 }
 
-nav{
-    margin-top:20px;
+nav {
+    background: #151515;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px;
+    border-bottom: 1px solid #292929;
 }
 
-nav a{
-    color:#d4af37;
-    text-decoration:none;
-    margin:0 8px;
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
 }
 
-nav a:hover{
-    text-decoration:underline;
+nav a:hover {
+    color: #d4af37;
+}
+
+@media (max-width: 600px) {
+    nav {
+        gap: 14px;
+    }
 }
 
 .container{
@@ -117,19 +130,19 @@ footer{
 
 <header>
     <div class="site-title">The Lorak Codex</div>
-
-    <nav>
-        <a href="../index.html">Home</a>
-        <a href="../quests.html">Quests</a>
-        <a href="../transcripts.html">Transcripts</a>
-        <a href="../extra-lore.html">Extra Lore</a>
-        <a href="../factions.html">Factions</a>
-        <a href="../timeline.html">Timeline</a>
-        <a href="../operations.html">Operations</a>
-        <a href="../args.html">ARGs</a>
-        <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
-    </nav>
 </header>
+
+<nav>
+    <a href="../index.html">Home</a>
+    <a href="../quests.html">Quests</a>
+    <a href="../transcripts.html">Transcripts</a>
+    <a href="../extra-lore.html">Extra Lore</a>
+    <a href="../factions.html">Factions</a>
+    <a href="../timeline.html">Timeline</a>
+    <a href="../operations.html">Operations</a>
+    <a href="../args.html">ARGs</a>
+    <a href="https://discord.gg/X3WsdC8jP4">Discord</a>
+</nav>
 
 <div class="container">
 
