@@ -781,24 +781,6 @@ document.querySelectorAll(".mission-button").forEach(button=>{
     });
 });
 </script>
-// Combine consecutive dialogue boxes under each gold heading.
-document.querySelectorAll(".content").forEach(section=>{
-    let heading = section.firstElementChild;
-    while(heading){
-        if(heading.classList.contains("label")){
-            const firstBox = heading.nextElementSibling;
-            if(firstBox && firstBox.classList.contains("text") && !firstBox.hasAttribute("style")){
-                let nextBox = firstBox.nextElementSibling;
-                while(nextBox && nextBox.classList.contains("text") && !nextBox.hasAttribute("style")){
-                    firstBox.insertAdjacentHTML("beforeend", "\n\n" + nextBox.innerHTML);
-                    const followingBox = nextBox.nextElementSibling;
-                    nextBox.remove();
-                    nextBox = followingBox;
-                }
-            }
-        }
-        heading = heading.nextElementSibling;
-    }
-});
+
 </body>
 </html>
