@@ -771,6 +771,16 @@ After reaching rank 5 with Fornax Alliance and accessing Natahgasa, one of her l
 </footer>
 
 <script>
+document.querySelectorAll(".mission-button").forEach(button=>{
+    button.addEventListener("click",()=>{
+        button.classList.toggle("active");
+        const content=button.nextElementSibling;
+        if(content){
+            content.classList.toggle("show");
+        }
+    });
+});
+
 // Combine consecutive dialogue boxes under each gold heading.
 document.querySelectorAll(".content").forEach(section=>{
     section.querySelectorAll(":scope > .label").forEach(label=>{
@@ -786,6 +796,10 @@ document.querySelectorAll(".content").forEach(section=>{
         }
     });
 });
+</script>
+
+</body>
+</html>
 
 </body>
 </html>
