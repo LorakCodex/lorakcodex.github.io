@@ -56,16 +56,15 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 15px;
-            padding: 12px 15px;
+            gap: 20px;
+            padding: 15px;
             border-bottom: 1px solid #292929;
         }
 
         nav a {
             color: #ccc;
             text-decoration: none;
-            font-size: 13px;
-            font-weight: normal;
+            font-size: 14px;
         }
 
         nav a:hover {
@@ -143,6 +142,12 @@
             color: #777;
             border-top: 1px solid #333;
             margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                gap: 14px;
+            }
         }
     </style>
 </head>
