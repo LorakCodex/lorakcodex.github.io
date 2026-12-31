@@ -1,9 +1,49 @@
+name: Codex Update
+
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: "Update type"
+        required: true
+        type: choice
+        options:
+          - Quest
+          - Transcript
+          - Timeline
+          - Fragments
+          - Tablets
+          - Archives
+          - Interviews
+          - Faction
+          - Operation
+          - Events
+          - ARG
+          - Website
+          - Other
+
+      title:
+        description: "Update title"
+        required: true
+        type: string
+
+      update:
+        description: "What changed?"
+        required: true
+        type: string
+
+jobs:
+  send-discord-update:
+    runs-on: ubuntu-latest
+
+    steps:
       - name: Send Codex Update to Discord
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           UPDATE_TITLE: ${{ inputs.title }}
           UPDATE_TYPE: ${{ inputs.type }}
           UPDATE_TEXT: ${{ inputs.update }}
+
         run: |
           python3 - <<'PY'
           import json
